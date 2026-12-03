@@ -1,0 +1,37 @@
+{
+  "Brain": {
+    "cases": 460,
+    "steps": 5669,
+    "missing_steps": 3676,
+    "provisional_cases": 460,
+    "observed_node_sequences": 2
+  },
+  "Breast": {
+    "cases": 855,
+    "steps": 8676,
+    "missing_steps": 5864,
+    "provisional_cases": 855,
+    "observed_node_sequences": 2
+  },
+  "Esophagus": {
+    "cases": 112,
+    "steps": 1344,
+    "missing_steps": 1009,
+    "provisional_cases": 112,
+    "observed_node_sequences": 1
+  },
+  "Lung": {
+    "cases": 807,
+    "steps": 8877,
+    "missing_steps": 6412,
+    "provisional_cases": 807,
+    "observed_node_sequences": 1
+  },
+  "Uterus": {
+    "cases": 437,
+    "steps": 4807,
+    "missing_steps": 3402,
+    "provisional_cases": 437,
+    "observed_node_sequences": 1
+  }
+}

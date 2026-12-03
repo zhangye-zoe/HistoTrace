@@ -1,0 +1,405 @@
+{
+  "schema_version": "3.0",
+  "organ": "Uterus",
+  "entry": "organ_context",
+  "terminal": "diagnosis_synthesis",
+  "nodes": {
+    "organ_context": {
+      "node_id": "organ_context",
+      "attribute": "organ_context",
+      "question": "What is the organ under assessment?",
+      "answer": null,
+      "permissible_answers": [
+        "Uterus"
+      ],
+      "scale": "5x",
+      "visual_focus": "What is the organ under assessment?",
+      "stage": "orientation",
+      "source": "metadata",
+      "transitions": {
+        "default": "tumor_architecture"
+      },
+      "next_question": {
+        "default": "What predominant tumor architecture is observed?"
+      }
+    },
+    "tumor_architecture": {
+      "node_id": "tumor_architecture",
+      "attribute": "tumor_architecture",
+      "question": "What predominant tumor architecture is observed?",
+      "answer": null,
+      "permissible_answers": [
+        "Glandular",
+        "Papillary",
+        "Biphasic",
+        "Solid",
+        "Mixed",
+        "Other",
+        "Indeterminate"
+      ],
+      "scale": "5x",
+      "visual_focus": "What predominant tumor architecture is observed?",
+      "stage": "morphology",
+      "source": "report_or_visual",
+      "transitions": {
+        "Glandular": "glandular_growth",
+        "Papillary": "papillary_architecture",
+        "Biphasic": "sarcomatous_component",
+        "default": "ambiguous_glands",
+        "unknown": "ambiguous_glands"
+      },
+      "next_question": {
+        "Glandular": "Is glandular growth observed?",
+        "Papillary": "Is papillary architecture observed?",
+        "Biphasic": "Is a malignant mesenchymal component observed?",
+        "default": "Is glandular growth observed on further review?",
+        "unknown": "Is glandular growth observed on further review?"
+      }
+    },
+    "glandular_growth": {
+      "node_id": "glandular_growth",
+      "attribute": "glandular_growth",
+      "question": "Is glandular growth observed?",
+      "answer": null,
+      "permissible_answers": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "scale": "10x",
+      "visual_focus": "Is glandular growth observed?",
+      "stage": "morphology",
+      "source": "report_or_visual",
+      "transitions": {
+        "default": "solid_fraction"
+      },
+      "next_question": {
+        "default": "What fraction of nonsquamous solid growth is observed?"
+      }
+    },
+    "solid_fraction": {
+      "node_id": "solid_fraction",
+      "attribute": "solid_fraction",
+      "question": "What fraction of nonsquamous solid growth is observed?",
+      "answer": null,
+      "permissible_answers": [
+        "≤5%",
+        "6–50%",
+        ">50%",
+        "Indeterminate"
+      ],
+      "scale": "10x",
+      "visual_focus": "What fraction of nonsquamous solid growth is observed?",
+      "stage": "morphology",
+      "source": "report_or_visual",
+      "transitions": {
+        "default": "nuclear_atypia"
+      },
+      "next_question": {
+        "default": "Is nuclear atypia observed?"
+      }
+    },
+    "papillary_architecture": {
+      "node_id": "papillary_architecture",
+      "attribute": "papillary_architecture",
+      "question": "Is papillary architecture observed?",
+      "answer": null,
+      "permissible_answers": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "scale": "10x",
+      "visual_focus": "Is papillary architecture observed?",
+      "stage": "morphology",
+      "source": "report_or_visual",
+      "transitions": {
+        "default": "nuclear_atypia"
+      },
+      "next_question": {
+        "default": "Is nuclear atypia observed?"
+      }
+    },
+    "sarcomatous_component": {
+      "node_id": "sarcomatous_component",
+      "attribute": "sarcomatous_component",
+      "question": "Is a malignant mesenchymal component observed?",
+      "answer": null,
+      "permissible_answers": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "scale": "10x",
+      "visual_focus": "Is a malignant mesenchymal component observed?",
+      "stage": "morphology",
+      "source": "report_or_visual",
+      "transitions": {
+        "Present": "heterologous_elements",
+        "default": "nuclear_atypia",
+        "unknown": "nuclear_atypia"
+      },
+      "next_question": {
+        "Present": "Are heterologous mesenchymal elements observed?",
+        "default": "Is nuclear atypia observed?",
+        "unknown": "Is nuclear atypia observed?"
+      }
+    },
+    "heterologous_elements": {
+      "node_id": "heterologous_elements",
+      "attribute": "heterologous_elements",
+      "question": "Are heterologous mesenchymal elements observed?",
+      "answer": null,
+      "permissible_answers": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "scale": "20x",
+      "visual_focus": "Are heterologous mesenchymal elements observed?",
+      "stage": "morphology",
+      "source": "report_or_visual",
+      "transitions": {
+        "default": "nuclear_atypia"
+      },
+      "next_question": {
+        "default": "Is nuclear atypia observed?"
+      }
+    },
+    "ambiguous_glands": {
+      "node_id": "ambiguous_glands",
+      "attribute": "glandular_growth",
+      "question": "Is glandular growth observed on further review?",
+      "answer": null,
+      "permissible_answers": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "scale": "10x",
+      "visual_focus": "Is glandular growth observed on further review?",
+      "stage": "morphology",
+      "source": "report_or_visual",
+      "transitions": {
+        "default": "ambiguous_sarcoma"
+      },
+      "next_question": {
+        "default": "Is a malignant mesenchymal component observed on further review?"
+      }
+    },
+    "ambiguous_sarcoma": {
+      "node_id": "ambiguous_sarcoma",
+      "attribute": "sarcomatous_component",
+      "question": "Is a malignant mesenchymal component observed on further review?",
+      "answer": null,
+      "permissible_answers": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "scale": "20x",
+      "visual_focus": "Is a malignant mesenchymal component observed on further review?",
+      "stage": "morphology",
+      "source": "report_or_visual",
+      "transitions": {
+        "default": "nuclear_atypia"
+      },
+      "next_question": {
+        "default": "Is nuclear atypia observed?"
+      }
+    },
+    "nuclear_atypia": {
+      "node_id": "nuclear_atypia",
+      "attribute": "nuclear_atypia",
+      "question": "Is nuclear atypia observed?",
+      "answer": null,
+      "permissible_answers": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "scale": "20x",
+      "visual_focus": "Is nuclear atypia observed?",
+      "stage": "morphology",
+      "source": "report_or_visual",
+      "transitions": {
+        "default": "mitotic_activity"
+      },
+      "next_question": {
+        "default": "Is increased mitotic activity observed?"
+      }
+    },
+    "mitotic_activity": {
+      "node_id": "mitotic_activity",
+      "attribute": "mitotic_activity",
+      "question": "Is increased mitotic activity observed?",
+      "answer": null,
+      "permissible_answers": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "scale": "40x",
+      "visual_focus": "Is increased mitotic activity observed?",
+      "stage": "morphology",
+      "source": "report_or_visual",
+      "transitions": {
+        "default": "histological_type"
+      },
+      "next_question": {
+        "default": "What histological type is supported by the accumulated evidence?"
+      }
+    },
+    "histological_type": {
+      "node_id": "histological_type",
+      "attribute": "histological_type",
+      "question": "What histological type is supported by the accumulated evidence?",
+      "answer": null,
+      "permissible_answers": [
+        "Endometrioid carcinoma",
+        "Serous carcinoma",
+        "Carcinosarcoma",
+        "Other",
+        "Indeterminate"
+      ],
+      "scale": "multi-scale",
+      "visual_focus": "What histological type is supported by the accumulated evidence?",
+      "stage": "hypothesis",
+      "source": "evidence_review",
+      "transitions": {
+        "Endometrioid carcinoma": "figo_grade",
+        "Serous carcinoma": "myometrial_invasion",
+        "Carcinosarcoma": "sarcoma_review",
+        "default": "ancillary_review",
+        "unknown": "ancillary_review"
+      },
+      "next_question": {
+        "Endometrioid carcinoma": "What histologic FIGO grade is supported for endometrioid carcinoma?",
+        "Serous carcinoma": "Is myometrial invasion demonstrated?",
+        "Carcinosarcoma": "Are distinct malignant epithelial and mesenchymal components represented?",
+        "default": "Is additional pathology review or ancillary evidence needed or available?",
+        "unknown": "Is additional pathology review or ancillary evidence needed or available?"
+      }
+    },
+    "figo_grade": {
+      "node_id": "figo_grade",
+      "attribute": "figo_grade",
+      "question": "What histologic FIGO grade is supported for endometrioid carcinoma?",
+      "answer": null,
+      "permissible_answers": [
+        "1",
+        "2",
+        "3"
+      ],
+      "scale": "multi-scale",
+      "visual_focus": "What histologic FIGO grade is supported for endometrioid carcinoma?",
+      "stage": "characterization",
+      "source": "evidence_review",
+      "transitions": {
+        "default": "myometrial_invasion"
+      },
+      "next_question": {
+        "default": "Is myometrial invasion demonstrated?"
+      }
+    },
+    "sarcoma_review": {
+      "node_id": "sarcoma_review",
+      "attribute": "biphasic_malignant_components",
+      "question": "Are distinct malignant epithelial and mesenchymal components represented?",
+      "answer": null,
+      "permissible_answers": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "scale": "10x",
+      "visual_focus": "Are distinct malignant epithelial and mesenchymal components represented?",
+      "stage": "characterization",
+      "source": "report_or_visual",
+      "transitions": {
+        "default": "myometrial_invasion"
+      },
+      "next_question": {
+        "default": "Is myometrial invasion demonstrated?"
+      }
+    },
+    "myometrial_invasion": {
+      "node_id": "myometrial_invasion",
+      "attribute": "myometrial_invasion",
+      "question": "Is myometrial invasion demonstrated?",
+      "answer": null,
+      "permissible_answers": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "scale": "10x",
+      "visual_focus": "Is myometrial invasion demonstrated?",
+      "stage": "characterization",
+      "source": "report_or_visual",
+      "transitions": {
+        "default": "lymphovascular_invasion"
+      },
+      "next_question": {
+        "default": "Is lymphovascular invasion demonstrated?"
+      }
+    },
+    "lymphovascular_invasion": {
+      "node_id": "lymphovascular_invasion",
+      "attribute": "lymphovascular_invasion",
+      "question": "Is lymphovascular invasion demonstrated?",
+      "answer": null,
+      "permissible_answers": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "scale": "20x",
+      "visual_focus": "Is lymphovascular invasion demonstrated?",
+      "stage": "characterization",
+      "source": "report_or_visual",
+      "transitions": {
+        "default": "diagnosis_synthesis"
+      },
+      "next_question": {
+        "default": "What diagnosis summary is supported by the collected evidence?"
+      }
+    },
+    "ancillary_review": {
+      "node_id": "ancillary_review",
+      "attribute": "ancillary_review",
+      "question": "Is additional pathology review or ancillary evidence needed or available?",
+      "answer": null,
+      "permissible_answers": [
+        "Required",
+        "Available",
+        "Not required",
+        "Indeterminate"
+      ],
+      "scale": "multi-scale",
+      "visual_focus": "Is additional pathology review or ancillary evidence needed or available?",
+      "stage": "review",
+      "source": "evidence_review",
+      "transitions": {
+        "default": "myometrial_invasion"
+      },
+      "next_question": {
+        "default": "Is myometrial invasion demonstrated?"
+      }
+    },
+    "diagnosis_synthesis": {
+      "node_id": "diagnosis_synthesis",
+      "attribute": "diagnosis_synthesis",
+      "question": "What diagnosis summary is supported by the collected evidence?",
+      "answer": null,
+      "permissible_answers": [],
+      "scale": "multi-scale",
+      "visual_focus": "What diagnosis summary is supported by the collected evidence?",
+      "stage": "synthesis",
+      "source": "derived",
+      "transitions": {},
+      "next_question": {}
+    }
+  },
+  "status": "research_template_not_clinically_validated"
+}

@@ -1,0 +1,333 @@
+{
+  "schema_version": "3.0",
+  "organ": "Brain",
+  "entry": "organ_context",
+  "terminal": "diagnosis_synthesis",
+  "nodes": {
+    "organ_context": {
+      "node_id": "organ_context",
+      "attribute": "organ_context",
+      "question": "What is the organ under assessment?",
+      "answer": null,
+      "permissible_answers": [
+        "Brain"
+      ],
+      "scale": "5x",
+      "visual_focus": "What is the organ under assessment?",
+      "stage": "orientation",
+      "source": "metadata",
+      "transitions": {
+        "default": "tumor_architecture"
+      },
+      "next_question": {
+        "default": "What predominant glial morphology is observed?"
+      }
+    },
+    "tumor_architecture": {
+      "node_id": "tumor_architecture",
+      "attribute": "tumor_architecture",
+      "question": "What predominant glial morphology is observed?",
+      "answer": null,
+      "permissible_answers": [
+        "Diffuse infiltrative",
+        "Circumscribed",
+        "Oligodendroglial-like",
+        "Other",
+        "Mixed",
+        "Indeterminate"
+      ],
+      "scale": "5x",
+      "visual_focus": "What predominant glial morphology is observed?",
+      "stage": "morphology",
+      "source": "report_or_visual",
+      "transitions": {
+        "Oligodendroglial-like": "round_nuclei",
+        "Diffuse infiltrative": "hypercellularity",
+        "default": "infiltrative_pattern",
+        "unknown": "infiltrative_pattern"
+      },
+      "next_question": {
+        "Oligodendroglial-like": "Are round uniform nuclei with oligodendroglial-like morphology observed?",
+        "Diffuse infiltrative": "Is increased cellularity observed?",
+        "default": "Is diffuse infiltration of brain parenchyma observed?",
+        "unknown": "Is diffuse infiltration of brain parenchyma observed?"
+      }
+    },
+    "round_nuclei": {
+      "node_id": "round_nuclei",
+      "attribute": "round_nuclei",
+      "question": "Are round uniform nuclei with oligodendroglial-like morphology observed?",
+      "answer": null,
+      "permissible_answers": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "scale": "20x",
+      "visual_focus": "Are round uniform nuclei with oligodendroglial-like morphology observed?",
+      "stage": "morphology",
+      "source": "report_or_visual",
+      "transitions": {
+        "default": "branching_capillaries"
+      },
+      "next_question": {
+        "default": "Is delicate branching vasculature observed?"
+      }
+    },
+    "branching_capillaries": {
+      "node_id": "branching_capillaries",
+      "attribute": "branching_capillaries",
+      "question": "Is delicate branching vasculature observed?",
+      "answer": null,
+      "permissible_answers": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "scale": "10x",
+      "visual_focus": "Is delicate branching vasculature observed?",
+      "stage": "morphology",
+      "source": "report_or_visual",
+      "transitions": {
+        "default": "hypercellularity"
+      },
+      "next_question": {
+        "default": "Is increased cellularity observed?"
+      }
+    },
+    "infiltrative_pattern": {
+      "node_id": "infiltrative_pattern",
+      "attribute": "infiltrative_pattern",
+      "question": "Is diffuse infiltration of brain parenchyma observed?",
+      "answer": null,
+      "permissible_answers": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "scale": "10x",
+      "visual_focus": "Is diffuse infiltration of brain parenchyma observed?",
+      "stage": "morphology",
+      "source": "report_or_visual",
+      "transitions": {
+        "default": "hypercellularity"
+      },
+      "next_question": {
+        "default": "Is increased cellularity observed?"
+      }
+    },
+    "hypercellularity": {
+      "node_id": "hypercellularity",
+      "attribute": "hypercellularity",
+      "question": "Is increased cellularity observed?",
+      "answer": null,
+      "permissible_answers": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "scale": "10x",
+      "visual_focus": "Is increased cellularity observed?",
+      "stage": "morphology",
+      "source": "report_or_visual",
+      "transitions": {
+        "default": "nuclear_atypia"
+      },
+      "next_question": {
+        "default": "Is nuclear atypia observed?"
+      }
+    },
+    "nuclear_atypia": {
+      "node_id": "nuclear_atypia",
+      "attribute": "nuclear_atypia",
+      "question": "Is nuclear atypia observed?",
+      "answer": null,
+      "permissible_answers": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "scale": "20x",
+      "visual_focus": "Is nuclear atypia observed?",
+      "stage": "morphology",
+      "source": "report_or_visual",
+      "transitions": {
+        "default": "necrosis"
+      },
+      "next_question": {
+        "default": "Is tumor necrosis observed?"
+      }
+    },
+    "necrosis": {
+      "node_id": "necrosis",
+      "attribute": "necrosis",
+      "question": "Is tumor necrosis observed?",
+      "answer": null,
+      "permissible_answers": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "scale": "10x",
+      "visual_focus": "Is tumor necrosis observed?",
+      "stage": "morphology",
+      "source": "report_or_visual",
+      "transitions": {
+        "Present": "pseudopalisading",
+        "default": "microvascular_proliferation",
+        "unknown": "microvascular_proliferation"
+      },
+      "next_question": {
+        "Present": "Is pseudopalisading around necrosis observed?",
+        "default": "Is microvascular proliferation observed?",
+        "unknown": "Is microvascular proliferation observed?"
+      }
+    },
+    "pseudopalisading": {
+      "node_id": "pseudopalisading",
+      "attribute": "pseudopalisading",
+      "question": "Is pseudopalisading around necrosis observed?",
+      "answer": null,
+      "permissible_answers": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "scale": "20x",
+      "visual_focus": "Is pseudopalisading around necrosis observed?",
+      "stage": "morphology",
+      "source": "report_or_visual",
+      "transitions": {
+        "default": "microvascular_proliferation"
+      },
+      "next_question": {
+        "default": "Is microvascular proliferation observed?"
+      }
+    },
+    "microvascular_proliferation": {
+      "node_id": "microvascular_proliferation",
+      "attribute": "microvascular_proliferation",
+      "question": "Is microvascular proliferation observed?",
+      "answer": null,
+      "permissible_answers": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "scale": "20x",
+      "visual_focus": "Is microvascular proliferation observed?",
+      "stage": "morphology",
+      "source": "report_or_visual",
+      "transitions": {
+        "default": "mitotic_activity"
+      },
+      "next_question": {
+        "default": "Is increased mitotic activity observed?"
+      }
+    },
+    "mitotic_activity": {
+      "node_id": "mitotic_activity",
+      "attribute": "mitotic_activity",
+      "question": "Is increased mitotic activity observed?",
+      "answer": null,
+      "permissible_answers": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "scale": "40x",
+      "visual_focus": "Is increased mitotic activity observed?",
+      "stage": "morphology",
+      "source": "report_or_visual",
+      "transitions": {
+        "default": "histological_type"
+      },
+      "next_question": {
+        "default": "What glial morphological hypothesis is supported by the accumulated evidence?"
+      }
+    },
+    "histological_type": {
+      "node_id": "histological_type",
+      "attribute": "morphological_hypothesis",
+      "question": "What glial morphological hypothesis is supported by the accumulated evidence?",
+      "answer": null,
+      "permissible_answers": [
+        "Astrocytic morphology",
+        "Oligodendroglial morphology",
+        "High-grade diffuse glioma morphology",
+        "Other",
+        "Indeterminate"
+      ],
+      "scale": "multi-scale",
+      "visual_focus": "What histological type is supported by the accumulated evidence?",
+      "stage": "hypothesis",
+      "source": "evidence_review",
+      "transitions": {
+        "default": "ancillary_review"
+      },
+      "next_question": {
+        "default": "Is additional pathology review or ancillary evidence needed or available?"
+      }
+    },
+    "who_grade": {
+      "node_id": "who_grade",
+      "attribute": "who_grade",
+      "question": "What WHO grade is explicitly documented with appropriate integrated evidence?",
+      "answer": null,
+      "permissible_answers": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "Other",
+        "Indeterminate"
+      ],
+      "scale": "multi-scale",
+      "visual_focus": "What WHO grade is explicitly documented with appropriate integrated evidence?",
+      "stage": "characterization",
+      "source": "report_only",
+      "transitions": {
+        "default": "diagnosis_synthesis"
+      },
+      "next_question": {
+        "default": "What diagnosis summary is supported by the collected evidence?"
+      }
+    },
+    "ancillary_review": {
+      "node_id": "ancillary_review",
+      "attribute": "ancillary_review",
+      "question": "Is additional pathology review or ancillary evidence needed or available?",
+      "answer": null,
+      "permissible_answers": [
+        "Required",
+        "Available",
+        "Not required",
+        "Indeterminate"
+      ],
+      "scale": "multi-scale",
+      "visual_focus": "Is additional pathology review or ancillary evidence needed or available?",
+      "stage": "review",
+      "source": "evidence_review",
+      "transitions": {
+        "default": "who_grade"
+      },
+      "next_question": {
+        "default": "What WHO grade is explicitly documented with appropriate integrated evidence?"
+      }
+    },
+    "diagnosis_synthesis": {
+      "node_id": "diagnosis_synthesis",
+      "attribute": "diagnosis_synthesis",
+      "question": "What diagnosis summary is supported by the collected evidence?",
+      "answer": null,
+      "permissible_answers": [],
+      "scale": "multi-scale",
+      "visual_focus": "What diagnosis summary is supported by the collected evidence?",
+      "stage": "synthesis",
+      "source": "derived",
+      "transitions": {},
+      "next_question": {}
+    }
+  },
+  "status": "research_template_not_clinically_validated"
+}

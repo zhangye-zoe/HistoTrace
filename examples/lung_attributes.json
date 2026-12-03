@@ -1,0 +1,6 @@
+{
+  "tumor_architecture": {"value":"Glandular","source":"visual","evidence":"Synthetic example: gland-like architecture"},
+  "gland_formation": {"value":"Present","source":"visual","evidence":"Synthetic example: definite glands"},
+  "growth_pattern": {"value":"Acinar","source":"visual","evidence":"Synthetic example: acinar structures"},
+  "histological_type": {"value":"Adenocarcinoma","source":"expert_review","evidence":"Synthetic example: reviewed glandular evidence","support_nodes":["gland_formation","growth_pattern"]}
+}

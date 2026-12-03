@@ -1,0 +1,37 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad=0.35, nodesep=0.34, ranksep=0.55, fontname="DejaVu Sans", fontsize=20, labelloc=t, label="Brain | Evidence-first diagnostic question graph"];
+node [shape=box, style="rounded,filled", color="#64748B", fontname="DejaVu Sans", fontsize=11, margin="0.15,0.09"];
+edge [color="#64748B", fontname="DejaVu Sans", fontsize=9, arrowsize=0.7];
+organ_context [label="What is the organ under\nassessment?\n[5x]", fillcolor="#E2E8F0"];
+tumor_architecture [label="What predominant glial morphology\nis observed?\n[5x]", fillcolor="#DDEFE9"];
+round_nuclei [label="Are round uniform nuclei with\noligodendroglial-like morphology\nobserved?\n[20x]", fillcolor="#DDEFE9"];
+branching_capillaries [label="Is delicate branching vasculature\nobserved?\n[10x]", fillcolor="#DDEFE9"];
+infiltrative_pattern [label="Is diffuse infiltration of brain\nparenchyma observed?\n[10x]", fillcolor="#DDEFE9"];
+hypercellularity [label="Is increased cellularity observed?\n[10x]", fillcolor="#DDEFE9"];
+nuclear_atypia [label="Is nuclear atypia observed?\n[20x]", fillcolor="#DDEFE9"];
+necrosis [label="Is tumor necrosis observed?\n[10x]", fillcolor="#DDEFE9"];
+pseudopalisading [label="Is pseudopalisading around\nnecrosis observed?\n[20x]", fillcolor="#DDEFE9"];
+microvascular_proliferation [label="Is microvascular proliferation\nobserved?\n[20x]", fillcolor="#DDEFE9"];
+mitotic_activity [label="Is increased mitotic activity\nobserved?\n[40x]", fillcolor="#DDEFE9"];
+histological_type [label="What glial morphological\nhypothesis is supported by the\naccumulated evidence?\n[multi-scale]", fillcolor="#FCE3AC"];
+who_grade [label="What WHO grade is explicitly\ndocumented with appropriate\nintegrated evidence?\n[multi-scale]", fillcolor="#DFE9FA"];
+ancillary_review [label="Is additional pathology review or\nancillary evidence needed or\navailable?\n[multi-scale]", fillcolor="#F8D8DA"];
+diagnosis_synthesis [label="What diagnosis summary is\nsupported by the collected\nevidence?\n[multi-scale]", fillcolor="#DDE2EF"];
+organ_context -> tumor_architecture [label=""];
+tumor_architecture -> round_nuclei [label="Oligodendroglial-like"];
+tumor_architecture -> hypercellularity [label="Diffuse infiltrative"];
+tumor_architecture -> infiltrative_pattern [label="default / unknown"];
+round_nuclei -> branching_capillaries [label=""];
+branching_capillaries -> hypercellularity [label=""];
+infiltrative_pattern -> hypercellularity [label=""];
+hypercellularity -> nuclear_atypia [label=""];
+nuclear_atypia -> necrosis [label=""];
+necrosis -> pseudopalisading [label="Present"];
+necrosis -> microvascular_proliferation [label="default / unknown"];
+pseudopalisading -> microvascular_proliferation [label=""];
+microvascular_proliferation -> mitotic_activity [label=""];
+mitotic_activity -> histological_type [label=""];
+histological_type -> ancillary_review [label=""];
+who_grade -> diagnosis_synthesis [label=""];
+ancillary_review -> who_grade [label=""];
+}

@@ -1,0 +1,457 @@
+{
+  "schema_version": "3.0",
+  "organ": "Esophagus",
+  "entry": "organ_context",
+  "terminal": "diagnosis_synthesis",
+  "nodes": {
+    "organ_context": {
+      "node_id": "organ_context",
+      "attribute": "organ_context",
+      "question": "What is the organ under assessment?",
+      "answer": null,
+      "permissible_answers": [
+        "Esophagus"
+      ],
+      "scale": "5x",
+      "visual_focus": "What is the organ under assessment?",
+      "stage": "orientation",
+      "source": "metadata",
+      "transitions": {
+        "default": "tumor_architecture"
+      },
+      "next_question": {
+        "default": "What predominant tumor morphology is observed?"
+      }
+    },
+    "tumor_architecture": {
+      "node_id": "tumor_architecture",
+      "attribute": "tumor_architecture",
+      "question": "What predominant tumor morphology is observed?",
+      "answer": null,
+      "permissible_answers": [
+        "Glandular",
+        "Squamoid",
+        "Solid",
+        "Mixed",
+        "Other",
+        "Indeterminate"
+      ],
+      "scale": "5x",
+      "visual_focus": "What predominant tumor morphology is observed?",
+      "stage": "morphology",
+      "source": "report_or_visual",
+      "transitions": {
+        "Glandular": "gland_formation",
+        "Squamoid": "keratinization",
+        "default": "ambiguous_glands",
+        "unknown": "ambiguous_glands"
+      },
+      "next_question": {
+        "Glandular": "Is definite gland formation observed?",
+        "Squamoid": "Is keratinization observed?",
+        "default": "Is gland formation observed on additional review?",
+        "unknown": "Is gland formation observed on additional review?"
+      }
+    },
+    "gland_formation": {
+      "node_id": "gland_formation",
+      "attribute": "gland_formation",
+      "question": "Is definite gland formation observed?",
+      "answer": null,
+      "permissible_answers": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "scale": "10x",
+      "visual_focus": "Is definite gland formation observed?",
+      "stage": "morphology",
+      "source": "report_or_visual",
+      "transitions": {
+        "Present": "barrett_mucosa",
+        "default": "mucin",
+        "unknown": "mucin"
+      },
+      "next_question": {
+        "Present": "Is Barrett-associated mucosa observed?",
+        "default": "Is tumor-associated mucin observed?",
+        "unknown": "Is tumor-associated mucin observed?"
+      }
+    },
+    "mucin": {
+      "node_id": "mucin",
+      "attribute": "mucin",
+      "question": "Is tumor-associated mucin observed?",
+      "answer": null,
+      "permissible_answers": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "scale": "20x",
+      "visual_focus": "Is tumor-associated mucin observed?",
+      "stage": "morphology",
+      "source": "report_or_visual",
+      "transitions": {
+        "Present": "nuclear_atypia",
+        "default": "ambiguous_keratin",
+        "unknown": "ambiguous_keratin"
+      },
+      "next_question": {
+        "Present": "Is nuclear atypia observed?",
+        "default": "Is keratinization observed on additional review?",
+        "unknown": "Is keratinization observed on additional review?"
+      }
+    },
+    "keratinization": {
+      "node_id": "keratinization",
+      "attribute": "keratinization",
+      "question": "Is keratinization observed?",
+      "answer": null,
+      "permissible_answers": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "scale": "20x",
+      "visual_focus": "Is keratinization observed?",
+      "stage": "morphology",
+      "source": "report_or_visual",
+      "transitions": {
+        "Present": "keratin_pearl",
+        "default": "intercellular_bridges",
+        "unknown": "intercellular_bridges"
+      },
+      "next_question": {
+        "Present": "Are keratin pearls observed?",
+        "default": "Are intercellular bridges observed?",
+        "unknown": "Are intercellular bridges observed?"
+      }
+    },
+    "keratin_pearl": {
+      "node_id": "keratin_pearl",
+      "attribute": "keratin_pearl",
+      "question": "Are keratin pearls observed?",
+      "answer": null,
+      "permissible_answers": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "scale": "10x",
+      "visual_focus": "Are keratin pearls observed?",
+      "stage": "morphology",
+      "source": "report_or_visual",
+      "transitions": {
+        "default": "histological_type"
+      },
+      "next_question": {
+        "default": "What histological type is supported by the accumulated evidence?"
+      }
+    },
+    "intercellular_bridges": {
+      "node_id": "intercellular_bridges",
+      "attribute": "intercellular_bridges",
+      "question": "Are intercellular bridges observed?",
+      "answer": null,
+      "permissible_answers": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "scale": "40x",
+      "visual_focus": "Are intercellular bridges observed?",
+      "stage": "morphology",
+      "source": "report_or_visual",
+      "transitions": {
+        "Present": "histological_type",
+        "default": "ambiguous_glands",
+        "unknown": "ambiguous_glands"
+      },
+      "next_question": {
+        "Present": "What histological type is supported by the accumulated evidence?",
+        "default": "Is gland formation observed on additional review?",
+        "unknown": "Is gland formation observed on additional review?"
+      }
+    },
+    "ambiguous_glands": {
+      "node_id": "ambiguous_glands",
+      "attribute": "gland_formation",
+      "question": "Is gland formation observed on additional review?",
+      "answer": null,
+      "permissible_answers": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "scale": "20x",
+      "visual_focus": "Is gland formation observed on additional review?",
+      "stage": "morphology",
+      "source": "report_or_visual",
+      "transitions": {
+        "default": "ambiguous_keratin"
+      },
+      "next_question": {
+        "default": "Is keratinization observed on additional review?"
+      }
+    },
+    "ambiguous_keratin": {
+      "node_id": "ambiguous_keratin",
+      "attribute": "keratinization",
+      "question": "Is keratinization observed on additional review?",
+      "answer": null,
+      "permissible_answers": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "scale": "20x",
+      "visual_focus": "Is keratinization observed on additional review?",
+      "stage": "morphology",
+      "source": "report_or_visual",
+      "transitions": {
+        "default": "ambiguous_bridges"
+      },
+      "next_question": {
+        "default": "Are intercellular bridges observed on additional review?"
+      }
+    },
+    "ambiguous_bridges": {
+      "node_id": "ambiguous_bridges",
+      "attribute": "intercellular_bridges",
+      "question": "Are intercellular bridges observed on additional review?",
+      "answer": null,
+      "permissible_answers": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "scale": "40x",
+      "visual_focus": "Are intercellular bridges observed on additional review?",
+      "stage": "morphology",
+      "source": "report_or_visual",
+      "transitions": {
+        "default": "nuclear_atypia"
+      },
+      "next_question": {
+        "default": "Is nuclear atypia observed?"
+      }
+    },
+    "nuclear_atypia": {
+      "node_id": "nuclear_atypia",
+      "attribute": "nuclear_atypia",
+      "question": "Is nuclear atypia observed?",
+      "answer": null,
+      "permissible_answers": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "scale": "40x",
+      "visual_focus": "Is nuclear atypia observed?",
+      "stage": "morphology",
+      "source": "report_or_visual",
+      "transitions": {
+        "default": "histological_type"
+      },
+      "next_question": {
+        "default": "What histological type is supported by the accumulated evidence?"
+      }
+    },
+    "barrett_mucosa": {
+      "node_id": "barrett_mucosa",
+      "attribute": "barrett_mucosa",
+      "question": "Is Barrett-associated mucosa observed?",
+      "answer": null,
+      "permissible_answers": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "scale": "10x",
+      "visual_focus": "Is Barrett-associated mucosa observed?",
+      "stage": "morphology",
+      "source": "report_or_visual",
+      "transitions": {
+        "default": "histological_type"
+      },
+      "next_question": {
+        "default": "What histological type is supported by the accumulated evidence?"
+      }
+    },
+    "histological_type": {
+      "node_id": "histological_type",
+      "attribute": "histological_type",
+      "question": "What histological type is supported by the accumulated evidence?",
+      "answer": null,
+      "permissible_answers": [
+        "Adenocarcinoma",
+        "Squamous cell carcinoma",
+        "Other",
+        "Indeterminate"
+      ],
+      "scale": "multi-scale",
+      "visual_focus": "What histological type is supported by the accumulated evidence?",
+      "stage": "hypothesis",
+      "source": "evidence_review",
+      "transitions": {
+        "Adenocarcinoma": "adeno_barrett",
+        "Squamous cell carcinoma": "differentiation",
+        "default": "ancillary_review",
+        "unknown": "ancillary_review"
+      },
+      "next_question": {
+        "Adenocarcinoma": "Is dysplasia in adjacent Barrett-associated mucosa observed?",
+        "Squamous cell carcinoma": "What degree of differentiation is supported?",
+        "default": "Is additional pathology review or ancillary evidence needed or available?",
+        "unknown": "Is additional pathology review or ancillary evidence needed or available?"
+      }
+    },
+    "adeno_barrett": {
+      "node_id": "adeno_barrett",
+      "attribute": "barrett_dysplasia",
+      "question": "Is dysplasia in adjacent Barrett-associated mucosa observed?",
+      "answer": null,
+      "permissible_answers": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "scale": "20x",
+      "visual_focus": "Is dysplasia in adjacent Barrett-associated mucosa observed?",
+      "stage": "characterization",
+      "source": "report_or_visual",
+      "transitions": {
+        "default": "differentiation"
+      },
+      "next_question": {
+        "default": "What degree of differentiation is supported?"
+      }
+    },
+    "differentiation": {
+      "node_id": "differentiation",
+      "attribute": "differentiation",
+      "question": "What degree of differentiation is supported?",
+      "answer": null,
+      "permissible_answers": [
+        "Well differentiated",
+        "Moderately differentiated",
+        "Poorly differentiated",
+        "Other",
+        "Indeterminate"
+      ],
+      "scale": "multi-scale",
+      "visual_focus": "What degree of differentiation is supported?",
+      "stage": "characterization",
+      "source": "report_or_visual",
+      "transitions": {
+        "default": "invasion_layer"
+      },
+      "next_question": {
+        "default": "What deepest represented invasion layer is demonstrated?"
+      }
+    },
+    "invasion_layer": {
+      "node_id": "invasion_layer",
+      "attribute": "invasion_layer",
+      "question": "What deepest represented invasion layer is demonstrated?",
+      "answer": null,
+      "permissible_answers": [
+        "Mucosa",
+        "Submucosa",
+        "Muscularis propria",
+        "Adventitia",
+        "Other",
+        "Indeterminate"
+      ],
+      "scale": "5x",
+      "visual_focus": "What deepest represented invasion layer is demonstrated?",
+      "stage": "characterization",
+      "source": "report_or_visual",
+      "transitions": {
+        "default": "lymphovascular_invasion"
+      },
+      "next_question": {
+        "default": "Is lymphovascular invasion demonstrated?"
+      }
+    },
+    "lymphovascular_invasion": {
+      "node_id": "lymphovascular_invasion",
+      "attribute": "lymphovascular_invasion",
+      "question": "Is lymphovascular invasion demonstrated?",
+      "answer": null,
+      "permissible_answers": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "scale": "20x",
+      "visual_focus": "Is lymphovascular invasion demonstrated?",
+      "stage": "characterization",
+      "source": "report_or_visual",
+      "transitions": {
+        "default": "perineural_invasion"
+      },
+      "next_question": {
+        "default": "Is perineural invasion demonstrated?"
+      }
+    },
+    "perineural_invasion": {
+      "node_id": "perineural_invasion",
+      "attribute": "perineural_invasion",
+      "question": "Is perineural invasion demonstrated?",
+      "answer": null,
+      "permissible_answers": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "scale": "20x",
+      "visual_focus": "Is perineural invasion demonstrated?",
+      "stage": "characterization",
+      "source": "report_or_visual",
+      "transitions": {
+        "default": "diagnosis_synthesis"
+      },
+      "next_question": {
+        "default": "What diagnosis summary is supported by the collected evidence?"
+      }
+    },
+    "ancillary_review": {
+      "node_id": "ancillary_review",
+      "attribute": "ancillary_review",
+      "question": "Is additional pathology review or ancillary evidence needed or available?",
+      "answer": null,
+      "permissible_answers": [
+        "Required",
+        "Available",
+        "Not required",
+        "Indeterminate"
+      ],
+      "scale": "multi-scale",
+      "visual_focus": "Is additional pathology review or ancillary evidence needed or available?",
+      "stage": "review",
+      "source": "evidence_review",
+      "transitions": {
+        "default": "invasion_layer"
+      },
+      "next_question": {
+        "default": "What deepest represented invasion layer is demonstrated?"
+      }
+    },
+    "diagnosis_synthesis": {
+      "node_id": "diagnosis_synthesis",
+      "attribute": "diagnosis_synthesis",
+      "question": "What diagnosis summary is supported by the collected evidence?",
+      "answer": null,
+      "permissible_answers": [],
+      "scale": "multi-scale",
+      "visual_focus": "What diagnosis summary is supported by the collected evidence?",
+      "stage": "synthesis",
+      "source": "derived",
+      "transitions": {},
+      "next_question": {}
+    }
+  },
+  "status": "research_template_not_clinically_validated"
+}

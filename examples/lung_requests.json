@@ -1,0 +1,199 @@
+[
+  {
+    "node_id": "tumor_architecture",
+    "attribute": "tumor_architecture",
+    "question": "What predominant tumor morphology is observed?",
+    "permissible_answers": [
+      "Glandular",
+      "Squamoid",
+      "Solid",
+      "Mixed",
+      "Other",
+      "Indeterminate"
+    ],
+    "source": "report_or_visual"
+  },
+  {
+    "node_id": "gland_formation",
+    "attribute": "gland_formation",
+    "question": "Is definite gland formation observed?",
+    "permissible_answers": [
+      "Present",
+      "Absent",
+      "Indeterminate"
+    ],
+    "source": "report_or_visual"
+  },
+  {
+    "node_id": "mucin",
+    "attribute": "mucin",
+    "question": "Is tumor-associated mucin observed?",
+    "permissible_answers": [
+      "Present",
+      "Absent",
+      "Indeterminate"
+    ],
+    "source": "report_or_visual"
+  },
+  {
+    "node_id": "keratinization",
+    "attribute": "keratinization",
+    "question": "Is keratinization observed?",
+    "permissible_answers": [
+      "Present",
+      "Absent",
+      "Indeterminate"
+    ],
+    "source": "report_or_visual"
+  },
+  {
+    "node_id": "keratin_pearl",
+    "attribute": "keratin_pearl",
+    "question": "Are keratin pearls observed?",
+    "permissible_answers": [
+      "Present",
+      "Absent",
+      "Indeterminate"
+    ],
+    "source": "report_or_visual"
+  },
+  {
+    "node_id": "intercellular_bridges",
+    "attribute": "intercellular_bridges",
+    "question": "Are intercellular bridges observed?",
+    "permissible_answers": [
+      "Present",
+      "Absent",
+      "Indeterminate"
+    ],
+    "source": "report_or_visual"
+  },
+  {
+    "node_id": "ambiguous_glands",
+    "attribute": "gland_formation",
+    "question": "Is gland formation observed on additional review?",
+    "permissible_answers": [
+      "Present",
+      "Absent",
+      "Indeterminate"
+    ],
+    "source": "report_or_visual"
+  },
+  {
+    "node_id": "ambiguous_keratin",
+    "attribute": "keratinization",
+    "question": "Is keratinization observed on additional review?",
+    "permissible_answers": [
+      "Present",
+      "Absent",
+      "Indeterminate"
+    ],
+    "source": "report_or_visual"
+  },
+  {
+    "node_id": "ambiguous_bridges",
+    "attribute": "intercellular_bridges",
+    "question": "Are intercellular bridges observed on additional review?",
+    "permissible_answers": [
+      "Present",
+      "Absent",
+      "Indeterminate"
+    ],
+    "source": "report_or_visual"
+  },
+  {
+    "node_id": "nuclear_atypia",
+    "attribute": "nuclear_atypia",
+    "question": "Is nuclear atypia observed?",
+    "permissible_answers": [
+      "Present",
+      "Absent",
+      "Indeterminate"
+    ],
+    "source": "report_or_visual"
+  },
+  {
+    "node_id": "growth_pattern",
+    "attribute": "growth_pattern",
+    "question": "What growth pattern is observed?",
+    "permissible_answers": [
+      "Lepidic",
+      "Acinar",
+      "Papillary",
+      "Micropapillary",
+      "Solid",
+      "Mixed",
+      "Other",
+      "Indeterminate"
+    ],
+    "source": "report_or_visual"
+  },
+  {
+    "node_id": "adeno_pattern",
+    "attribute": "high_grade_growth_pattern",
+    "question": "Are high-grade architectural patterns (solid, micropapillary or complex glandular) observed?",
+    "permissible_answers": [
+      "Present",
+      "Absent",
+      "Indeterminate"
+    ],
+    "source": "report_or_visual"
+  },
+  {
+    "node_id": "necrosis",
+    "attribute": "necrosis",
+    "question": "Is tumor necrosis observed?",
+    "permissible_answers": [
+      "Present",
+      "Absent",
+      "Indeterminate"
+    ],
+    "source": "report_or_visual"
+  },
+  {
+    "node_id": "differentiation",
+    "attribute": "differentiation",
+    "question": "What differentiation is documented or supported where applicable?",
+    "permissible_answers": [
+      "Well differentiated",
+      "Moderately differentiated",
+      "Poorly differentiated",
+      "Other",
+      "Indeterminate"
+    ],
+    "source": "report_or_visual"
+  },
+  {
+    "node_id": "mitotic_activity",
+    "attribute": "mitotic_activity",
+    "question": "Is increased mitotic activity observed?",
+    "permissible_answers": [
+      "Present",
+      "Absent",
+      "Indeterminate"
+    ],
+    "source": "report_or_visual"
+  },
+  {
+    "node_id": "pleural_invasion",
+    "attribute": "pleural_invasion",
+    "question": "Is pleural invasion demonstrated?",
+    "permissible_answers": [
+      "Present",
+      "Absent",
+      "Indeterminate"
+    ],
+    "source": "report_or_visual"
+  },
+  {
+    "node_id": "vascular_invasion",
+    "attribute": "vascular_invasion",
+    "question": "Is vascular invasion demonstrated?",
+    "permissible_answers": [
+      "Present",
+      "Absent",
+      "Indeterminate"
+    ],
+    "source": "report_or_visual"
+  }
+]

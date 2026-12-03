@@ -1,0 +1,430 @@
+{
+  "schema_version": "3.0",
+  "organ": "Breast",
+  "entry": "organ_context",
+  "terminal": "diagnosis_synthesis",
+  "nodes": {
+    "organ_context": {
+      "node_id": "organ_context",
+      "attribute": "organ_context",
+      "question": "What is the organ under assessment?",
+      "answer": null,
+      "permissible_answers": [
+        "Breast"
+      ],
+      "scale": "5x",
+      "visual_focus": "What is the organ under assessment?",
+      "stage": "orientation",
+      "source": "metadata",
+      "transitions": {
+        "default": "tumor_architecture"
+      },
+      "next_question": {
+        "default": "What predominant tumor architecture is observed?"
+      }
+    },
+    "tumor_architecture": {
+      "node_id": "tumor_architecture",
+      "attribute": "tumor_architecture",
+      "question": "What predominant tumor architecture is observed?",
+      "answer": null,
+      "permissible_answers": [
+        "Glandular",
+        "Discohesive",
+        "Duct-confined",
+        "Other",
+        "Mixed",
+        "Indeterminate"
+      ],
+      "scale": "5x",
+      "visual_focus": "What predominant tumor architecture is observed?",
+      "stage": "morphology",
+      "source": "report_or_visual",
+      "transitions": {
+        "Glandular": "gland_formation",
+        "Discohesive": "single_file",
+        "Duct-confined": "duct_confinement",
+        "default": "gland_formation",
+        "unknown": "gland_formation"
+      },
+      "next_question": {
+        "Glandular": "Is gland or tubule formation observed?",
+        "Discohesive": "Is discohesive single-file infiltration observed?",
+        "Duct-confined": "Is atypical epithelial proliferation confined to ducts?",
+        "default": "Is gland or tubule formation observed?",
+        "unknown": "Is gland or tubule formation observed?"
+      }
+    },
+    "gland_formation": {
+      "node_id": "gland_formation",
+      "attribute": "gland_formation",
+      "question": "Is gland or tubule formation observed?",
+      "answer": null,
+      "permissible_answers": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "scale": "10x",
+      "visual_focus": "Is gland or tubule formation observed?",
+      "stage": "morphology",
+      "source": "report_or_visual",
+      "transitions": {
+        "Present": "stromal_invasion",
+        "default": "single_file",
+        "unknown": "single_file"
+      },
+      "next_question": {
+        "Present": "Is stromal invasion demonstrated?",
+        "default": "Is discohesive single-file infiltration observed?",
+        "unknown": "Is discohesive single-file infiltration observed?"
+      }
+    },
+    "single_file": {
+      "node_id": "single_file",
+      "attribute": "single_file",
+      "question": "Is discohesive single-file infiltration observed?",
+      "answer": null,
+      "permissible_answers": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "scale": "20x",
+      "visual_focus": "Is discohesive single-file infiltration observed?",
+      "stage": "morphology",
+      "source": "report_or_visual",
+      "transitions": {
+        "default": "stromal_invasion"
+      },
+      "next_question": {
+        "default": "Is stromal invasion demonstrated?"
+      }
+    },
+    "duct_confinement": {
+      "node_id": "duct_confinement",
+      "attribute": "duct_confinement",
+      "question": "Is atypical epithelial proliferation confined to ducts?",
+      "answer": null,
+      "permissible_answers": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "scale": "10x",
+      "visual_focus": "Is atypical epithelial proliferation confined to ducts?",
+      "stage": "morphology",
+      "source": "report_or_visual",
+      "transitions": {
+        "default": "stromal_invasion"
+      },
+      "next_question": {
+        "default": "Is stromal invasion demonstrated?"
+      }
+    },
+    "stromal_invasion": {
+      "node_id": "stromal_invasion",
+      "attribute": "stromal_invasion",
+      "question": "Is stromal invasion demonstrated?",
+      "answer": null,
+      "permissible_answers": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "scale": "10x",
+      "visual_focus": "Is stromal invasion demonstrated?",
+      "stage": "morphology",
+      "source": "report_or_visual",
+      "transitions": {
+        "Present": "nuclear_atypia",
+        "Absent": "dcis",
+        "default": "invasion_interface",
+        "unknown": "invasion_interface"
+      },
+      "next_question": {
+        "Present": "Is nuclear atypia observed?",
+        "Absent": "Is ductal carcinoma in situ observed?",
+        "default": "Is the tumor–stroma interface sufficiently represented for invasion assessment?",
+        "unknown": "Is the tumor–stroma interface sufficiently represented for invasion assessment?"
+      }
+    },
+    "invasion_interface": {
+      "node_id": "invasion_interface",
+      "attribute": "invasion_interface",
+      "question": "Is the tumor–stroma interface sufficiently represented for invasion assessment?",
+      "answer": null,
+      "permissible_answers": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "scale": "20x",
+      "visual_focus": "Is the tumor–stroma interface sufficiently represented for invasion assessment?",
+      "stage": "morphology",
+      "source": "report_or_visual",
+      "transitions": {
+        "default": "nuclear_atypia"
+      },
+      "next_question": {
+        "default": "Is nuclear atypia observed?"
+      }
+    },
+    "nuclear_atypia": {
+      "node_id": "nuclear_atypia",
+      "attribute": "nuclear_atypia",
+      "question": "Is nuclear atypia observed?",
+      "answer": null,
+      "permissible_answers": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "scale": "20x",
+      "visual_focus": "Is nuclear atypia observed?",
+      "stage": "morphology",
+      "source": "report_or_visual",
+      "transitions": {
+        "default": "histological_type"
+      },
+      "next_question": {
+        "default": "What histological type is supported by the accumulated evidence?"
+      }
+    },
+    "dcis": {
+      "node_id": "dcis",
+      "attribute": "dcis",
+      "question": "Is ductal carcinoma in situ observed?",
+      "answer": null,
+      "permissible_answers": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "scale": "10x",
+      "visual_focus": "Is ductal carcinoma in situ observed?",
+      "stage": "morphology",
+      "source": "report_or_visual",
+      "transitions": {
+        "default": "histological_type"
+      },
+      "next_question": {
+        "default": "What histological type is supported by the accumulated evidence?"
+      }
+    },
+    "histological_type": {
+      "node_id": "histological_type",
+      "attribute": "histological_type",
+      "question": "What histological type is supported by the accumulated evidence?",
+      "answer": null,
+      "permissible_answers": [
+        "Invasive ductal carcinoma",
+        "Invasive lobular carcinoma",
+        "Ductal carcinoma in situ",
+        "Other",
+        "Indeterminate"
+      ],
+      "scale": "multi-scale",
+      "visual_focus": "What histological type is supported by the accumulated evidence?",
+      "stage": "hypothesis",
+      "source": "evidence_review",
+      "transitions": {
+        "Invasive ductal carcinoma": "associated_dcis",
+        "Invasive lobular carcinoma": "tubule_score",
+        "Ductal carcinoma in situ": "dcis_nuclear_grade",
+        "default": "ancillary_review",
+        "unknown": "ancillary_review"
+      },
+      "next_question": {
+        "Invasive ductal carcinoma": "Is an associated in situ ductal component observed?",
+        "Invasive lobular carcinoma": "What is the tubule formation score?",
+        "Ductal carcinoma in situ": "What is the nuclear grade of the in situ component?",
+        "default": "Is additional pathology review or ancillary evidence needed or available?",
+        "unknown": "Is additional pathology review or ancillary evidence needed or available?"
+      }
+    },
+    "associated_dcis": {
+      "node_id": "associated_dcis",
+      "attribute": "dcis",
+      "question": "Is an associated in situ ductal component observed?",
+      "answer": null,
+      "permissible_answers": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "scale": "10x",
+      "visual_focus": "Is an associated in situ ductal component observed?",
+      "stage": "characterization",
+      "source": "report_or_visual",
+      "transitions": {
+        "default": "tubule_score"
+      },
+      "next_question": {
+        "default": "What is the tubule formation score?"
+      }
+    },
+    "dcis_nuclear_grade": {
+      "node_id": "dcis_nuclear_grade",
+      "attribute": "dcis_nuclear_grade",
+      "question": "What is the nuclear grade of the in situ component?",
+      "answer": null,
+      "permissible_answers": [
+        "1",
+        "2",
+        "3"
+      ],
+      "scale": "20x",
+      "visual_focus": "What is the nuclear grade of the in situ component?",
+      "stage": "characterization",
+      "source": "report_or_visual",
+      "transitions": {
+        "default": "diagnosis_synthesis"
+      },
+      "next_question": {
+        "default": "What diagnosis summary is supported by the collected evidence?"
+      }
+    },
+    "tubule_score": {
+      "node_id": "tubule_score",
+      "attribute": "tubule_score",
+      "question": "What is the tubule formation score?",
+      "answer": null,
+      "permissible_answers": [
+        "1",
+        "2",
+        "3"
+      ],
+      "scale": "10x",
+      "visual_focus": "What is the tubule formation score?",
+      "stage": "characterization",
+      "source": "report_or_visual",
+      "transitions": {
+        "default": "nuclear_score"
+      },
+      "next_question": {
+        "default": "What is the nuclear pleomorphism score?"
+      }
+    },
+    "nuclear_score": {
+      "node_id": "nuclear_score",
+      "attribute": "nuclear_score",
+      "question": "What is the nuclear pleomorphism score?",
+      "answer": null,
+      "permissible_answers": [
+        "1",
+        "2",
+        "3"
+      ],
+      "scale": "20x",
+      "visual_focus": "What is the nuclear pleomorphism score?",
+      "stage": "characterization",
+      "source": "report_or_visual",
+      "transitions": {
+        "default": "mitotic_score"
+      },
+      "next_question": {
+        "default": "What is the mitotic score?"
+      }
+    },
+    "mitotic_score": {
+      "node_id": "mitotic_score",
+      "attribute": "mitotic_score",
+      "question": "What is the mitotic score?",
+      "answer": null,
+      "permissible_answers": [
+        "1",
+        "2",
+        "3"
+      ],
+      "scale": "40x",
+      "visual_focus": "What is the mitotic score?",
+      "stage": "characterization",
+      "source": "report_or_visual",
+      "transitions": {
+        "default": "histological_grade"
+      },
+      "next_question": {
+        "default": "What Nottingham grade is supported?"
+      }
+    },
+    "histological_grade": {
+      "node_id": "histological_grade",
+      "attribute": "histological_grade",
+      "question": "What Nottingham grade is supported?",
+      "answer": null,
+      "permissible_answers": [
+        "1",
+        "2",
+        "3"
+      ],
+      "scale": "multi-scale",
+      "visual_focus": "What Nottingham grade is supported?",
+      "stage": "characterization",
+      "source": "evidence_review",
+      "transitions": {
+        "default": "lymphovascular_invasion"
+      },
+      "next_question": {
+        "default": "Is lymphovascular invasion observed?"
+      }
+    },
+    "lymphovascular_invasion": {
+      "node_id": "lymphovascular_invasion",
+      "attribute": "lymphovascular_invasion",
+      "question": "Is lymphovascular invasion observed?",
+      "answer": null,
+      "permissible_answers": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "scale": "20x",
+      "visual_focus": "Is lymphovascular invasion observed?",
+      "stage": "characterization",
+      "source": "report_or_visual",
+      "transitions": {
+        "default": "diagnosis_synthesis"
+      },
+      "next_question": {
+        "default": "What diagnosis summary is supported by the collected evidence?"
+      }
+    },
+    "ancillary_review": {
+      "node_id": "ancillary_review",
+      "attribute": "ancillary_review",
+      "question": "Is additional pathology review or ancillary evidence needed or available?",
+      "answer": null,
+      "permissible_answers": [
+        "Required",
+        "Available",
+        "Not required",
+        "Indeterminate"
+      ],
+      "scale": "multi-scale",
+      "visual_focus": "Is additional pathology review or ancillary evidence needed or available?",
+      "stage": "review",
+      "source": "evidence_review",
+      "transitions": {
+        "default": "lymphovascular_invasion"
+      },
+      "next_question": {
+        "default": "Is lymphovascular invasion observed?"
+      }
+    },
+    "diagnosis_synthesis": {
+      "node_id": "diagnosis_synthesis",
+      "attribute": "diagnosis_synthesis",
+      "question": "What diagnosis summary is supported by the collected evidence?",
+      "answer": null,
+      "permissible_answers": [],
+      "scale": "multi-scale",
+      "visual_focus": "What diagnosis summary is supported by the collected evidence?",
+      "stage": "synthesis",
+      "source": "derived",
+      "transitions": {},
+      "next_question": {}
+    }
+  },
+  "status": "research_template_not_clinically_validated"
+}

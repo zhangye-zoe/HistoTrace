@@ -1,0 +1,434 @@
+[
+  {
+    "nodes": [
+      "E00",
+      "E11",
+      "E12",
+      "E13",
+      "E80",
+      "E81",
+      "E82",
+      "E83",
+      "E99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "E00",
+      "E11",
+      "E12",
+      "E13",
+      "E80",
+      "E84",
+      "E81",
+      "E82",
+      "E83",
+      "E99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "E00",
+      "E11",
+      "E12",
+      "E13",
+      "E80",
+      "E85",
+      "E81",
+      "E82",
+      "E83",
+      "E99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "E00",
+      "E11",
+      "E12",
+      "E80",
+      "E81",
+      "E82",
+      "E83",
+      "E99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "E00",
+      "E11",
+      "E12",
+      "E80",
+      "E84",
+      "E81",
+      "E82",
+      "E83",
+      "E99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "E00",
+      "E11",
+      "E12",
+      "E80",
+      "E85",
+      "E81",
+      "E82",
+      "E83",
+      "E99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "E00",
+      "E11",
+      "E98"
+    ],
+    "terminal": "diagnostic_sufficiency"
+  },
+  {
+    "nodes": [
+      "E00",
+      "E21",
+      "E22",
+      "E80",
+      "E81",
+      "E82",
+      "E83",
+      "E99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "E00",
+      "E21",
+      "E22",
+      "E80",
+      "E84",
+      "E81",
+      "E82",
+      "E83",
+      "E99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "E00",
+      "E21",
+      "E22",
+      "E80",
+      "E85",
+      "E81",
+      "E82",
+      "E83",
+      "E99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "E00",
+      "E21",
+      "E22",
+      "E98"
+    ],
+    "terminal": "diagnostic_sufficiency"
+  },
+  {
+    "nodes": [
+      "E00",
+      "E21",
+      "E23",
+      "E22",
+      "E80",
+      "E81",
+      "E82",
+      "E83",
+      "E99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "E00",
+      "E21",
+      "E23",
+      "E22",
+      "E80",
+      "E84",
+      "E81",
+      "E82",
+      "E83",
+      "E99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "E00",
+      "E21",
+      "E23",
+      "E22",
+      "E80",
+      "E85",
+      "E81",
+      "E82",
+      "E83",
+      "E99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "E00",
+      "E21",
+      "E23",
+      "E22",
+      "E98"
+    ],
+    "terminal": "diagnostic_sufficiency"
+  },
+  {
+    "nodes": [
+      "E00",
+      "E21",
+      "E98"
+    ],
+    "terminal": "diagnostic_sufficiency"
+  },
+  {
+    "nodes": [
+      "E00",
+      "E31",
+      "E32",
+      "E80",
+      "E81",
+      "E82",
+      "E83",
+      "E99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "E00",
+      "E31",
+      "E32",
+      "E80",
+      "E84",
+      "E81",
+      "E82",
+      "E83",
+      "E99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "E00",
+      "E31",
+      "E32",
+      "E80",
+      "E85",
+      "E81",
+      "E82",
+      "E83",
+      "E99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "E00",
+      "E31",
+      "E32",
+      "E98"
+    ],
+    "terminal": "diagnostic_sufficiency"
+  },
+  {
+    "nodes": [
+      "E00",
+      "E31",
+      "E98"
+    ],
+    "terminal": "diagnostic_sufficiency"
+  },
+  {
+    "nodes": [
+      "E00",
+      "E41",
+      "E42",
+      "E80",
+      "E81",
+      "E82",
+      "E83",
+      "E99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "E00",
+      "E41",
+      "E42",
+      "E80",
+      "E84",
+      "E81",
+      "E82",
+      "E83",
+      "E99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "E00",
+      "E41",
+      "E42",
+      "E80",
+      "E85",
+      "E81",
+      "E82",
+      "E83",
+      "E99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "E00",
+      "E41",
+      "E42",
+      "E98"
+    ],
+    "terminal": "diagnostic_sufficiency"
+  },
+  {
+    "nodes": [
+      "E00",
+      "E41",
+      "E98"
+    ],
+    "terminal": "diagnostic_sufficiency"
+  },
+  {
+    "nodes": [
+      "E00",
+      "E51",
+      "E52",
+      "E80",
+      "E81",
+      "E82",
+      "E83",
+      "E99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "E00",
+      "E51",
+      "E52",
+      "E80",
+      "E84",
+      "E81",
+      "E82",
+      "E83",
+      "E99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "E00",
+      "E51",
+      "E52",
+      "E80",
+      "E85",
+      "E81",
+      "E82",
+      "E83",
+      "E99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "E00",
+      "E51",
+      "E52",
+      "E98"
+    ],
+    "terminal": "diagnostic_sufficiency"
+  },
+  {
+    "nodes": [
+      "E00",
+      "E51",
+      "E98"
+    ],
+    "terminal": "diagnostic_sufficiency"
+  },
+  {
+    "nodes": [
+      "E00",
+      "E61",
+      "E80",
+      "E81",
+      "E82",
+      "E83",
+      "E99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "E00",
+      "E61",
+      "E80",
+      "E84",
+      "E81",
+      "E82",
+      "E83",
+      "E99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "E00",
+      "E61",
+      "E80",
+      "E85",
+      "E81",
+      "E82",
+      "E83",
+      "E99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "E00",
+      "E61",
+      "E98"
+    ],
+    "terminal": "diagnostic_sufficiency"
+  },
+  {
+    "nodes": [
+      "E00",
+      "E98"
+    ],
+    "terminal": "diagnostic_sufficiency"
+  }
+]

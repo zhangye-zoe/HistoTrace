@@ -1,0 +1,410 @@
+[
+  {
+    "nodes": [
+      "B00",
+      "B11",
+      "B12",
+      "B80",
+      "B81",
+      "B82",
+      "B84",
+      "B99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B11",
+      "B12",
+      "B80",
+      "B81",
+      "B82",
+      "B99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B11",
+      "B12",
+      "B80",
+      "B81",
+      "B83",
+      "B82",
+      "B84",
+      "B99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B11",
+      "B12",
+      "B80",
+      "B81",
+      "B83",
+      "B82",
+      "B99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B11",
+      "B12",
+      "B98"
+    ],
+    "terminal": "diagnostic_sufficiency"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B11",
+      "B98"
+    ],
+    "terminal": "diagnostic_sufficiency"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B21",
+      "B22",
+      "B80",
+      "B81",
+      "B82",
+      "B84",
+      "B99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B21",
+      "B22",
+      "B80",
+      "B81",
+      "B82",
+      "B99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B21",
+      "B22",
+      "B80",
+      "B81",
+      "B83",
+      "B82",
+      "B84",
+      "B99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B21",
+      "B22",
+      "B80",
+      "B81",
+      "B83",
+      "B82",
+      "B99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B21",
+      "B22",
+      "B98"
+    ],
+    "terminal": "diagnostic_sufficiency"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B21",
+      "B98"
+    ],
+    "terminal": "diagnostic_sufficiency"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B31",
+      "B32",
+      "B80",
+      "B81",
+      "B82",
+      "B84",
+      "B99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B31",
+      "B32",
+      "B80",
+      "B81",
+      "B82",
+      "B99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B31",
+      "B32",
+      "B80",
+      "B81",
+      "B83",
+      "B82",
+      "B84",
+      "B99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B31",
+      "B32",
+      "B80",
+      "B81",
+      "B83",
+      "B82",
+      "B99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B31",
+      "B32",
+      "B98"
+    ],
+    "terminal": "diagnostic_sufficiency"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B31",
+      "B98"
+    ],
+    "terminal": "diagnostic_sufficiency"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B41",
+      "B42",
+      "B80",
+      "B81",
+      "B82",
+      "B84",
+      "B99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B41",
+      "B42",
+      "B80",
+      "B81",
+      "B82",
+      "B99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B41",
+      "B42",
+      "B80",
+      "B81",
+      "B83",
+      "B82",
+      "B84",
+      "B99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B41",
+      "B42",
+      "B80",
+      "B81",
+      "B83",
+      "B82",
+      "B99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B41",
+      "B42",
+      "B98"
+    ],
+    "terminal": "diagnostic_sufficiency"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B41",
+      "B98"
+    ],
+    "terminal": "diagnostic_sufficiency"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B51",
+      "B52",
+      "B80",
+      "B81",
+      "B82",
+      "B84",
+      "B99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B51",
+      "B52",
+      "B80",
+      "B81",
+      "B82",
+      "B99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B51",
+      "B52",
+      "B80",
+      "B81",
+      "B83",
+      "B82",
+      "B84",
+      "B99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B51",
+      "B52",
+      "B80",
+      "B81",
+      "B83",
+      "B82",
+      "B99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B51",
+      "B52",
+      "B98"
+    ],
+    "terminal": "diagnostic_sufficiency"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B51",
+      "B98"
+    ],
+    "terminal": "diagnostic_sufficiency"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B61",
+      "B80",
+      "B81",
+      "B82",
+      "B84",
+      "B99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B61",
+      "B80",
+      "B81",
+      "B82",
+      "B99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B61",
+      "B80",
+      "B81",
+      "B83",
+      "B82",
+      "B84",
+      "B99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B61",
+      "B80",
+      "B81",
+      "B83",
+      "B82",
+      "B99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B61",
+      "B98"
+    ],
+    "terminal": "diagnostic_sufficiency"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B98"
+    ],
+    "terminal": "diagnostic_sufficiency"
+  }
+]

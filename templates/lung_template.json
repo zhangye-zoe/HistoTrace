@@ -1,0 +1,636 @@
+{
+  "version": "3.0",
+  "organ": "Lung",
+  "tcga_projects": [
+    "LUAD",
+    "LUSC"
+  ],
+  "start_node": "L00",
+  "nodes": {
+    "L00": {
+      "node_id": "L00",
+      "attribute": "tumor_architecture",
+      "question": "What is the dominant observable tissue growth pattern?",
+      "magnification": "5x",
+      "answer_type": "single_choice",
+      "answer_options": [
+        "Glandular or acinar structures",
+        "Alveolar lining growth",
+        "Solid nests with squamoid morphology",
+        "Solid sheets without clear differentiation",
+        "Mixed glandular and squamoid regions",
+        "Other assessable architecture",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "report_field": null,
+      "role": "observation",
+      "answer": null,
+      "next_question": {
+        "Glandular or acinar structures": "L11",
+        "Alveolar lining growth": "L21",
+        "Solid nests with squamoid morphology": "L31",
+        "Solid sheets without clear differentiation": "L41",
+        "Mixed glandular and squamoid regions": "L51",
+        "Other assessable architecture": "L61",
+        "Indeterminate": "L98",
+        "Not assessable": "L98"
+      },
+      "report_evidence": null,
+      "visual_evidence": null,
+      "supervision": "visual_only_until_report_evidence_found",
+      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
+      "applicability": "Relevant target tissue and adequate sampling required.",
+      "selection_rule": "Select the dominant pattern in representative viable target tissue. If multiple patterns coexist without clear dominance, select a mixed route where available or Indeterminate. This is not a disease label."
+    },
+    "L11": {
+      "node_id": "L11",
+      "attribute": "growth_pattern",
+      "question": "Which glandular growth pattern predominates?",
+      "magnification": "10x",
+      "answer_type": "single_choice",
+      "answer_options": [
+        "Acinar",
+        "Papillary",
+        "Micropapillary",
+        "Mixed",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "report_field": "growth_pattern",
+      "role": "observation",
+      "answer": null,
+      "next_question": {
+        "Acinar": "L12",
+        "Papillary": "L12",
+        "Micropapillary": "L12",
+        "Mixed": "L12",
+        "Indeterminate": "L98",
+        "Not assessable": "L98"
+      },
+      "report_evidence": null,
+      "visual_evidence": null,
+      "supervision": "candidate_report",
+      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "L12": {
+      "node_id": "L12",
+      "attribute": "glandular_formation",
+      "question": "Are true glandular lumina visible?",
+      "magnification": "20x",
+      "answer_type": "single_choice",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "report_field": null,
+      "role": "observation",
+      "answer": null,
+      "next_question": {
+        "Present": "L80",
+        "Absent": "L80",
+        "Indeterminate": "L98",
+        "Not assessable": "L98"
+      },
+      "report_evidence": null,
+      "visual_evidence": null,
+      "supervision": "visual_only_until_report_evidence_found",
+      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "L21": {
+      "node_id": "L21",
+      "attribute": "growth_pattern",
+      "question": "Is lepidic growth visible?",
+      "magnification": "10x",
+      "answer_type": "single_choice",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "report_field": "growth_pattern",
+      "role": "observation",
+      "answer": null,
+      "next_question": {
+        "Present": "L22",
+        "Absent": "L22",
+        "Indeterminate": "L98",
+        "Not assessable": "L98"
+      },
+      "report_evidence": null,
+      "visual_evidence": null,
+      "supervision": "candidate_report",
+      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "L22": {
+      "node_id": "L22",
+      "attribute": "invasive_growth",
+      "question": "Is destructive stromal invasion visible?",
+      "magnification": "10x–20x",
+      "answer_type": "single_choice",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "report_field": null,
+      "role": "conditional_observation",
+      "answer": null,
+      "next_question": {
+        "Present": "L80",
+        "Absent": "L80",
+        "Indeterminate": "L80",
+        "Not assessable": "L80"
+      },
+      "report_evidence": null,
+      "visual_evidence": null,
+      "supervision": "visual_only_until_report_evidence_found",
+      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "L31": {
+      "node_id": "L31",
+      "attribute": "keratinization",
+      "question": "Is keratinization visible?",
+      "magnification": "20x–40x",
+      "answer_type": "single_choice",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "report_field": "keratinization",
+      "role": "observation",
+      "answer": null,
+      "next_question": {
+        "Present": "L33",
+        "Absent": "L32",
+        "Indeterminate": "L98",
+        "Not assessable": "L98"
+      },
+      "report_evidence": null,
+      "visual_evidence": null,
+      "supervision": "candidate_report",
+      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "L32": {
+      "node_id": "L32",
+      "attribute": "intercellular_bridges",
+      "question": "Are intercellular bridges visible?",
+      "magnification": "40x",
+      "answer_type": "single_choice",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "report_field": null,
+      "role": "observation",
+      "answer": null,
+      "next_question": {
+        "Present": "L80",
+        "Absent": "L80",
+        "Indeterminate": "L98",
+        "Not assessable": "L98"
+      },
+      "report_evidence": null,
+      "visual_evidence": null,
+      "supervision": "visual_only_until_report_evidence_found",
+      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "L41": {
+      "node_id": "L41",
+      "attribute": "glandular_formation",
+      "question": "Are glandular lumina visible?",
+      "magnification": "20x",
+      "answer_type": "single_choice",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "report_field": null,
+      "role": "observation",
+      "answer": null,
+      "next_question": {
+        "Present": "L42",
+        "Absent": "L42",
+        "Indeterminate": "L98",
+        "Not assessable": "L98"
+      },
+      "report_evidence": null,
+      "visual_evidence": null,
+      "supervision": "visual_only_until_report_evidence_found",
+      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "L42": {
+      "node_id": "L42",
+      "attribute": "keratinization",
+      "question": "Is keratinization visible?",
+      "magnification": "20x–40x",
+      "answer_type": "single_choice",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "report_field": "keratinization",
+      "role": "observation",
+      "answer": null,
+      "next_question": {
+        "Present": "L43",
+        "Absent": "L43",
+        "Indeterminate": "L98",
+        "Not assessable": "L98"
+      },
+      "report_evidence": null,
+      "visual_evidence": null,
+      "supervision": "candidate_report",
+      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "L43": {
+      "node_id": "L43",
+      "attribute": "nuclear_atypia",
+      "question": "What is the degree of nuclear atypia?",
+      "magnification": "40x",
+      "answer_type": "single_choice",
+      "answer_options": [
+        "Mild",
+        "Moderate",
+        "Marked",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "report_field": "nuclear_atypia",
+      "role": "observation",
+      "answer": null,
+      "next_question": {
+        "Mild": "L80",
+        "Moderate": "L80",
+        "Marked": "L80",
+        "Indeterminate": "L98",
+        "Not assessable": "L98"
+      },
+      "report_evidence": null,
+      "visual_evidence": null,
+      "supervision": "candidate_report",
+      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "L51": {
+      "node_id": "L51",
+      "attribute": "glandular_formation",
+      "question": "Are true glandular lumina visible?",
+      "magnification": "20x",
+      "answer_type": "single_choice",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "report_field": null,
+      "role": "observation",
+      "answer": null,
+      "next_question": {
+        "Present": "L52",
+        "Absent": "L52",
+        "Indeterminate": "L98",
+        "Not assessable": "L98"
+      },
+      "report_evidence": null,
+      "visual_evidence": null,
+      "supervision": "visual_only_until_report_evidence_found",
+      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "L52": {
+      "node_id": "L52",
+      "attribute": "keratinization",
+      "question": "Is keratinization visible?",
+      "magnification": "20x–40x",
+      "answer_type": "single_choice",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "report_field": "keratinization",
+      "role": "observation",
+      "answer": null,
+      "next_question": {
+        "Present": "L80",
+        "Absent": "L80",
+        "Indeterminate": "L98",
+        "Not assessable": "L98"
+      },
+      "report_evidence": null,
+      "visual_evidence": null,
+      "supervision": "candidate_report",
+      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "L61": {
+      "node_id": "L61",
+      "attribute": "nuclear_atypia",
+      "question": "What is the degree of nuclear atypia?",
+      "magnification": "40x",
+      "answer_type": "single_choice",
+      "answer_options": [
+        "Mild",
+        "Moderate",
+        "Marked",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "report_field": "nuclear_atypia",
+      "role": "observation",
+      "answer": null,
+      "next_question": {
+        "Mild": "L80",
+        "Moderate": "L80",
+        "Marked": "L80",
+        "Indeterminate": "L98",
+        "Not assessable": "L98"
+      },
+      "report_evidence": null,
+      "visual_evidence": null,
+      "supervision": "candidate_report",
+      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "L80": {
+      "node_id": "L80",
+      "attribute": "necrosis",
+      "question": "Is tumor necrosis visible?",
+      "magnification": "10x–20x",
+      "answer_type": "single_choice",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "report_field": "necrosis",
+      "role": "conditional_observation",
+      "answer": null,
+      "next_question": {
+        "Present": "L85",
+        "Absent": "L81",
+        "Indeterminate": "L81",
+        "Not assessable": "L81"
+      },
+      "report_evidence": null,
+      "visual_evidence": null,
+      "supervision": "candidate_report",
+      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "L81": {
+      "node_id": "L81",
+      "attribute": "mitotic_activity",
+      "question": "Are mitotic figures observed?",
+      "magnification": "40x",
+      "answer_type": "single_choice",
+      "answer_options": [
+        "Not observed",
+        "Observed",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "report_field": "mitotic_activity",
+      "role": "conditional_observation",
+      "answer": null,
+      "next_question": {
+        "Not observed": "L82",
+        "Observed": "L82",
+        "Indeterminate": "L82",
+        "Not assessable": "L82"
+      },
+      "report_evidence": null,
+      "visual_evidence": null,
+      "supervision": "candidate_report",
+      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "L82": {
+      "node_id": "L82",
+      "attribute": "pleural_invasion",
+      "question": "Is definite pleural invasion visible on H&E?",
+      "magnification": "5x–20x",
+      "answer_type": "single_choice",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "report_field": "pleural_invasion",
+      "role": "conditional_observation",
+      "answer": null,
+      "next_question": {
+        "Present": "L83",
+        "Absent": "L83",
+        "Indeterminate": "L83",
+        "Not assessable": "L83"
+      },
+      "report_evidence": null,
+      "visual_evidence": null,
+      "supervision": "candidate_report",
+      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
+      "applicability": "Relevant anatomic interface must be represented; otherwise Not assessable. Pleural elastic-layer ambiguity requires ancillary review."
+    },
+    "L83": {
+      "node_id": "L83",
+      "attribute": "vascular_invasion",
+      "question": "Is blood vessel invasion visible?",
+      "magnification": "20x–40x",
+      "answer_type": "single_choice",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "report_field": "vascular_invasion",
+      "role": "conditional_observation",
+      "answer": null,
+      "next_question": {
+        "Present": "L84",
+        "Absent": "L84",
+        "Indeterminate": "L84",
+        "Not assessable": "L84"
+      },
+      "report_evidence": null,
+      "visual_evidence": null,
+      "supervision": "candidate_report",
+      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
+      "applicability": "Relevant vessels or nerves and viable tumor must be assessable; equivocal spaces are Indeterminate."
+    },
+    "L84": {
+      "node_id": "L84",
+      "attribute": "differentiation",
+      "question": "What is the morphology-based differentiation category, if applicable?",
+      "magnification": "multi-scale",
+      "answer_type": "single_choice",
+      "answer_options": [
+        "Well differentiated",
+        "Moderately differentiated",
+        "Poorly differentiated",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "report_field": "differentiation",
+      "role": "conditional_observation",
+      "answer": null,
+      "next_question": {
+        "Well differentiated": "L99",
+        "Moderately differentiated": "L99",
+        "Poorly differentiated": "L99",
+        "Indeterminate": "L99",
+        "Not assessable": "L99"
+      },
+      "report_evidence": null,
+      "visual_evidence": null,
+      "supervision": "candidate_report",
+      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "L99": {
+      "node_id": "L99",
+      "attribute": "morphological_diagnosis",
+      "question": "Which provisional morphology-based diagnosis is best supported by the observed evidence?",
+      "magnification": "multi-scale",
+      "answer_type": "single_choice",
+      "answer_options": [
+        "Adenocarcinoma morphology",
+        "Squamous cell carcinoma morphology",
+        "Mixed glandular and squamous morphology",
+        "Poorly differentiated carcinoma, lineage unresolved",
+        "Other morphology",
+        "Indeterminate"
+      ],
+      "role": "terminal",
+      "answer": null,
+      "next_question": {
+        "Adenocarcinoma morphology": null,
+        "Squamous cell carcinoma morphology": null,
+        "Mixed glandular and squamous morphology": null,
+        "Poorly differentiated carcinoma, lineage unresolved": null,
+        "Other morphology": null,
+        "Indeterminate": null
+      },
+      "report_field": "histological_type",
+      "report_evidence": null,
+      "visual_evidence": null,
+      "supervision": "requires_visual_validation",
+      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
+      "applicability": "Select only when the preceding verified observations support the conclusion; otherwise Indeterminate. Subtype, grade or molecular entity must not be copied from case-level diagnosis."
+    },
+    "L98": {
+      "node_id": "L98",
+      "attribute": "diagnostic_sufficiency",
+      "question": "Is the available morphology sufficient for a diagnostic conclusion?",
+      "magnification": "multi-scale",
+      "answer_type": "single_choice",
+      "answer_options": [
+        "Insufficient morphological evidence"
+      ],
+      "role": "terminal",
+      "answer": null,
+      "next_question": {
+        "Insufficient morphological evidence": null
+      },
+      "report_field": null,
+      "report_evidence": null,
+      "visual_evidence": null,
+      "supervision": "requires_visual_validation",
+      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "L33": {
+      "node_id": "L33",
+      "attribute": "keratin_pattern",
+      "question": "Which keratinization pattern is visible?",
+      "magnification": "20x–40x",
+      "answer_type": "single_choice",
+      "answer_options": [
+        "Keratin pearls",
+        "Individual cell keratinization",
+        "Both",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "report_field": null,
+      "role": "observation",
+      "answer": null,
+      "next_question": {
+        "Keratin pearls": "L32",
+        "Individual cell keratinization": "L32",
+        "Both": "L32",
+        "Indeterminate": "L32",
+        "Not assessable": "L32"
+      },
+      "report_evidence": null,
+      "visual_evidence": null,
+      "supervision": "visual_only_until_report_evidence_found",
+      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "L85": {
+      "node_id": "L85",
+      "attribute": "necrosis_pattern",
+      "question": "Which necrosis pattern predominates?",
+      "magnification": "10x",
+      "answer_type": "single_choice",
+      "answer_options": [
+        "Geographic",
+        "Focal",
+        "Mixed",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "report_field": null,
+      "role": "observation",
+      "answer": null,
+      "next_question": {
+        "Geographic": "L81",
+        "Focal": "L81",
+        "Mixed": "L81",
+        "Indeterminate": "L81",
+        "Not assessable": "L81"
+      },
+      "report_evidence": null,
+      "visual_evidence": null,
+      "supervision": "visual_only_until_report_evidence_found",
+      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
+      "applicability": "Relevant target tissue and adequate sampling required."
+    }
+  },
+  "policy": {
+    "report_missing": null,
+    "visual_unknown": [
+      "Indeterminate",
+      "Not assessable"
+    ],
+    "terminal_rule": "Use observed evidence only; if insufficient select Indeterminate. Never infer missing findings from diagnosis or TCGA project.",
+    "report_scope": "Candidate case-level supervision; verify slide/ROI correspondence.",
+    "sampling": "Absent means adequately assessed and not observed; not assessable means relevant tissue or sampling unavailable."
+  }
+}

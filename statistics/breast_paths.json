@@ -1,0 +1,285 @@
+[
+  {
+    "nodes": [
+      "B00",
+      "B11",
+      "B15",
+      "B12",
+      "B13",
+      "B14",
+      "B80",
+      "B81",
+      "B99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B11",
+      "B15",
+      "B12",
+      "B13",
+      "B14",
+      "B80",
+      "B82",
+      "B81",
+      "B99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B11",
+      "B80",
+      "B81",
+      "B99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B11",
+      "B80",
+      "B82",
+      "B81",
+      "B99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B11",
+      "B98"
+    ],
+    "terminal": "diagnostic_sufficiency"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B21",
+      "B22",
+      "B80",
+      "B81",
+      "B99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B21",
+      "B22",
+      "B80",
+      "B82",
+      "B81",
+      "B99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B21",
+      "B22",
+      "B98"
+    ],
+    "terminal": "diagnostic_sufficiency"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B21",
+      "B98"
+    ],
+    "terminal": "diagnostic_sufficiency"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B31",
+      "B32",
+      "B80",
+      "B81",
+      "B99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B31",
+      "B32",
+      "B80",
+      "B82",
+      "B81",
+      "B99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B31",
+      "B32",
+      "B98"
+    ],
+    "terminal": "diagnostic_sufficiency"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B31",
+      "B98"
+    ],
+    "terminal": "diagnostic_sufficiency"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B41",
+      "B42",
+      "B80",
+      "B81",
+      "B99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B41",
+      "B42",
+      "B80",
+      "B82",
+      "B81",
+      "B99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B41",
+      "B42",
+      "B98"
+    ],
+    "terminal": "diagnostic_sufficiency"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B41",
+      "B98"
+    ],
+    "terminal": "diagnostic_sufficiency"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B51",
+      "B80",
+      "B81",
+      "B99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B51",
+      "B80",
+      "B82",
+      "B81",
+      "B99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B51",
+      "B98"
+    ],
+    "terminal": "diagnostic_sufficiency"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B61",
+      "B62",
+      "B80",
+      "B81",
+      "B99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B61",
+      "B62",
+      "B80",
+      "B82",
+      "B81",
+      "B99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B61",
+      "B62",
+      "B98"
+    ],
+    "terminal": "diagnostic_sufficiency"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B61",
+      "B98"
+    ],
+    "terminal": "diagnostic_sufficiency"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B71",
+      "B80",
+      "B81",
+      "B99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B71",
+      "B80",
+      "B82",
+      "B81",
+      "B99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B71",
+      "B98"
+    ],
+    "terminal": "diagnostic_sufficiency"
+  },
+  {
+    "nodes": [
+      "B00",
+      "B98"
+    ],
+    "terminal": "diagnostic_sufficiency"
+  }
+]

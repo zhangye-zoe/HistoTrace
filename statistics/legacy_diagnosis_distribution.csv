@@ -1,0 +1,28 @@
+organ,legacy_histological_type,count
+Brain,Anaplastic astrocytoma,72
+Brain,Astrocytoma,73
+Brain,Glioblastoma,122
+Brain,Glioma,5
+Brain,NaN,1
+Brain,Oligoastrocytoma,63
+Brain,Oligodendroglioma,124
+Breast,Ductal carcinoma in situ,34
+Breast,Invasive ductal carcinoma,538
+Breast,Invasive lobular carcinoma,144
+Breast,Medullary carcinoma,4
+Breast,Metaplastic carcinoma,7
+Breast,Mucinous carcinoma,7
+Breast,NaN,121
+Esophagus,Adenocarcinoma,63
+Esophagus,NaN,2
+Esophagus,Squamous cell carcinoma,47
+Lung,Adenocarcinoma,398
+Lung,NaN,28
+Lung,Non-small cell carcinoma,9
+Lung,Squamous cell carcinoma,372
+Uterus,Carcinosarcoma,41
+Uterus,Clear cell carcinoma,3
+Uterus,Endometrial adenocarcinoma,105
+Uterus,Endometrioid carcinoma,171
+Uterus,NaN,41
+Uterus,Serous carcinoma,76

@@ -1,0 +1,52 @@
+{
+  "Breast": {
+    "nodes": 21,
+    "architecture_routes": 7,
+    "distinct_complete_question_sequences": 16,
+    "insufficient_evidence_sequences": 12,
+    "complete_length_range": [
+      5,
+      10
+    ]
+  },
+  "Lung": {
+    "nodes": 22,
+    "architecture_routes": 6,
+    "distinct_complete_question_sequences": 14,
+    "insufficient_evidence_sequences": 13,
+    "complete_length_range": [
+      8,
+      11
+    ]
+  },
+  "Brain": {
+    "nodes": 19,
+    "architecture_routes": 6,
+    "distinct_complete_question_sequences": 24,
+    "insufficient_evidence_sequences": 12,
+    "complete_length_range": [
+      6,
+      9
+    ]
+  },
+  "Uterus": {
+    "nodes": 18,
+    "architecture_routes": 6,
+    "distinct_complete_question_sequences": 16,
+    "insufficient_evidence_sequences": 9,
+    "complete_length_range": [
+      6,
+      9
+    ]
+  },
+  "Esophagus": {
+    "nodes": 22,
+    "architecture_routes": 6,
+    "distinct_complete_question_sequences": 24,
+    "insufficient_evidence_sequences": 12,
+    "complete_length_range": [
+      7,
+      10
+    ]
+  }
+}

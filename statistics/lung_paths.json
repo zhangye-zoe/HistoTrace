@@ -1,0 +1,318 @@
+[
+  {
+    "nodes": [
+      "L00",
+      "L11",
+      "L12",
+      "L80",
+      "L81",
+      "L82",
+      "L83",
+      "L84",
+      "L99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "L00",
+      "L11",
+      "L12",
+      "L80",
+      "L85",
+      "L81",
+      "L82",
+      "L83",
+      "L84",
+      "L99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "L00",
+      "L11",
+      "L12",
+      "L98"
+    ],
+    "terminal": "diagnostic_sufficiency"
+  },
+  {
+    "nodes": [
+      "L00",
+      "L11",
+      "L98"
+    ],
+    "terminal": "diagnostic_sufficiency"
+  },
+  {
+    "nodes": [
+      "L00",
+      "L21",
+      "L22",
+      "L80",
+      "L81",
+      "L82",
+      "L83",
+      "L84",
+      "L99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "L00",
+      "L21",
+      "L22",
+      "L80",
+      "L85",
+      "L81",
+      "L82",
+      "L83",
+      "L84",
+      "L99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "L00",
+      "L21",
+      "L98"
+    ],
+    "terminal": "diagnostic_sufficiency"
+  },
+  {
+    "nodes": [
+      "L00",
+      "L31",
+      "L32",
+      "L80",
+      "L81",
+      "L82",
+      "L83",
+      "L84",
+      "L99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "L00",
+      "L31",
+      "L32",
+      "L80",
+      "L85",
+      "L81",
+      "L82",
+      "L83",
+      "L84",
+      "L99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "L00",
+      "L31",
+      "L32",
+      "L98"
+    ],
+    "terminal": "diagnostic_sufficiency"
+  },
+  {
+    "nodes": [
+      "L00",
+      "L31",
+      "L33",
+      "L32",
+      "L80",
+      "L81",
+      "L82",
+      "L83",
+      "L84",
+      "L99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "L00",
+      "L31",
+      "L33",
+      "L32",
+      "L80",
+      "L85",
+      "L81",
+      "L82",
+      "L83",
+      "L84",
+      "L99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "L00",
+      "L31",
+      "L33",
+      "L32",
+      "L98"
+    ],
+    "terminal": "diagnostic_sufficiency"
+  },
+  {
+    "nodes": [
+      "L00",
+      "L31",
+      "L98"
+    ],
+    "terminal": "diagnostic_sufficiency"
+  },
+  {
+    "nodes": [
+      "L00",
+      "L41",
+      "L42",
+      "L43",
+      "L80",
+      "L81",
+      "L82",
+      "L83",
+      "L84",
+      "L99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "L00",
+      "L41",
+      "L42",
+      "L43",
+      "L80",
+      "L85",
+      "L81",
+      "L82",
+      "L83",
+      "L84",
+      "L99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "L00",
+      "L41",
+      "L42",
+      "L43",
+      "L98"
+    ],
+    "terminal": "diagnostic_sufficiency"
+  },
+  {
+    "nodes": [
+      "L00",
+      "L41",
+      "L42",
+      "L98"
+    ],
+    "terminal": "diagnostic_sufficiency"
+  },
+  {
+    "nodes": [
+      "L00",
+      "L41",
+      "L98"
+    ],
+    "terminal": "diagnostic_sufficiency"
+  },
+  {
+    "nodes": [
+      "L00",
+      "L51",
+      "L52",
+      "L80",
+      "L81",
+      "L82",
+      "L83",
+      "L84",
+      "L99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "L00",
+      "L51",
+      "L52",
+      "L80",
+      "L85",
+      "L81",
+      "L82",
+      "L83",
+      "L84",
+      "L99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "L00",
+      "L51",
+      "L52",
+      "L98"
+    ],
+    "terminal": "diagnostic_sufficiency"
+  },
+  {
+    "nodes": [
+      "L00",
+      "L51",
+      "L98"
+    ],
+    "terminal": "diagnostic_sufficiency"
+  },
+  {
+    "nodes": [
+      "L00",
+      "L61",
+      "L80",
+      "L81",
+      "L82",
+      "L83",
+      "L84",
+      "L99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "L00",
+      "L61",
+      "L80",
+      "L85",
+      "L81",
+      "L82",
+      "L83",
+      "L84",
+      "L99"
+    ],
+    "terminal": "morphological_diagnosis"
+  },
+  {
+    "nodes": [
+      "L00",
+      "L61",
+      "L98"
+    ],
+    "terminal": "diagnostic_sufficiency"
+  },
+  {
+    "nodes": [
+      "L00",
+      "L98"
+    ],
+    "terminal": "diagnostic_sufficiency"
+  }
+]

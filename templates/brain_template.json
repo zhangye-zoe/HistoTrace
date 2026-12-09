@@ -1,0 +1,559 @@
+{
+  "version": "3.0",
+  "organ": "Brain",
+  "tcga_projects": [
+    "LGG",
+    "GBM"
+  ],
+  "start_node": "B00",
+  "nodes": {
+    "B00": {
+      "node_id": "B00",
+      "attribute": "tumor_architecture",
+      "question": "What is the dominant observable tissue growth pattern?",
+      "magnification": "5x",
+      "answer_type": "single_choice",
+      "answer_options": [
+        "Diffuse infiltrative fibrillary growth",
+        "Round nuclei with perinuclear clearing",
+        "Dense pleomorphic cellular sheets",
+        "Necrosis-dominant tumor region",
+        "Mixed fibrillary and round-cell morphology",
+        "Other assessable architecture",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "report_field": null,
+      "role": "observation",
+      "answer": null,
+      "next_question": {
+        "Diffuse infiltrative fibrillary growth": "B11",
+        "Round nuclei with perinuclear clearing": "B21",
+        "Dense pleomorphic cellular sheets": "B31",
+        "Necrosis-dominant tumor region": "B41",
+        "Mixed fibrillary and round-cell morphology": "B51",
+        "Other assessable architecture": "B61",
+        "Indeterminate": "B98",
+        "Not assessable": "B98"
+      },
+      "report_evidence": null,
+      "visual_evidence": null,
+      "supervision": "visual_only_until_report_evidence_found",
+      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
+      "applicability": "Relevant target tissue and adequate sampling required.",
+      "selection_rule": "Select the dominant pattern in representative viable target tissue. If multiple patterns coexist without clear dominance, select a mixed route where available or Indeterminate. This is not a disease label."
+    },
+    "B11": {
+      "node_id": "B11",
+      "attribute": "infiltrative_growth",
+      "question": "Is infiltration of native brain visible?",
+      "magnification": "10x",
+      "answer_type": "single_choice",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "report_field": null,
+      "role": "observation",
+      "answer": null,
+      "next_question": {
+        "Present": "B12",
+        "Absent": "B12",
+        "Indeterminate": "B98",
+        "Not assessable": "B98"
+      },
+      "report_evidence": null,
+      "visual_evidence": null,
+      "supervision": "visual_only_until_report_evidence_found",
+      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "B12": {
+      "node_id": "B12",
+      "attribute": "nuclear_atypia",
+      "question": "What is the degree of nuclear atypia?",
+      "magnification": "40x",
+      "answer_type": "single_choice",
+      "answer_options": [
+        "Mild",
+        "Moderate",
+        "Marked",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "report_field": "nuclear_atypia",
+      "role": "observation",
+      "answer": null,
+      "next_question": {
+        "Mild": "B80",
+        "Moderate": "B80",
+        "Marked": "B80",
+        "Indeterminate": "B98",
+        "Not assessable": "B98"
+      },
+      "report_evidence": null,
+      "visual_evidence": null,
+      "supervision": "candidate_report",
+      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "B21": {
+      "node_id": "B21",
+      "attribute": "perinuclear_halo",
+      "question": "Are perinuclear halos prominent?",
+      "magnification": "20x",
+      "answer_type": "single_choice",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "report_field": null,
+      "role": "observation",
+      "answer": null,
+      "next_question": {
+        "Present": "B22",
+        "Absent": "B22",
+        "Indeterminate": "B98",
+        "Not assessable": "B98"
+      },
+      "report_evidence": null,
+      "visual_evidence": null,
+      "supervision": "visual_only_until_report_evidence_found",
+      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "B22": {
+      "node_id": "B22",
+      "attribute": "branching_capillaries",
+      "question": "Are delicate branching capillaries visible?",
+      "magnification": "20x",
+      "answer_type": "single_choice",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "report_field": null,
+      "role": "observation",
+      "answer": null,
+      "next_question": {
+        "Present": "B80",
+        "Absent": "B80",
+        "Indeterminate": "B98",
+        "Not assessable": "B98"
+      },
+      "report_evidence": null,
+      "visual_evidence": null,
+      "supervision": "visual_only_until_report_evidence_found",
+      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "B31": {
+      "node_id": "B31",
+      "attribute": "nuclear_atypia",
+      "question": "What is the degree of nuclear atypia?",
+      "magnification": "40x",
+      "answer_type": "single_choice",
+      "answer_options": [
+        "Mild",
+        "Moderate",
+        "Marked",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "report_field": "nuclear_atypia",
+      "role": "observation",
+      "answer": null,
+      "next_question": {
+        "Mild": "B32",
+        "Moderate": "B32",
+        "Marked": "B32",
+        "Indeterminate": "B98",
+        "Not assessable": "B98"
+      },
+      "report_evidence": null,
+      "visual_evidence": null,
+      "supervision": "candidate_report",
+      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "B32": {
+      "node_id": "B32",
+      "attribute": "hypercellularity",
+      "question": "Is cellularity increased relative to native tissue?",
+      "magnification": "20x",
+      "answer_type": "single_choice",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "report_field": "hypercellularity",
+      "role": "observation",
+      "answer": null,
+      "next_question": {
+        "Present": "B80",
+        "Absent": "B80",
+        "Indeterminate": "B98",
+        "Not assessable": "B98"
+      },
+      "report_evidence": null,
+      "visual_evidence": null,
+      "supervision": "candidate_report",
+      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "B41": {
+      "node_id": "B41",
+      "attribute": "pseudopalisading",
+      "question": "Is pseudopalisading around necrosis visible?",
+      "magnification": "10x–20x",
+      "answer_type": "single_choice",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "report_field": null,
+      "role": "observation",
+      "answer": null,
+      "next_question": {
+        "Present": "B42",
+        "Absent": "B42",
+        "Indeterminate": "B98",
+        "Not assessable": "B98"
+      },
+      "report_evidence": null,
+      "visual_evidence": null,
+      "supervision": "visual_only_until_report_evidence_found",
+      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "B42": {
+      "node_id": "B42",
+      "attribute": "nuclear_atypia",
+      "question": "What is the degree of nuclear atypia in viable tumor?",
+      "magnification": "40x",
+      "answer_type": "single_choice",
+      "answer_options": [
+        "Mild",
+        "Moderate",
+        "Marked",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "report_field": "nuclear_atypia",
+      "role": "observation",
+      "answer": null,
+      "next_question": {
+        "Mild": "B80",
+        "Moderate": "B80",
+        "Marked": "B80",
+        "Indeterminate": "B98",
+        "Not assessable": "B98"
+      },
+      "report_evidence": null,
+      "visual_evidence": null,
+      "supervision": "candidate_report",
+      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "B51": {
+      "node_id": "B51",
+      "attribute": "infiltrative_growth",
+      "question": "Is infiltration of native brain visible?",
+      "magnification": "10x",
+      "answer_type": "single_choice",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "report_field": null,
+      "role": "observation",
+      "answer": null,
+      "next_question": {
+        "Present": "B52",
+        "Absent": "B52",
+        "Indeterminate": "B98",
+        "Not assessable": "B98"
+      },
+      "report_evidence": null,
+      "visual_evidence": null,
+      "supervision": "visual_only_until_report_evidence_found",
+      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "B52": {
+      "node_id": "B52",
+      "attribute": "perinuclear_halo",
+      "question": "Are perinuclear halos prominent?",
+      "magnification": "20x",
+      "answer_type": "single_choice",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "report_field": null,
+      "role": "observation",
+      "answer": null,
+      "next_question": {
+        "Present": "B80",
+        "Absent": "B80",
+        "Indeterminate": "B98",
+        "Not assessable": "B98"
+      },
+      "report_evidence": null,
+      "visual_evidence": null,
+      "supervision": "visual_only_until_report_evidence_found",
+      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "B61": {
+      "node_id": "B61",
+      "attribute": "nuclear_atypia",
+      "question": "What is the degree of nuclear atypia?",
+      "magnification": "40x",
+      "answer_type": "single_choice",
+      "answer_options": [
+        "Mild",
+        "Moderate",
+        "Marked",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "report_field": "nuclear_atypia",
+      "role": "observation",
+      "answer": null,
+      "next_question": {
+        "Mild": "B80",
+        "Moderate": "B80",
+        "Marked": "B80",
+        "Indeterminate": "B98",
+        "Not assessable": "B98"
+      },
+      "report_evidence": null,
+      "visual_evidence": null,
+      "supervision": "candidate_report",
+      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "B80": {
+      "node_id": "B80",
+      "attribute": "mitotic_activity",
+      "question": "Are mitotic figures observed?",
+      "magnification": "40x",
+      "answer_type": "single_choice",
+      "answer_options": [
+        "Not observed",
+        "Observed",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "report_field": "mitotic_activity",
+      "role": "conditional_observation",
+      "answer": null,
+      "next_question": {
+        "Not observed": "B81",
+        "Observed": "B81",
+        "Indeterminate": "B81",
+        "Not assessable": "B81"
+      },
+      "report_evidence": null,
+      "visual_evidence": null,
+      "supervision": "candidate_report",
+      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "B81": {
+      "node_id": "B81",
+      "attribute": "necrosis",
+      "question": "Is tumor necrosis visible?",
+      "magnification": "10x",
+      "answer_type": "single_choice",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "report_field": "necrosis",
+      "role": "conditional_observation",
+      "answer": null,
+      "next_question": {
+        "Present": "B83",
+        "Absent": "B82",
+        "Indeterminate": "B82",
+        "Not assessable": "B82"
+      },
+      "report_evidence": null,
+      "visual_evidence": null,
+      "supervision": "candidate_report",
+      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "B82": {
+      "node_id": "B82",
+      "attribute": "microvascular_proliferation",
+      "question": "Is microvascular proliferation visible?",
+      "magnification": "20x–40x",
+      "answer_type": "single_choice",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "report_field": "microvascular_proliferation",
+      "role": "conditional_observation",
+      "answer": null,
+      "next_question": {
+        "Present": "B84",
+        "Absent": "B99",
+        "Indeterminate": "B99",
+        "Not assessable": "B99"
+      },
+      "report_evidence": null,
+      "visual_evidence": null,
+      "supervision": "candidate_report",
+      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "B99": {
+      "node_id": "B99",
+      "attribute": "morphological_diagnosis",
+      "question": "Which provisional morphology-based diagnosis is best supported by the observed evidence?",
+      "magnification": "multi-scale",
+      "answer_type": "single_choice",
+      "answer_options": [
+        "Diffuse glioma with astrocytic morphology",
+        "Diffuse glioma with oligodendroglial morphology",
+        "Diffuse glioma with mixed morphology",
+        "Diffuse glioma with high-grade morphology",
+        "Glioblastoma-like morphology (not integrated WHO diagnosis)",
+        "Other morphology",
+        "Indeterminate"
+      ],
+      "role": "terminal",
+      "answer": null,
+      "next_question": {
+        "Diffuse glioma with astrocytic morphology": null,
+        "Diffuse glioma with oligodendroglial morphology": null,
+        "Diffuse glioma with mixed morphology": null,
+        "Diffuse glioma with high-grade morphology": null,
+        "Glioblastoma-like morphology (not integrated WHO diagnosis)": null,
+        "Other morphology": null,
+        "Indeterminate": null
+      },
+      "report_field": "histological_type",
+      "report_evidence": null,
+      "visual_evidence": null,
+      "supervision": "requires_visual_validation",
+      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
+      "applicability": "Select only when the preceding verified observations support the conclusion; otherwise Indeterminate. Subtype, grade or molecular entity must not be copied from case-level diagnosis."
+    },
+    "B98": {
+      "node_id": "B98",
+      "attribute": "diagnostic_sufficiency",
+      "question": "Is the available morphology sufficient for a diagnostic conclusion?",
+      "magnification": "multi-scale",
+      "answer_type": "single_choice",
+      "answer_options": [
+        "Insufficient morphological evidence"
+      ],
+      "role": "terminal",
+      "answer": null,
+      "next_question": {
+        "Insufficient morphological evidence": null
+      },
+      "report_field": null,
+      "report_evidence": null,
+      "visual_evidence": null,
+      "supervision": "requires_visual_validation",
+      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "B83": {
+      "node_id": "B83",
+      "attribute": "pseudopalisading",
+      "question": "Is pseudopalisading around necrosis visible?",
+      "magnification": "10x–20x",
+      "answer_type": "single_choice",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "report_field": null,
+      "role": "observation",
+      "answer": null,
+      "next_question": {
+        "Present": "B82",
+        "Absent": "B82",
+        "Indeterminate": "B82",
+        "Not assessable": "B82"
+      },
+      "report_evidence": null,
+      "visual_evidence": null,
+      "supervision": "visual_only_until_report_evidence_found",
+      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "B84": {
+      "node_id": "B84",
+      "attribute": "vascular_pattern",
+      "question": "Which vascular proliferation pattern is visible?",
+      "magnification": "20x",
+      "answer_type": "single_choice",
+      "answer_options": [
+        "Glomeruloid",
+        "Multilayered",
+        "Mixed",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "report_field": null,
+      "role": "observation",
+      "answer": null,
+      "next_question": {
+        "Glomeruloid": "B99",
+        "Multilayered": "B99",
+        "Mixed": "B99",
+        "Indeterminate": "B99",
+        "Not assessable": "B99"
+      },
+      "report_evidence": null,
+      "visual_evidence": null,
+      "supervision": "visual_only_until_report_evidence_found",
+      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
+      "applicability": "Relevant target tissue and adequate sampling required."
+    }
+  },
+  "policy": {
+    "report_missing": null,
+    "visual_unknown": [
+      "Indeterminate",
+      "Not assessable"
+    ],
+    "terminal_rule": "Use observed evidence only; if insufficient select Indeterminate. Never infer missing findings from diagnosis or TCGA project.",
+    "report_scope": "Candidate case-level supervision; verify slide/ROI correspondence.",
+    "sampling": "Absent means adequately assessed and not observed; not assessable means relevant tissue or sampling unavailable."
+  },
+  "excluded_targets": [
+    "Integrated WHO entity",
+    "WHO molecular grade",
+    "IDH",
+    "1p/19q"
+  ]
+}

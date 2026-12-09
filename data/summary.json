@@ -1,0 +1,105 @@
+{
+  "manifest_rows": 2671,
+  "unique_wsi_ids": 2671,
+  "duplicate_wsi_ids_in_manifest": 0,
+  "project_to_organ_mapping": {
+    "BRCA": "Breast",
+    "LUAD": "Lung",
+    "LUSC": "Lung",
+    "LGG": "Brain",
+    "GBM": "Brain",
+    "UCEC": "Uterus",
+    "UCS": "Uterus",
+    "ESCA": "Esophagus"
+  },
+  "tcga_project_counts": {
+    "brca": 855,
+    "esca": 112,
+    "gbm": 130,
+    "lgg": 330,
+    "luad": 406,
+    "lusc": 401,
+    "ucec": 400,
+    "ucs": 37
+  },
+  "organ_counts": {
+    "Breast": {
+      "total": 855,
+      "by_project": {
+        "BRCA": 855
+      },
+      "by_split": {
+        "train": 597,
+        "test": 168,
+        "val": 90
+      },
+      "report_matched": 855,
+      "cot_matched": 855
+    },
+    "Lung": {
+      "total": 807,
+      "by_project": {
+        "LUAD": 406,
+        "LUSC": 401
+      },
+      "by_split": {
+        "train": 570,
+        "test": 152,
+        "val": 85
+      },
+      "report_matched": 807,
+      "cot_matched": 807
+    },
+    "Brain": {
+      "total": 460,
+      "by_project": {
+        "LGG": 330,
+        "GBM": 130
+      },
+      "by_split": {
+        "train": 335,
+        "test": 83,
+        "val": 42
+      },
+      "report_matched": 460,
+      "cot_matched": 460
+    },
+    "Uterus": {
+      "total": 437,
+      "by_project": {
+        "UCEC": 400,
+        "UCS": 37
+      },
+      "by_split": {
+        "train": 290,
+        "test": 102,
+        "val": 45
+      },
+      "report_matched": 437,
+      "cot_matched": 437
+    },
+    "Esophagus": {
+      "total": 112,
+      "by_project": {
+        "ESCA": 112
+      },
+      "by_split": {
+        "train": 85,
+        "test": 18,
+        "val": 9
+      },
+      "report_matched": 112,
+      "cot_matched": 112
+    }
+  },
+  "organ_project_conflicts": 0,
+  "unknown_project_rows": 0,
+  "report_matched": 2671,
+  "cot_matched": 2671,
+  "cot_project_conflicts": 0,
+  "cot_organ_conflicts": 0,
+  "report_duplicate_wsi_keys": 0,
+  "cot_duplicate_wsi_keys": 0,
+  "manual_review_rows": 0,
+  "note": "TCGA project codes are taken from the curated manifest. A TCGA barcode alone does not identify the project. Project-to-organ mapping is explicit and auditable. Exact WSI-level matching is used for report/CoT joins."
+}

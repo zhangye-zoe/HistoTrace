@@ -1,14 +1,12 @@
 # HistoTrace: Morphology-Guided Diagnostic Reasoning
 
-HistoTrace is a structured pathology reasoning dataset designed to support evidence-grounded, multi-scale diagnostic reasoning in whole-slide images (WSIs). It constructs organ-specific chains of thought (CoTs) through conditional diagnostic question graphs, progressing from morphological observations to diagnostic conclusions.
+HistoTrace is a pathology reasoning dataset under development for evidence-grounded, multi-scale analysis of hematoxylin and eosin (H&E)-stained whole-slide images (WSIs). It represents diagnostic reasoning as organ-specific, answer-conditioned chains of thought (CoTs), progressing from morphological observations to evidence-supported diagnostic conclusions.
 
 ## 1. Dataset Overview
 
-HistoTrace comprises **2,671 H&E-stained WSIs** paired with pathology reports across five organs and eight TCGA projects. Samples are organized according to their TCGA project identifiers and mapped to the corresponding organs using a curated manifest.
+The curated cohort contains **2,671 WSIs** paired with pathology reports across **five organs and eight TCGA projects**. The underlying WSI–report pairs are derived from the [HistGen dataset](https://huggingface.co/datasets/david4real/HistGen), with TCGA project membership established using a curated manifest.
 
-### Dataset Distribution
-
-| Organ | TCGA Project | Train | Val | Test | Total |
+| Organ | TCGA Project (WSIs) | Train | Val | Test | Total |
 | :--- | :--- | ---: | ---: | ---: | ---: |
 | Breast | BRCA (855) | 597 | 90 | 168 | 855 |
 | Lung | LUAD (406), LUSC (401) | 570 | 85 | 152 | 807 |
@@ -17,37 +15,48 @@ HistoTrace comprises **2,671 H&E-stained WSIs** paired with pathology reports ac
 | Esophagus | ESCA (112) | 85 | 9 | 18 | 112 |
 | **Total** | **8 Projects** | **1,877** | **271** | **523** | **2,671** |
 
-All WSIs are uniquely identified and matched to their corresponding pathology reports using exact WSI identifiers, with no duplicate records or project–organ inconsistencies.
+All records are matched by exact WSI identifiers, with no duplicate WSI IDs or project–organ inconsistencies in the curated manifest. Report matching establishes record correspondence, not necessarily slide-level visibility of every reported finding.
 
 ## 2. CoT Construction Pipeline
 
-The HistoTrace construction pipeline follows an evidence-first paradigm, in which diagnostic conclusions are derived from accumulated morphological evidence rather than predefined disease labels. The pipeline consists of six sequential steps, from organ-specific diagnostic task definition to case-specific CoT generation.
+The pipeline follows an **evidence-first paradigm**: diagnostic conclusions are reached through accumulated morphological evidence rather than used to infer preceding observations.
+
+```mermaid
+flowchart TD
+    R[Pathology reports] --> A[1. Diagnostic task definition]
+    A --> B[2. Diagnostic attribute selection]
+    B --> C[3. Diagnostic question graph construction]
+    C --> D[4. Report-grounded attribute extraction]
+    R --> D
+    D --> E[5. Visual evidence completion]
+    W[Multi-scale H&E WSIs] --> E
+    E --> F[6. Case-specific CoT generation]
+    C --> F
+```
 
 ### Step 1. Diagnostic Task Definition
 
-Identify organ-specific diagnostic tasks by analyzing the original pathology reports and summarizing clinically relevant diagnostic objectives, including histological classification, morphological characterization, tumor grading, and invasion assessment.
+Analyze the pathology reports to identify organ-specific diagnostic objectives, including histological classification, morphological characterization, tumor grading, and invasion assessment.
 
-| Organ | TCGA Project | WSIs | Diagnostic Tasks |
-| :--- | :--- | ---: | :--- |
-| Breast | BRCA | 855 | Histological subtype classification; stromal invasion assessment; in situ component identification; Nottingham grading; lymphovascular invasion assessment |
-| Lung | LUAD, LUSC | 807 | Histological subtype classification; growth pattern classification; squamous differentiation assessment; tumor differentiation assessment; pleural and vascular invasion assessment |
-| Brain | LGG, GBM | 460 | Morphological tumor classification; cellular atypia assessment; high-grade morphological feature identification; proliferative activity assessment |
-| Uterus | UCEC, UCS | 437 | Histological subtype classification; myometrial invasion assessment; glandular architecture characterization; sarcomatous component identification; applicable histological grading |
-| Esophagus | ESCA | 112 | Histological subtype classification; invasion depth assessment; Barrett-associated morphology identification; tumor differentiation assessment; perineural and lymphovascular invasion assessment |
-
-These diagnostic tasks establish the objectives of the subsequent reasoning process without directly exposing the final diagnosis at the beginning of a diagnostic path.
+| Organ | Diagnostic Tasks |
+| :--- | :--- |
+| Breast | Histological subtype classification; stromal invasion; in situ component identification; Nottingham grading; lymphovascular invasion |
+| Lung | Histological subtype classification; growth pattern classification; squamous differentiation; tumor differentiation; pleural and vascular invasion |
+| Brain | Morphological tumor classification; cellular atypia; high-grade morphological features; proliferative activity |
+| Uterus | Histological subtype classification; myometrial invasion; glandular architecture; sarcomatous component identification; applicable histological grading |
+| Esophagus | Histological subtype classification; invasion depth; Barrett-associated morphology; tumor differentiation; perineural and lymphovascular invasion |
 
 ### Step 2. Diagnostic Attribute Selection
 
-For each diagnostic task, identify the morphological attributes required to support its diagnostic conclusion. Candidate attributes are selected according to three criteria:
+Define the morphological attributes required for each diagnostic task according to three criteria:
 
-- **H&E observability:** the attribute must be assessable from H&E images under appropriate observation and sampling conditions.
-- **Report traceability:** the attribute should have identifiable supporting evidence in the original pathology reports.
-- **Categorical predictability:** the attribute must support a well-defined and clinically meaningful answer space.
+- **H&E observability:** assessable from H&E images under appropriate sampling conditions.
+- **Report traceability:** supported by identifiable report evidence wherever available; otherwise flagged for visual annotation.
+- **Categorical predictability:** represented by a finite, clinically meaningful answer space.
 
-Each attribute is further associated with a primary observation magnification, ranging from tissue-level architecture to cellular-level morphology.
+Each attribute is associated with a preferred observation magnification.
 
-| Organ | 5× — Tissue Architecture | 10× — Structural Morphology | 20× — Local Morphology | 40× — Cellular Morphology |
+| Organ | 5× | 10× | 20× | 40× |
 | :--- | :--- | :--- | :--- | :--- |
 | Breast | Tumor architecture | Stromal invasion, DCIS, tubule formation | Nuclear pleomorphism, lymphovascular invasion | Mitotic activity |
 | Lung | Tumor architecture, pleural invasion | Growth pattern, glandular formation | Keratinization, vascular invasion, nuclear atypia, necrosis | Mitotic activity |
@@ -55,90 +64,84 @@ Each attribute is further associated with a primary observation magnification, r
 | Uterus | Tumor architecture, myometrial invasion | Glandular growth, sarcomatous component | Heterologous elements, lymphovascular invasion | Nuclear atypia, mitotic activity |
 | Esophagus | Tumor architecture, invasion depth | Barrett-associated morphology, glandular formation | Keratinization, perineural invasion, lymphovascular invasion | Nuclear atypia |
 
-The assigned magnifications indicate preferred observation scales rather than strict constraints. Composite diagnostic outcomes, such as histological subtype and tumor grade, are determined through the integration of multiple morphological attributes.
+*DCIS: ductal carcinoma in situ. Magnifications are preferred observation scales, not strict constraints. The table summarizes representative attributes; branch-specific extensions are defined in the templates. Histological subtype and applicable grades are composite outcomes, rather than single-scale observations.*
 
 ### Step 3. Diagnostic Question Graph Construction
 
-Construct organ-specific directed diagnostic graphs, in which each observation node represents a diagnostic attribute, each edge defines an answer-conditioned transition, and terminal nodes represent diagnostic conclusions.
+Construct organ-specific directed graphs in which observation nodes represent diagnostic attributes, edges encode answer-conditioned transitions, and terminal nodes provide a provisional morphology-based diagnosis or indicate insufficient evidence.
 
-Each diagnostic node contains:
+Each node specifies a question, a categorical answer space, a preferred magnification, and an answer-to-next-node mapping. Branches are selected using observed morphology rather than TCGA project labels or known final diagnoses.
 
-- **Diagnostic attribute:** the morphological feature to be assessed.
-- **Question:** a concise and clinically meaningful diagnostic question.
-- **Answer space:** a predefined set of categorical answers.
-- **Magnification:** the preferred visual observation scale.
-- **Next question:** the subsequent question determined by the current answer.
-
-An example of a breast diagnostic node is shown below.
+**Diagnostic node example (Breast, B11):**
 
 | Component | Definition |
 | :--- | :--- |
 | Attribute | Stromal invasion |
-| Question | Is stromal invasion present? |
-| Answer space | Present / Absent / Indeterminate / Not assessable |
+| Question | Is stromal invasion visible? |
 | Magnification | 10×–20× |
-| Next question (Present) | What is the predominant invasive growth pattern? |
-| Next question (Absent) | Is an in situ epithelial lesion present? |
-| Next question (Indeterminate) | Can the tumor–stroma interface be further assessed? |
-| Next question (Not assessable) | Retrieve an alternative region or terminate the branch. |
+| Answer space | Present / Absent / Indeterminate / Not assessable |
+| Next node | Present → B15; Absent → B80; Indeterminate / Not assessable → B98 |
 
-Each diagnostic path progressively accumulates morphological evidence before reaching an evidence-supported diagnostic conclusion.
+#### Organ-specific Templates and Diagnostic Graphs (v3.0)
 
-The organ-specific diagnostic templates are available in the [templates](./templates/) directory.
+| Organ | Nodes | Main branches | Complete paths | Template | Diagnostic graph |
+| :--- | ---: | ---: | ---: | :--- | :--- |
+| Breast | 21 | 7 | 16 | [JSON](./templates/breast_template.json) | [PNG](./diagrams/breast.png) · [SVG](./diagrams/breast.svg) |
+| Lung | 22 | 6 | 14 | [JSON](./templates/lung_template.json) | [PNG](./diagrams/lung.png) · [SVG](./diagrams/lung.svg) |
+| Brain | 19 | 6 | 24 | [JSON](./templates/brain_template.json) | [PNG](./diagrams/brain.png) · [SVG](./diagrams/brain.svg) |
+| Uterus | 18 | 6 | 16 | [JSON](./templates/uterus_template.json) | [PNG](./diagrams/uterus.png) · [SVG](./diagrams/uterus.svg) |
+| Esophagus | 22 | 6 | 24 | [JSON](./templates/esophagus_template.json) | [PNG](./diagrams/esophagus.png) · [SVG](./diagrams/esophagus.svg) |
+| **Total** | **102** | **31** | **94** | [Templates](./templates/) | [Diagrams](./diagrams/) |
 
-| Organ | Diagnostic Template |
-| :--- | :--- |
-| Breast | [breast_template.json](./templates/breast_template.json) |
-| Lung | [lung_template.json](./templates/lung_template.json) |
-| Brain | [brain_template.json](./templates/brain_template.json) |
-| Uterus | [uterus_template.json](./templates/uterus_template.json) |
-| Esophagus | [esophagus_template.json](./templates/esophagus_template.json) |
+Complete paths count distinct question-node sequences reaching the diagnostic endpoint, rather than combinations of answer labels. These are theoretical graph paths, not observed case-level frequencies. Insufficient-evidence paths are excluded from this count. See [graph statistics](./statistics/graph_summary.json) for details.
 
 ### Step 4. Report-grounded Attribute Extraction
 
-Extract case-specific attribute values from the original pathology reports according to the predefined diagnostic templates.
+Extract case-specific attribute values from the source pathology reports using the diagnostic templates. Normalize explicit findings into the predefined answer categories and retain the supporting textual evidence.
 
-Each extracted value is normalized into its corresponding categorical answer space and associated with explicit textual evidence. Existing annotations are cross-checked against the original reports to identify missing, ambiguous, or unsupported labels.
+| Report Status | Processing Strategy |
+| :--- | :--- |
+| Explicitly reported | Extract the value and retain its source evidence. |
+| Not reported | Preserve the value as missing (`null`). |
+| Ambiguous | Flag uncertain or conflicting evidence for review. |
+| Not applicable | Skip the irrelevant attribute or branch. |
 
-| Attribute Status | Description | Processing Strategy |
-| :--- | :--- | :--- |
-| Explicitly reported | The report provides a clear attribute value. | Extract and normalize the value. |
-| Not reported | No relevant attribute value is provided. | Preserve as missing. |
-| Ambiguous | The report provides uncertain or conflicting evidence. | Mark for further verification. |
-| Not applicable | The attribute is irrelevant to the diagnostic context. | Exclude the corresponding branch. |
-
-Missing attributes are not inferred from the final diagnosis, and report-derived findings are treated as candidate supervision until their correspondence with the WSI is verified.
+Missing attributes are not inferred from the final diagnosis. Report-derived attributes remain candidate labels until their correspondence with the WSI is verified.
 
 ### Step 5. Visual Evidence Completion
 
-Retrieve relevant regions of interest (RoIs) from multi-scale H&E WSIs according to the morphological attributes and their associated observation magnifications.
+Identify relevant multi-scale regions of interest (RoIs) to verify report-derived findings and complete missing morphological observations. Associate verified attributes with their categorical answers, spatial coordinates, magnifications, and annotation sources.
 
-Visual evidence completion serves two purposes:
-
-- **Attribute verification:** verify report-derived attribute values against corresponding morphological evidence.
-- **Attribute completion:** identify visual evidence for attributes that are missing or insufficiently described in the pathology report.
-
-Each verified attribute is associated with its categorical value, supporting RoI, observation magnification, and annotation source.
-
-Attributes that cannot be reliably assessed from the available image regions remain unresolved. Molecular and immunohistochemical findings are excluded from H&E-only supervision.
+Attributes that cannot be assessed reliably remain unresolved. Missing report evidence and unavailable visual evidence are recorded separately; neither is interpreted as a negative finding.
 
 ### Step 6. Case-specific CoT Generation
 
-Instantiate the organ-specific diagnostic graphs using verified case-specific attribute values and dynamically traverse the graphs through answer-conditioned transitions.
-
-Each reasoning step is represented as a structured triplet:
+Instantiate the organ-specific templates with verified attribute values and traverse the graphs using answer-conditioned transitions. Each reasoning step is represented as a structured triplet:
 
 **Question → Answer → Next Question**
 
-The diagnostic trajectory terminates when sufficient morphological evidence has been accumulated to support a diagnostic conclusion or when further assessment is not possible.
-
-The resulting CoTs provide variable-length, case-specific diagnostic trajectories characterized by structured categorical answers, multi-scale visual evidence, and evidence-supported diagnostic conclusions.
-
+A trajectory terminates at an evidence-supported provisional diagnosis or an insufficient-evidence endpoint. This design supports variable-length, case-specific reasoning paths with traceable morphological evidence.
 
 ## 3. Quality Control
 
-Diagnostic attributes are evaluated according to their H&E observability, report-level evidence, and categorical consistency. Report-derived labels and visually verified observations are distinguished explicitly. Missing information is preserved as unknown rather than interpreted as a negative finding.
+The construction process evaluates H&E observability, report evidence traceability, categorical consistency, transition validity, and slide-level correspondence. Context-dependent findings require adequate tissue representation. Molecular and immunohistochemical results are excluded from H&E-only supervision, and integrated diagnoses or grades that require ancillary evidence are not asserted from morphology alone.
 
-Attributes requiring immunohistochemical or molecular evidence are excluded from H&E-only diagnostic supervision.
 
-The construction pipeline is designed to ensure structured, traceable, and morphologically grounded diagnostic reasoning.
+## 4. Acknowledgments
+
+We gratefully acknowledge the **HistGen** team for releasing their TCGA-derived WSI–report pairs, which serve as the data foundation for HistoTrace. We also thank the organizers of the **REG² Challenge** for their contributions to structured diagnostic reasoning and pathology report generation.
+
+If you use HistoTrace in your research, please also acknowledge the following original resources and cite their associated publications, where applicable.
+
+**- HistGen**
+
+Guo, Z., Ma, J., Xu, Y., Wang, Y., Wang, L., and Chen, H. *HistGen: Histopathology Report Generation via Local-Global Feature Encoding and Cross-modal Context Interaction.* MICCAI, 2024.
+
+[Paper](https://doi.org/10.1007/978-3-031-72083-3_18) · [Code](https://github.com/dddavid4real/HistGen) · [Dataset](https://huggingface.co/datasets/david4real/HistGen)
+
+**- REG² Challenge**
+
+*Pathologist Reasoning-Guided Report Generation Challenge (REG2026).*
+
+[Challenge Website](https://reg2026.grand-challenge.org/) · [Data Description](https://reg2026.grand-challenge.org/data-description/) · [Dataset](https://registry.opendata.aws/reg-2026/)
+

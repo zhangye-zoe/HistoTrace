@@ -5,10 +5,10 @@ const boxW=240,gap=250,step=boxW+gap,boxH=108;
 export function graphSVG(g,{target=null,trace=[],current=null,focus=false,zoom=1}={}){
  const selected=target?highlightEdges(g,target):null,actual=new Set(trace.map(x=>edgeKey(x.node_id,x.answer))),visited=new Set(trace.map(x=>x.node_id));const active=(id,a)=>!selected||selected.has(edgeKey(id,a));
  const groups=g.groups.filter(b=>!focus||!selected||b.root_answers.some(a=>active(g.start_node,a)));
- const maxN=Math.max(...groups.map(b=>b.nodes.length)),rootX=24,firstX=490,terminalX=firstX+maxN*step+30,w=terminalX+290;
+ const maxN=Math.max(...groups.map(b=>b.nodes.length)),rootX=24,firstX=650,terminalX=firstX+maxN*step+30,w=terminalX+290;
  const layout=[];let top=78;for(const b of groups){const bypass=[];for(const [i,id] of b.nodes.entries()){const n=g.nodes[id];if(n.role==='review')continue;for(const dest of new Set(Object.values(n.next_question))){const j=b.nodes.indexOf(dest);if(j>i+1)bypass.push([id,dest])}}
  const termCount=Object.keys(g.nodes[b.review_node].next_question).length,laneH=Math.max(300+bypass.length*72,termCount*102+70);layout.push({b,top,laneH,cy:top+Math.round(laneH/2),bypass});top+=laneH+30}
- const h=top+35,rootCy=Math.round((layout[0].cy+layout.at(-1).cy)/2),nodeMarkup=[],edgeMarkup=[],labelMarkup=[],positions={};
+ const h=top+35,rootCy=layout[0].cy,nodeMarkup=[],edgeMarkup=[],labelMarkup=[],positions={};
  const tx=(x,y,s,attr='')=>'<text x="'+x+'" y="'+y+'" '+attr+'>'+esc(s)+'</text>';
  function groupAnswers(n){const m=new Map;for(const a of n.answer_options){const d=n.next_question[a];if(!m.has(d))m.set(d,[]);m.get(d).push(a)}return [...m.entries()]}
  function box(id,x,y,width,height,head,body,kind,sub='',dim=false){
@@ -22,9 +22,9 @@ export function graphSVG(g,{target=null,trace=[],current=null,focus=false,zoom=1
  let row=0;for(const a of answers){const on=active(id,a),tr=actual.has(edgeKey(id,a));for(const l of lines(a,max)){const y=ly+row*13;labelMarkup.push(tx(lx,y,l,'text-anchor="'+anchor+'" font-size="10.5" font-weight="'+(tr||selected&&on?700:500)+'" fill="'+(tr?'#237453':selected&&on?'#205f8f':'#526d82')+'" opacity="'+(selected&&!on ? .24 : 1)+'" paint-order="stroke" stroke="#fcfdff" stroke-width="3" stroke-linejoin="round"'));row++}}
  }
  box(g.start_node,rootX,rootCy-60,boxW,120,g.start_node+' · '+g.nodes[g.start_node].magnification,g.nodes[g.start_node].question,'observation','WSI entry · no diagnosis input');
- for(const {b,top,laneH,cy,bypass} of layout){const selectedLane=!selected||b.root_answers.some(a=>active(g.start_node,a));nodeMarkup.push('<rect x="460" y="'+top+'" width="'+(w-480)+'" height="'+laneH+'" rx="15" fill="'+(selectedLane?'#f7fafc':'#fafbfd')+'" stroke="#e0e8ef"/>');nodeMarkup.push(tx(480,top+23,b.label+' · '+b.id,'font-size="13" font-weight="700" fill="'+(selectedLane?'#256394':'#8093a3')+'"'));
+ for(const {b,top,laneH,cy,bypass} of layout){const selectedLane=!selected||b.root_answers.some(a=>active(g.start_node,a));nodeMarkup.push('<rect x="620" y="'+top+'" width="'+(w-640)+'" height="'+laneH+'" rx="15" fill="'+(selectedLane?'#f7fafc':'#fafbfd')+'" stroke="#e0e8ef"/>');nodeMarkup.push(tx(640,top+23,b.label+' · '+b.id,'font-size="13" font-weight="700" fill="'+(selectedLane?'#256394':'#8093a3')+'"'));
  // Each root edge contains all exact answers leading to that entry.
- const rans=b.root_answers, rootTrack=310+(g.groups.indexOf(b)%5)*18;edges(g.start_node,rans,b.entry,'M '+(rootX+boxW)+' '+rootCy+' H '+rootTrack+' V '+cy+' H '+firstX,rootTrack+8,cy-16-rans.flatMap(a=>lines(a,24)).length*7,24,'start');
+ const rans=b.root_answers, rootTrack=310+g.groups.indexOf(b)*21;edges(g.start_node,rans,b.entry,'M '+(rootX+boxW)+' '+rootCy+' H '+rootTrack+' V '+cy+' H '+firstX,rootTrack+8,cy-16-rans.flatMap(a=>lines(a,24)).length*7,24,'start');
  const pos={};b.nodes.forEach((id,i)=>{pos[id]={x:firstX+i*step,y:cy-boxH/2}});
  for(const [i,id] of b.nodes.entries()){const n=g.nodes[id],p=pos[id],dim=selected&&!Object.keys(n.next_question).some(a=>active(id,a));box(id,p.x,p.y,boxW,boxH,id+' · '+n.magnification,n.question,n.role==='review'?'review':n.when?'conditional':'observation',n.when?'Conditional observation':n.role==='review'?'Evidence review':'H&E observation',dim);
  if(n.role==='review'){

@@ -1,5 +1,5 @@
 {
-  "version": "4.0",
+  "version": "5.0",
   "organs": {
     "Breast": {
       "cases": 855,
@@ -31,7 +31,19 @@
       "template_length_range": [
         5,
         9
-      ]
+      ],
+      "graph": {
+        "questions": 57,
+        "terminals": 9,
+        "answer_edges": 242,
+        "legacy_nodes": 56,
+        "groups": 8,
+        "guards": 7
+      },
+      "graph_prefix_cases": 0,
+      "graph_prefix_steps": 0,
+      "graph_complete_report_paths": 0,
+      "graph_evidence_cases": 441
     },
     "Lung": {
       "cases": 807,
@@ -55,11 +67,23 @@
         "conflict": 44,
         "not_applicable": 1
       },
-      "report_candidate_training_records": 390,
+      "report_candidate_training_records": 394,
       "template_length_range": [
         9,
         11
-      ]
+      ],
+      "graph": {
+        "questions": 52,
+        "terminals": 6,
+        "answer_edges": 220,
+        "legacy_nodes": 51,
+        "groups": 5,
+        "guards": 4
+      },
+      "graph_prefix_cases": 7,
+      "graph_prefix_steps": 14,
+      "graph_complete_report_paths": 0,
+      "graph_evidence_cases": 441
     },
     "Brain": {
       "cases": 460,
@@ -90,7 +114,19 @@
       "template_length_range": [
         9,
         11
-      ]
+      ],
+      "graph": {
+        "questions": 41,
+        "terminals": 8,
+        "answer_edges": 183,
+        "legacy_nodes": 67,
+        "groups": 4,
+        "guards": 15
+      },
+      "graph_prefix_cases": 0,
+      "graph_prefix_steps": 0,
+      "graph_complete_report_paths": 0,
+      "graph_evidence_cases": 162
     },
     "Uterus": {
       "cases": 437,
@@ -119,7 +155,19 @@
       "template_length_range": [
         7,
         9
-      ]
+      ],
+      "graph": {
+        "questions": 49,
+        "terminals": 8,
+        "answer_edges": 205,
+        "legacy_nodes": 48,
+        "groups": 6,
+        "guards": 7
+      },
+      "graph_prefix_cases": 0,
+      "graph_prefix_steps": 0,
+      "graph_complete_report_paths": 0,
+      "graph_evidence_cases": 153
     },
     "Esophagus": {
       "cases": 112,
@@ -145,7 +193,19 @@
       "template_length_range": [
         5,
         11
-      ]
+      ],
+      "graph": {
+        "questions": 37,
+        "terminals": 6,
+        "answer_edges": 168,
+        "legacy_nodes": 36,
+        "groups": 4,
+        "guards": 4
+      },
+      "graph_prefix_cases": 0,
+      "graph_prefix_steps": 0,
+      "graph_complete_report_paths": 0,
+      "graph_evidence_cases": 38
     }
   },
   "totals": {
@@ -153,14 +213,20 @@
     "routes": 30,
     "nodes": 258,
     "candidate_training_records": {
-      "train": 746,
+      "train": 749,
       "val": 83,
-      "test": 201
+      "test": 202
     },
     "source_split_counts": {
       "train": 1877,
       "val": 271,
       "test": 523
-    }
+    },
+    "graph_questions": 236,
+    "graph_terminals": 37,
+    "graph_answer_edges": 1018,
+    "graph_prefix_cases": 7,
+    "graph_prefix_steps": 14,
+    "graph_complete_report_paths": 0
   }
 }

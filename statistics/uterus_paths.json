@@ -1,268 +1,1324 @@
-[
-  {
-    "route_id": "UT_endometrioid",
-    "label": "Endometrioid carcinoma",
-    "steps": [
-      {
-        "node_id": "UT01_01",
-        "attribute": "tumor_architecture"
-      },
-      {
-        "node_id": "UT01_02",
-        "attribute": "glandular_growth"
-      },
-      {
-        "node_id": "UT01_03",
-        "attribute": "solid_growth"
-      },
-      {
-        "node_id": "UT01_04",
-        "attribute": "nuclear_atypia"
-      },
-      {
-        "node_id": "UT01_05",
-        "attribute": "myometrial_invasion"
-      },
-      {
-        "node_id": "UT01_06",
-        "attribute": "myometrial_depth",
-        "when": {
+{
+  "version": "5.0",
+  "organ": "Uterus",
+  "start_node": "UT_ROOT",
+  "graph": {
+    "questions": 49,
+    "terminals": 8,
+    "answer_edges": 205,
+    "legacy_nodes": 48,
+    "groups": 6,
+    "guards": 7
+  },
+  "groups": [
+    {
+      "group_id": "UT_endometrioid",
+      "label": "Endometrioid carcinoma",
+      "root_answers": [
+        "Crowded glandular structures"
+      ],
+      "steps": [
+        {
+          "node_id": "UT01_02",
+          "question": "What glandular architecture predominates?",
+          "attribute": "glandular_growth",
+          "magnification": "10x",
+          "answer_options": [
+            "Back-to-back glands",
+            "Cribriform or confluent glands",
+            "Mixed glandular and solid",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Back-to-back glands": "UT01_03",
+            "Cribriform or confluent glands": "UT01_03",
+            "Mixed glandular and solid": "UT01_03",
+            "Indeterminate": "UT01_03",
+            "Not assessable": "UT01_03"
+          }
+        },
+        {
+          "node_id": "UT01_03",
+          "question": "What proportion of tumor is nonsquamous solid growth?",
+          "attribute": "solid_growth",
+          "magnification": "5x–10x",
+          "answer_options": [
+            "At most 5%",
+            "More than 5% to 50%",
+            "More than 50%",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "At most 5%": "UT01_04",
+            "More than 5% to 50%": "UT01_04",
+            "More than 50%": "UT01_04",
+            "Indeterminate": "UT01_04",
+            "Not assessable": "UT01_04"
+          }
+        },
+        {
+          "node_id": "UT01_04",
+          "question": "What is the degree of nuclear atypia?",
+          "attribute": "nuclear_atypia",
+          "magnification": "40x",
+          "answer_options": [
+            "Mild",
+            "Moderate",
+            "Marked",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Mild": "UT01_05",
+            "Moderate": "UT01_05",
+            "Marked": "UT01_05",
+            "Indeterminate": "UT01_05",
+            "Not assessable": "UT01_05"
+          }
+        },
+        {
           "node_id": "UT01_05",
-          "answer": "Present"
+          "question": "Is myometrial invasion visible?",
+          "attribute": "myometrial_invasion",
+          "magnification": "5x–20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "UT01_06",
+            "Absent": "UT01_07",
+            "Indeterminate": "UT01_07",
+            "Not assessable": "UT01_07"
+          }
+        },
+        {
+          "node_id": "UT01_06",
+          "question": "What fraction of myometrial thickness is invaded, if fully represented?",
+          "attribute": "myometrial_depth",
+          "magnification": "5x",
+          "answer_options": [
+            "Less than 50%",
+            "At least 50%",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Less than 50%": "UT01_07",
+            "At least 50%": "UT01_07",
+            "Indeterminate": "UT01_07",
+            "Not assessable": "UT01_07"
+          },
+          "when": {
+            "node_id": "UT01_05",
+            "answer": "Present"
+          }
+        },
+        {
+          "node_id": "UT01_07",
+          "question": "Is lymphovascular invasion visible?",
+          "attribute": "lymphovascular_invasion",
+          "magnification": "20x–40x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "UT01_08",
+            "Absent": "UT01_08",
+            "Indeterminate": "UT01_08",
+            "Not assessable": "UT01_08"
+          }
+        },
+        {
+          "node_id": "UT01_08",
+          "question": "Are mitotic figures observed?",
+          "attribute": "mitotic_activity",
+          "magnification": "40x",
+          "answer_options": [
+            "Not observed",
+            "Observed",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Not observed": "UT_REVIEW_ENDOMETRIOID",
+            "Observed": "UT_REVIEW_ENDOMETRIOID",
+            "Indeterminate": "UT_REVIEW_ENDOMETRIOID",
+            "Not assessable": "UT_REVIEW_ENDOMETRIOID"
+          }
+        },
+        {
+          "node_id": "UT_REVIEW_ENDOMETRIOID",
+          "question": "Which provisional morphology-based conclusion is supported by the recorded H&E observations?",
+          "attribute": "evidence_synthesis",
+          "magnification": "multi-scale",
+          "answer_options": [
+            "Endometrioid carcinoma morphology",
+            "Other morphology / additional work-up required",
+            "Indeterminate / insufficient morphological evidence"
+          ],
+          "next_question": {
+            "Endometrioid carcinoma morphology": "DX_UT_endometrioid",
+            "Other morphology / additional work-up required": "DX_UT_other",
+            "Indeterminate / insufficient morphological evidence": "DX_UT_indeterminate"
+          },
+          "answer_guards": {
+            "Endometrioid carcinoma morphology": {
+              "all": [
+                {
+                  "node_id": "UT_ROOT",
+                  "answers": [
+                    "Crowded glandular structures"
+                  ]
+                },
+                {
+                  "node_id": "UT01_02",
+                  "answers": [
+                    "Back-to-back glands",
+                    "Cribriform or confluent glands",
+                    "Mixed glandular and solid"
+                  ]
+                }
+              ]
+            }
+          }
         }
-      },
-      {
-        "node_id": "UT01_07",
-        "attribute": "lymphovascular_invasion"
-      },
-      {
-        "node_id": "UT01_08",
-        "attribute": "mitotic_activity"
-      }
-    ],
-    "case_count": 282
-  },
-  {
-    "route_id": "UT_serous",
-    "label": "Serous carcinoma",
-    "steps": [
-      {
-        "node_id": "UT02_01",
-        "attribute": "tumor_architecture"
-      },
-      {
-        "node_id": "UT02_02",
-        "attribute": "papillary_architecture"
-      },
-      {
-        "node_id": "UT02_03",
-        "attribute": "nuclear_atypia"
-      },
-      {
-        "node_id": "UT02_04",
-        "attribute": "glandular_growth"
-      },
-      {
-        "node_id": "UT02_05",
-        "attribute": "myometrial_invasion"
-      },
-      {
-        "node_id": "UT02_06",
-        "attribute": "myometrial_depth",
-        "when": {
+      ]
+    },
+    {
+      "group_id": "UT_serous",
+      "label": "Serous carcinoma",
+      "root_answers": [
+        "Complex papillary or micropapillary structures"
+      ],
+      "steps": [
+        {
+          "node_id": "UT02_02",
+          "question": "Are complex branching papillae visible?",
+          "attribute": "papillary_architecture",
+          "magnification": "10x–20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "UT02_03",
+            "Absent": "UT02_03",
+            "Indeterminate": "UT02_03",
+            "Not assessable": "UT02_03"
+          }
+        },
+        {
+          "node_id": "UT02_03",
+          "question": "What is the degree of nuclear atypia?",
+          "attribute": "nuclear_atypia",
+          "magnification": "40x",
+          "answer_options": [
+            "Mild",
+            "Moderate",
+            "Marked",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Mild": "UT02_04",
+            "Moderate": "UT02_04",
+            "Marked": "UT02_04",
+            "Indeterminate": "UT02_04",
+            "Not assessable": "UT02_04"
+          }
+        },
+        {
+          "node_id": "UT02_04",
+          "question": "Are residual glandular structures visible?",
+          "attribute": "glandular_growth",
+          "magnification": "10x–20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "UT02_05",
+            "Absent": "UT02_05",
+            "Indeterminate": "UT02_05",
+            "Not assessable": "UT02_05"
+          }
+        },
+        {
           "node_id": "UT02_05",
-          "answer": "Present"
+          "question": "Is myometrial invasion visible?",
+          "attribute": "myometrial_invasion",
+          "magnification": "5x–20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "UT02_06",
+            "Absent": "UT02_07",
+            "Indeterminate": "UT02_07",
+            "Not assessable": "UT02_07"
+          }
+        },
+        {
+          "node_id": "UT02_06",
+          "question": "What fraction of myometrial thickness is invaded, if fully represented?",
+          "attribute": "myometrial_depth",
+          "magnification": "5x",
+          "answer_options": [
+            "Less than 50%",
+            "At least 50%",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Less than 50%": "UT02_07",
+            "At least 50%": "UT02_07",
+            "Indeterminate": "UT02_07",
+            "Not assessable": "UT02_07"
+          },
+          "when": {
+            "node_id": "UT02_05",
+            "answer": "Present"
+          }
+        },
+        {
+          "node_id": "UT02_07",
+          "question": "Is lymphovascular invasion visible?",
+          "attribute": "lymphovascular_invasion",
+          "magnification": "20x–40x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "UT02_08",
+            "Absent": "UT02_08",
+            "Indeterminate": "UT02_08",
+            "Not assessable": "UT02_08"
+          }
+        },
+        {
+          "node_id": "UT02_08",
+          "question": "Are mitotic figures observed?",
+          "attribute": "mitotic_activity",
+          "magnification": "40x",
+          "answer_options": [
+            "Not observed",
+            "Observed",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Not observed": "UT_REVIEW_SEROUS",
+            "Observed": "UT_REVIEW_SEROUS",
+            "Indeterminate": "UT_REVIEW_SEROUS",
+            "Not assessable": "UT_REVIEW_SEROUS"
+          }
+        },
+        {
+          "node_id": "UT_REVIEW_SEROUS",
+          "question": "Which provisional morphology-based conclusion is supported by the recorded H&E observations?",
+          "attribute": "evidence_synthesis",
+          "magnification": "multi-scale",
+          "answer_options": [
+            "Serous carcinoma-like morphology",
+            "Other morphology / additional work-up required",
+            "Indeterminate / insufficient morphological evidence"
+          ],
+          "next_question": {
+            "Serous carcinoma-like morphology": "DX_UT_serous",
+            "Other morphology / additional work-up required": "DX_UT_other",
+            "Indeterminate / insufficient morphological evidence": "DX_UT_indeterminate"
+          },
+          "answer_guards": {
+            "Serous carcinoma-like morphology": {
+              "all": [
+                {
+                  "node_id": "UT_ROOT",
+                  "answers": [
+                    "Complex papillary or micropapillary structures"
+                  ]
+                },
+                {
+                  "node_id": "UT02_02",
+                  "answers": [
+                    "Present"
+                  ]
+                },
+                {
+                  "node_id": "UT02_03",
+                  "answers": [
+                    "Marked"
+                  ]
+                }
+              ]
+            }
+          }
         }
-      },
-      {
-        "node_id": "UT02_07",
-        "attribute": "lymphovascular_invasion"
-      },
-      {
-        "node_id": "UT02_08",
-        "attribute": "mitotic_activity"
-      }
-    ],
-    "case_count": 62
-  },
-  {
-    "route_id": "UT_clear",
-    "label": "Clear cell carcinoma",
-    "steps": [
-      {
-        "node_id": "UT03_01",
-        "attribute": "tumor_architecture"
-      },
-      {
-        "node_id": "UT03_02",
-        "attribute": "clear_cell_morphology"
-      },
-      {
-        "node_id": "UT03_03",
-        "attribute": "nuclear_atypia"
-      },
-      {
-        "node_id": "UT03_04",
-        "attribute": "myometrial_invasion"
-      },
-      {
-        "node_id": "UT03_05",
-        "attribute": "myometrial_depth",
-        "when": {
+      ]
+    },
+    {
+      "group_id": "UT_clear",
+      "label": "Clear cell carcinoma",
+      "root_answers": [
+        "Tubulocystic or clear-cell-rich structures"
+      ],
+      "steps": [
+        {
+          "node_id": "UT03_02",
+          "question": "Are clear or hobnail cells visible?",
+          "attribute": "clear_cell_morphology",
+          "magnification": "20x–40x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "UT03_03",
+            "Absent": "UT03_03",
+            "Indeterminate": "UT03_03",
+            "Not assessable": "UT03_03"
+          }
+        },
+        {
+          "node_id": "UT03_03",
+          "question": "What is the degree of nuclear atypia?",
+          "attribute": "nuclear_atypia",
+          "magnification": "40x",
+          "answer_options": [
+            "Mild",
+            "Moderate",
+            "Marked",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Mild": "UT03_04",
+            "Moderate": "UT03_04",
+            "Marked": "UT03_04",
+            "Indeterminate": "UT03_04",
+            "Not assessable": "UT03_04"
+          }
+        },
+        {
           "node_id": "UT03_04",
-          "answer": "Present"
+          "question": "Is myometrial invasion visible?",
+          "attribute": "myometrial_invasion",
+          "magnification": "5x–20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "UT03_05",
+            "Absent": "UT03_06",
+            "Indeterminate": "UT03_06",
+            "Not assessable": "UT03_06"
+          }
+        },
+        {
+          "node_id": "UT03_05",
+          "question": "What fraction of myometrial thickness is invaded, if fully represented?",
+          "attribute": "myometrial_depth",
+          "magnification": "5x",
+          "answer_options": [
+            "Less than 50%",
+            "At least 50%",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Less than 50%": "UT03_06",
+            "At least 50%": "UT03_06",
+            "Indeterminate": "UT03_06",
+            "Not assessable": "UT03_06"
+          },
+          "when": {
+            "node_id": "UT03_04",
+            "answer": "Present"
+          }
+        },
+        {
+          "node_id": "UT03_06",
+          "question": "Is lymphovascular invasion visible?",
+          "attribute": "lymphovascular_invasion",
+          "magnification": "20x–40x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "UT03_07",
+            "Absent": "UT03_07",
+            "Indeterminate": "UT03_07",
+            "Not assessable": "UT03_07"
+          }
+        },
+        {
+          "node_id": "UT03_07",
+          "question": "Are mitotic figures observed?",
+          "attribute": "mitotic_activity",
+          "magnification": "40x",
+          "answer_options": [
+            "Not observed",
+            "Observed",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Not observed": "UT_REVIEW_CLEAR",
+            "Observed": "UT_REVIEW_CLEAR",
+            "Indeterminate": "UT_REVIEW_CLEAR",
+            "Not assessable": "UT_REVIEW_CLEAR"
+          }
+        },
+        {
+          "node_id": "UT_REVIEW_CLEAR",
+          "question": "Which provisional morphology-based conclusion is supported by the recorded H&E observations?",
+          "attribute": "evidence_synthesis",
+          "magnification": "multi-scale",
+          "answer_options": [
+            "Clear cell carcinoma-like morphology",
+            "Other morphology / additional work-up required",
+            "Indeterminate / insufficient morphological evidence"
+          ],
+          "next_question": {
+            "Clear cell carcinoma-like morphology": "DX_UT_clear",
+            "Other morphology / additional work-up required": "DX_UT_other",
+            "Indeterminate / insufficient morphological evidence": "DX_UT_indeterminate"
+          },
+          "answer_guards": {
+            "Clear cell carcinoma-like morphology": {
+              "all": [
+                {
+                  "node_id": "UT_ROOT",
+                  "answers": [
+                    "Tubulocystic or clear-cell-rich structures"
+                  ]
+                },
+                {
+                  "node_id": "UT03_02",
+                  "answers": [
+                    "Present"
+                  ]
+                },
+                {
+                  "node_id": "UT03_03",
+                  "answers": [
+                    "Moderate",
+                    "Marked"
+                  ]
+                }
+              ]
+            }
+          }
         }
-      },
-      {
-        "node_id": "UT03_06",
-        "attribute": "lymphovascular_invasion"
-      },
-      {
-        "node_id": "UT03_07",
-        "attribute": "mitotic_activity"
-      }
-    ],
-    "case_count": 0
-  },
-  {
-    "route_id": "UT_carcinosarcoma",
-    "label": "Carcinosarcoma",
-    "steps": [
-      {
-        "node_id": "UT04_01",
-        "attribute": "tumor_architecture"
-      },
-      {
-        "node_id": "UT04_02",
-        "attribute": "sarcomatous_component"
-      },
-      {
-        "node_id": "UT04_03",
-        "attribute": "heterologous_elements",
-        "when": {
+      ]
+    },
+    {
+      "group_id": "UT_carcinosarcoma",
+      "label": "Carcinosarcoma",
+      "root_answers": [
+        "Mixed epithelial and malignant spindle-cell regions"
+      ],
+      "steps": [
+        {
           "node_id": "UT04_02",
-          "answer": "Present"
-        }
-      },
-      {
-        "node_id": "UT04_04",
-        "attribute": "heterologous_type",
-        "when": {
+          "question": "Is a malignant mesenchymal component visible?",
+          "attribute": "sarcomatous_component",
+          "magnification": "10x–20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "UT04_03",
+            "Absent": "UT04_05",
+            "Indeterminate": "UT04_05",
+            "Not assessable": "UT04_05"
+          }
+        },
+        {
           "node_id": "UT04_03",
-          "answer": "Present"
-        }
-      },
-      {
-        "node_id": "UT04_05",
-        "attribute": "nuclear_atypia"
-      },
-      {
-        "node_id": "UT04_06",
-        "attribute": "myometrial_invasion"
-      },
-      {
-        "node_id": "UT04_07",
-        "attribute": "myometrial_depth",
-        "when": {
+          "question": "Are heterologous mesenchymal elements visible?",
+          "attribute": "heterologous_elements",
+          "magnification": "20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "UT04_04",
+            "Absent": "UT04_05",
+            "Indeterminate": "UT04_05",
+            "Not assessable": "UT04_05"
+          },
+          "when": {
+            "node_id": "UT04_02",
+            "answer": "Present"
+          }
+        },
+        {
+          "node_id": "UT04_04",
+          "question": "Which heterologous morphology predominates?",
+          "attribute": "heterologous_type",
+          "magnification": "20x–40x",
+          "answer_options": [
+            "Cartilaginous",
+            "Rhabdomyoblastic",
+            "Osseous",
+            "Mixed or other",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Cartilaginous": "UT04_05",
+            "Rhabdomyoblastic": "UT04_05",
+            "Osseous": "UT04_05",
+            "Mixed or other": "UT04_05",
+            "Indeterminate": "UT04_05",
+            "Not assessable": "UT04_05"
+          },
+          "when": {
+            "node_id": "UT04_03",
+            "answer": "Present"
+          }
+        },
+        {
+          "node_id": "UT04_05",
+          "question": "What is the degree of nuclear atypia?",
+          "attribute": "nuclear_atypia",
+          "magnification": "40x",
+          "answer_options": [
+            "Mild",
+            "Moderate",
+            "Marked",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Mild": "UT04_06",
+            "Moderate": "UT04_06",
+            "Marked": "UT04_06",
+            "Indeterminate": "UT04_06",
+            "Not assessable": "UT04_06"
+          }
+        },
+        {
           "node_id": "UT04_06",
-          "answer": "Present"
+          "question": "Is myometrial invasion visible?",
+          "attribute": "myometrial_invasion",
+          "magnification": "5x–20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "UT04_07",
+            "Absent": "UT04_08",
+            "Indeterminate": "UT04_08",
+            "Not assessable": "UT04_08"
+          }
+        },
+        {
+          "node_id": "UT04_07",
+          "question": "What fraction of myometrial thickness is invaded, if fully represented?",
+          "attribute": "myometrial_depth",
+          "magnification": "5x",
+          "answer_options": [
+            "Less than 50%",
+            "At least 50%",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Less than 50%": "UT04_08",
+            "At least 50%": "UT04_08",
+            "Indeterminate": "UT04_08",
+            "Not assessable": "UT04_08"
+          },
+          "when": {
+            "node_id": "UT04_06",
+            "answer": "Present"
+          }
+        },
+        {
+          "node_id": "UT04_08",
+          "question": "Is lymphovascular invasion visible?",
+          "attribute": "lymphovascular_invasion",
+          "magnification": "20x–40x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "UT04_09",
+            "Absent": "UT04_09",
+            "Indeterminate": "UT04_09",
+            "Not assessable": "UT04_09"
+          }
+        },
+        {
+          "node_id": "UT04_09",
+          "question": "Are mitotic figures observed?",
+          "attribute": "mitotic_activity",
+          "magnification": "40x",
+          "answer_options": [
+            "Not observed",
+            "Observed",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Not observed": "UT_REVIEW_CARCINOSARCOMA",
+            "Observed": "UT_REVIEW_CARCINOSARCOMA",
+            "Indeterminate": "UT_REVIEW_CARCINOSARCOMA",
+            "Not assessable": "UT_REVIEW_CARCINOSARCOMA"
+          }
+        },
+        {
+          "node_id": "UT_REVIEW_CARCINOSARCOMA",
+          "question": "Which provisional morphology-based conclusion is supported by the recorded H&E observations?",
+          "attribute": "evidence_synthesis",
+          "magnification": "multi-scale",
+          "answer_options": [
+            "Carcinosarcoma-like morphology",
+            "Other morphology / additional work-up required",
+            "Indeterminate / insufficient morphological evidence"
+          ],
+          "next_question": {
+            "Carcinosarcoma-like morphology": "DX_UT_carcinosarcoma",
+            "Other morphology / additional work-up required": "DX_UT_other",
+            "Indeterminate / insufficient morphological evidence": "DX_UT_indeterminate"
+          },
+          "answer_guards": {
+            "Carcinosarcoma-like morphology": {
+              "all": [
+                {
+                  "node_id": "UT_ROOT",
+                  "answers": [
+                    "Mixed epithelial and malignant spindle-cell regions"
+                  ]
+                },
+                {
+                  "node_id": "UT04_02",
+                  "answers": [
+                    "Present"
+                  ]
+                }
+              ]
+            }
+          }
         }
-      },
-      {
-        "node_id": "UT04_08",
-        "attribute": "lymphovascular_invasion"
-      },
-      {
-        "node_id": "UT04_09",
-        "attribute": "mitotic_activity"
-      }
-    ],
-    "case_count": 28
-  },
-  {
-    "route_id": "UT_adeno_nos",
-    "label": "Endometrial adenocarcinoma, subtype unresolved",
-    "steps": [
-      {
-        "node_id": "UT05_01",
-        "attribute": "tumor_architecture"
-      },
-      {
-        "node_id": "UT05_02",
-        "attribute": "glandular_growth"
-      },
-      {
-        "node_id": "UT05_03",
-        "attribute": "papillary_architecture"
-      },
-      {
-        "node_id": "UT05_04",
-        "attribute": "clear_cell_morphology"
-      },
-      {
-        "node_id": "UT05_05",
-        "attribute": "nuclear_atypia"
-      },
-      {
-        "node_id": "UT05_06",
-        "attribute": "myometrial_invasion"
-      },
-      {
-        "node_id": "UT05_07",
-        "attribute": "myometrial_depth",
-        "when": {
+      ]
+    },
+    {
+      "group_id": "UT_adeno_nos",
+      "label": "Endometrial adenocarcinoma, subtype unresolved",
+      "root_answers": [
+        "Solid epithelial sheets"
+      ],
+      "steps": [
+        {
+          "node_id": "UT05_02",
+          "question": "Are residual glandular structures visible?",
+          "attribute": "glandular_growth",
+          "magnification": "10x–20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "UT05_03",
+            "Absent": "UT05_03",
+            "Indeterminate": "UT05_03",
+            "Not assessable": "UT05_03"
+          }
+        },
+        {
+          "node_id": "UT05_03",
+          "question": "Are complex branching papillae visible?",
+          "attribute": "papillary_architecture",
+          "magnification": "10x–20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "UT05_04",
+            "Absent": "UT05_04",
+            "Indeterminate": "UT05_04",
+            "Not assessable": "UT05_04"
+          }
+        },
+        {
+          "node_id": "UT05_04",
+          "question": "Are clear or hobnail cells visible?",
+          "attribute": "clear_cell_morphology",
+          "magnification": "20x–40x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "UT05_05",
+            "Absent": "UT05_05",
+            "Indeterminate": "UT05_05",
+            "Not assessable": "UT05_05"
+          }
+        },
+        {
+          "node_id": "UT05_05",
+          "question": "What is the degree of nuclear atypia?",
+          "attribute": "nuclear_atypia",
+          "magnification": "40x",
+          "answer_options": [
+            "Mild",
+            "Moderate",
+            "Marked",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Mild": "UT05_06",
+            "Moderate": "UT05_06",
+            "Marked": "UT05_06",
+            "Indeterminate": "UT05_06",
+            "Not assessable": "UT05_06"
+          }
+        },
+        {
           "node_id": "UT05_06",
-          "answer": "Present"
+          "question": "Is myometrial invasion visible?",
+          "attribute": "myometrial_invasion",
+          "magnification": "5x–20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "UT05_07",
+            "Absent": "UT05_08",
+            "Indeterminate": "UT05_08",
+            "Not assessable": "UT05_08"
+          }
+        },
+        {
+          "node_id": "UT05_07",
+          "question": "What fraction of myometrial thickness is invaded, if fully represented?",
+          "attribute": "myometrial_depth",
+          "magnification": "5x",
+          "answer_options": [
+            "Less than 50%",
+            "At least 50%",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Less than 50%": "UT05_08",
+            "At least 50%": "UT05_08",
+            "Indeterminate": "UT05_08",
+            "Not assessable": "UT05_08"
+          },
+          "when": {
+            "node_id": "UT05_06",
+            "answer": "Present"
+          }
+        },
+        {
+          "node_id": "UT05_08",
+          "question": "Is lymphovascular invasion visible?",
+          "attribute": "lymphovascular_invasion",
+          "magnification": "20x–40x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "UT05_09",
+            "Absent": "UT05_09",
+            "Indeterminate": "UT05_09",
+            "Not assessable": "UT05_09"
+          }
+        },
+        {
+          "node_id": "UT05_09",
+          "question": "Are mitotic figures observed?",
+          "attribute": "mitotic_activity",
+          "magnification": "40x",
+          "answer_options": [
+            "Not observed",
+            "Observed",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Not observed": "UT_REVIEW_ADENO_NOS",
+            "Observed": "UT_REVIEW_ADENO_NOS",
+            "Indeterminate": "UT_REVIEW_ADENO_NOS",
+            "Not assessable": "UT_REVIEW_ADENO_NOS"
+          }
+        },
+        {
+          "node_id": "UT_REVIEW_ADENO_NOS",
+          "question": "Which provisional morphology-based conclusion is supported by the recorded H&E observations?",
+          "attribute": "evidence_synthesis",
+          "magnification": "multi-scale",
+          "answer_options": [
+            "Gland-forming epithelial malignancy, subtype unresolved",
+            "Poorly differentiated epithelial malignancy",
+            "Other morphology / additional work-up required",
+            "Indeterminate / insufficient morphological evidence"
+          ],
+          "next_question": {
+            "Gland-forming epithelial malignancy, subtype unresolved": "DX_UT_adeno_nos",
+            "Poorly differentiated epithelial malignancy": "DX_UT_poorly",
+            "Other morphology / additional work-up required": "DX_UT_other",
+            "Indeterminate / insufficient morphological evidence": "DX_UT_indeterminate"
+          },
+          "answer_guards": {
+            "Gland-forming epithelial malignancy, subtype unresolved": {
+              "node_id": "UT05_02",
+              "answers": [
+                "Present"
+              ]
+            },
+            "Poorly differentiated epithelial malignancy": {
+              "all": [
+                {
+                  "node_id": "UT_ROOT",
+                  "answers": [
+                    "Solid epithelial sheets"
+                  ]
+                },
+                {
+                  "node_id": "UT05_02",
+                  "answers": [
+                    "Absent"
+                  ]
+                },
+                {
+                  "node_id": "UT05_03",
+                  "answers": [
+                    "Absent"
+                  ]
+                },
+                {
+                  "node_id": "UT05_04",
+                  "answers": [
+                    "Absent"
+                  ]
+                },
+                {
+                  "node_id": "UT05_05",
+                  "answers": [
+                    "Marked"
+                  ]
+                }
+              ]
+            }
+          }
         }
-      },
-      {
-        "node_id": "UT05_08",
-        "attribute": "lymphovascular_invasion"
-      },
-      {
-        "node_id": "UT05_09",
-        "attribute": "mitotic_activity"
-      }
-    ],
-    "case_count": 22
-  },
-  {
-    "route_id": "UT_unresolved",
-    "label": "Unresolved / other uterine diagnosis",
-    "steps": [
-      {
-        "node_id": "UT06_01",
-        "attribute": "tumor_architecture"
-      },
-      {
-        "node_id": "UT06_02",
-        "attribute": "glandular_growth"
-      },
-      {
-        "node_id": "UT06_03",
-        "attribute": "nuclear_atypia"
-      },
-      {
-        "node_id": "UT06_04",
-        "attribute": "myometrial_invasion"
-      },
-      {
-        "node_id": "UT06_05",
-        "attribute": "myometrial_depth",
-        "when": {
+      ]
+    },
+    {
+      "group_id": "UT_unresolved",
+      "label": "Unresolved / other uterine diagnosis",
+      "root_answers": [
+        "Other assessable architecture",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "steps": [
+        {
+          "node_id": "UT06_02",
+          "question": "Are residual glandular structures visible?",
+          "attribute": "glandular_growth",
+          "magnification": "10x–20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "UT06_03",
+            "Absent": "UT06_03",
+            "Indeterminate": "UT06_03",
+            "Not assessable": "UT06_03"
+          }
+        },
+        {
+          "node_id": "UT06_03",
+          "question": "What is the degree of nuclear atypia?",
+          "attribute": "nuclear_atypia",
+          "magnification": "40x",
+          "answer_options": [
+            "Mild",
+            "Moderate",
+            "Marked",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Mild": "UT06_04",
+            "Moderate": "UT06_04",
+            "Marked": "UT06_04",
+            "Indeterminate": "UT06_04",
+            "Not assessable": "UT06_04"
+          }
+        },
+        {
           "node_id": "UT06_04",
-          "answer": "Present"
+          "question": "Is myometrial invasion visible?",
+          "attribute": "myometrial_invasion",
+          "magnification": "5x–20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "UT06_05",
+            "Absent": "UT06_06",
+            "Indeterminate": "UT06_06",
+            "Not assessable": "UT06_06"
+          }
+        },
+        {
+          "node_id": "UT06_05",
+          "question": "What fraction of myometrial thickness is invaded, if fully represented?",
+          "attribute": "myometrial_depth",
+          "magnification": "5x",
+          "answer_options": [
+            "Less than 50%",
+            "At least 50%",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Less than 50%": "UT06_06",
+            "At least 50%": "UT06_06",
+            "Indeterminate": "UT06_06",
+            "Not assessable": "UT06_06"
+          },
+          "when": {
+            "node_id": "UT06_04",
+            "answer": "Present"
+          }
+        },
+        {
+          "node_id": "UT06_06",
+          "question": "Is lymphovascular invasion visible?",
+          "attribute": "lymphovascular_invasion",
+          "magnification": "20x–40x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "UT06_07",
+            "Absent": "UT06_07",
+            "Indeterminate": "UT06_07",
+            "Not assessable": "UT06_07"
+          }
+        },
+        {
+          "node_id": "UT06_07",
+          "question": "Are mitotic figures observed?",
+          "attribute": "mitotic_activity",
+          "magnification": "40x",
+          "answer_options": [
+            "Not observed",
+            "Observed",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Not observed": "UT_REVIEW_UNRESOLVED",
+            "Observed": "UT_REVIEW_UNRESOLVED",
+            "Indeterminate": "UT_REVIEW_UNRESOLVED",
+            "Not assessable": "UT_REVIEW_UNRESOLVED"
+          }
+        },
+        {
+          "node_id": "UT_REVIEW_UNRESOLVED",
+          "question": "Which provisional morphology-based conclusion is supported by the recorded H&E observations?",
+          "attribute": "evidence_synthesis",
+          "magnification": "multi-scale",
+          "answer_options": [
+            "Gland-forming epithelial malignancy, subtype unresolved",
+            "Other morphology / additional work-up required",
+            "Indeterminate / insufficient morphological evidence"
+          ],
+          "next_question": {
+            "Gland-forming epithelial malignancy, subtype unresolved": "DX_UT_adeno_nos",
+            "Other morphology / additional work-up required": "DX_UT_other",
+            "Indeterminate / insufficient morphological evidence": "DX_UT_indeterminate"
+          },
+          "answer_guards": {
+            "Gland-forming epithelial malignancy, subtype unresolved": {
+              "node_id": "UT06_02",
+              "answers": [
+                "Present"
+              ]
+            }
+          }
         }
-      },
-      {
-        "node_id": "UT06_06",
-        "attribute": "lymphovascular_invasion"
-      },
-      {
-        "node_id": "UT06_07",
-        "attribute": "mitotic_activity"
-      }
-    ],
-    "case_count": 43
-  }
-]
+      ]
+    }
+  ],
+  "terminals": [
+    {
+      "node_id": "DX_UT_endometrioid",
+      "role": "terminal",
+      "diagnosis_id": "UT_endometrioid",
+      "label": "Endometrioid carcinoma morphology",
+      "provisional": true
+    },
+    {
+      "node_id": "DX_UT_other",
+      "role": "terminal",
+      "diagnosis_id": "UT_other",
+      "label": "Other morphology / additional work-up required",
+      "provisional": true
+    },
+    {
+      "node_id": "DX_UT_indeterminate",
+      "role": "terminal",
+      "diagnosis_id": "UT_indeterminate",
+      "label": "Indeterminate / insufficient morphological evidence",
+      "provisional": true
+    },
+    {
+      "node_id": "DX_UT_serous",
+      "role": "terminal",
+      "diagnosis_id": "UT_serous",
+      "label": "Serous carcinoma-like morphology",
+      "provisional": true
+    },
+    {
+      "node_id": "DX_UT_clear",
+      "role": "terminal",
+      "diagnosis_id": "UT_clear",
+      "label": "Clear cell carcinoma-like morphology",
+      "provisional": true
+    },
+    {
+      "node_id": "DX_UT_carcinosarcoma",
+      "role": "terminal",
+      "diagnosis_id": "UT_carcinosarcoma",
+      "label": "Carcinosarcoma-like morphology",
+      "provisional": true
+    },
+    {
+      "node_id": "DX_UT_adeno_nos",
+      "role": "terminal",
+      "diagnosis_id": "UT_adeno_nos",
+      "label": "Gland-forming epithelial malignancy, subtype unresolved",
+      "provisional": true
+    },
+    {
+      "node_id": "DX_UT_poorly",
+      "role": "terminal",
+      "diagnosis_id": "UT_poorly",
+      "label": "Poorly differentiated epithelial malignancy",
+      "provisional": true
+    }
+  ],
+  "report_routes": [
+    {
+      "route_id": "UT_endometrioid",
+      "label": "Endometrioid carcinoma",
+      "case_count": 282,
+      "source_nodes": [
+        "UT01_01",
+        "UT01_02",
+        "UT01_03",
+        "UT01_04",
+        "UT01_05",
+        "UT01_06",
+        "UT01_07",
+        "UT01_08"
+      ],
+      "graph_nodes": [
+        "UT_ROOT",
+        "UT01_02",
+        "UT01_03",
+        "UT01_04",
+        "UT01_05",
+        "UT01_06",
+        "UT01_07",
+        "UT01_08"
+      ]
+    },
+    {
+      "route_id": "UT_serous",
+      "label": "Serous carcinoma",
+      "case_count": 62,
+      "source_nodes": [
+        "UT02_01",
+        "UT02_02",
+        "UT02_03",
+        "UT02_04",
+        "UT02_05",
+        "UT02_06",
+        "UT02_07",
+        "UT02_08"
+      ],
+      "graph_nodes": [
+        "UT_ROOT",
+        "UT02_02",
+        "UT02_03",
+        "UT02_04",
+        "UT02_05",
+        "UT02_06",
+        "UT02_07",
+        "UT02_08"
+      ]
+    },
+    {
+      "route_id": "UT_clear",
+      "label": "Clear cell carcinoma",
+      "case_count": 0,
+      "source_nodes": [
+        "UT03_01",
+        "UT03_02",
+        "UT03_03",
+        "UT03_04",
+        "UT03_05",
+        "UT03_06",
+        "UT03_07"
+      ],
+      "graph_nodes": [
+        "UT_ROOT",
+        "UT03_02",
+        "UT03_03",
+        "UT03_04",
+        "UT03_05",
+        "UT03_06",
+        "UT03_07"
+      ]
+    },
+    {
+      "route_id": "UT_carcinosarcoma",
+      "label": "Carcinosarcoma",
+      "case_count": 28,
+      "source_nodes": [
+        "UT04_01",
+        "UT04_02",
+        "UT04_03",
+        "UT04_04",
+        "UT04_05",
+        "UT04_06",
+        "UT04_07",
+        "UT04_08",
+        "UT04_09"
+      ],
+      "graph_nodes": [
+        "UT_ROOT",
+        "UT04_02",
+        "UT04_03",
+        "UT04_04",
+        "UT04_05",
+        "UT04_06",
+        "UT04_07",
+        "UT04_08",
+        "UT04_09"
+      ]
+    },
+    {
+      "route_id": "UT_adeno_nos",
+      "label": "Endometrial adenocarcinoma, subtype unresolved",
+      "case_count": 22,
+      "source_nodes": [
+        "UT05_01",
+        "UT05_02",
+        "UT05_03",
+        "UT05_04",
+        "UT05_05",
+        "UT05_06",
+        "UT05_07",
+        "UT05_08",
+        "UT05_09"
+      ],
+      "graph_nodes": [
+        "UT_ROOT",
+        "UT05_02",
+        "UT05_03",
+        "UT05_04",
+        "UT05_05",
+        "UT05_06",
+        "UT05_07",
+        "UT05_08",
+        "UT05_09"
+      ]
+    },
+    {
+      "route_id": "UT_unresolved",
+      "label": "Unresolved / other uterine diagnosis",
+      "case_count": 43,
+      "source_nodes": [
+        "UT06_01",
+        "UT06_02",
+        "UT06_03",
+        "UT06_04",
+        "UT06_05",
+        "UT06_06",
+        "UT06_07"
+      ],
+      "graph_nodes": [
+        "UT_ROOT",
+        "UT06_02",
+        "UT06_03",
+        "UT06_04",
+        "UT06_05",
+        "UT06_06",
+        "UT06_07"
+      ]
+    }
+  ]
+}

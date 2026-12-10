@@ -1,253 +1,1340 @@
-[
-  {
-    "route_id": "LU_adeno",
-    "label": "Adenocarcinoma",
-    "steps": [
-      {
-        "node_id": "LU01_01",
-        "attribute": "tumor_architecture"
-      },
-      {
-        "node_id": "LU01_02",
-        "attribute": "growth_pattern"
-      },
-      {
-        "node_id": "LU01_03",
-        "attribute": "glandular_formation"
-      },
-      {
-        "node_id": "LU01_04",
-        "attribute": "growth_pattern"
-      },
-      {
-        "node_id": "LU01_05",
-        "attribute": "invasive_growth"
-      },
-      {
-        "node_id": "LU01_06",
-        "attribute": "necrosis"
-      },
-      {
-        "node_id": "LU01_07",
-        "attribute": "necrosis_pattern",
-        "when": {
+{
+  "version": "5.0",
+  "organ": "Lung",
+  "start_node": "LU_ROOT",
+  "graph": {
+    "questions": 52,
+    "terminals": 6,
+    "answer_edges": 220,
+    "legacy_nodes": 51,
+    "groups": 5,
+    "guards": 4
+  },
+  "groups": [
+    {
+      "group_id": "LU_adeno",
+      "label": "Adenocarcinoma",
+      "root_answers": [
+        "Glandular or acinar structures",
+        "Alveolar lining growth"
+      ],
+      "steps": [
+        {
+          "node_id": "LU01_02",
+          "question": "Which glandular growth pattern predominates?",
+          "attribute": "growth_pattern",
+          "magnification": "10x",
+          "answer_options": [
+            "Acinar",
+            "Papillary",
+            "Micropapillary",
+            "Mixed",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Acinar": "LU01_03",
+            "Papillary": "LU01_03",
+            "Micropapillary": "LU01_03",
+            "Mixed": "LU01_03",
+            "Indeterminate": "LU01_03",
+            "Not assessable": "LU01_03"
+          }
+        },
+        {
+          "node_id": "LU01_03",
+          "question": "Are true glandular lumina visible?",
+          "attribute": "glandular_formation",
+          "magnification": "20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "LU01_04",
+            "Absent": "LU01_04",
+            "Indeterminate": "LU01_04",
+            "Not assessable": "LU01_04"
+          }
+        },
+        {
+          "node_id": "LU01_04",
+          "question": "Is lepidic growth visible?",
+          "attribute": "growth_pattern",
+          "magnification": "10x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "LU01_05",
+            "Absent": "LU01_05",
+            "Indeterminate": "LU01_05",
+            "Not assessable": "LU01_05"
+          }
+        },
+        {
+          "node_id": "LU01_05",
+          "question": "Is destructive stromal invasion visible?",
+          "attribute": "invasive_growth",
+          "magnification": "10x–20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "LU01_06",
+            "Absent": "LU01_06",
+            "Indeterminate": "LU01_06",
+            "Not assessable": "LU01_06"
+          }
+        },
+        {
           "node_id": "LU01_06",
-          "answer": "Present"
+          "question": "Is tumor necrosis visible?",
+          "attribute": "necrosis",
+          "magnification": "10x–20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "LU01_07",
+            "Absent": "LU01_08",
+            "Indeterminate": "LU01_08",
+            "Not assessable": "LU01_08"
+          }
+        },
+        {
+          "node_id": "LU01_07",
+          "question": "Which necrosis pattern predominates?",
+          "attribute": "necrosis_pattern",
+          "magnification": "10x",
+          "answer_options": [
+            "Geographic",
+            "Focal",
+            "Mixed",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Geographic": "LU01_08",
+            "Focal": "LU01_08",
+            "Mixed": "LU01_08",
+            "Indeterminate": "LU01_08",
+            "Not assessable": "LU01_08"
+          },
+          "when": {
+            "node_id": "LU01_06",
+            "answer": "Present"
+          }
+        },
+        {
+          "node_id": "LU01_08",
+          "question": "Are mitotic figures observed?",
+          "attribute": "mitotic_activity",
+          "magnification": "40x",
+          "answer_options": [
+            "Not observed",
+            "Observed",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Not observed": "LU01_09",
+            "Observed": "LU01_09",
+            "Indeterminate": "LU01_09",
+            "Not assessable": "LU01_09"
+          }
+        },
+        {
+          "node_id": "LU01_09",
+          "question": "Is definite pleural invasion visible on H&E?",
+          "attribute": "pleural_invasion",
+          "magnification": "5x–20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "LU01_10",
+            "Absent": "LU01_10",
+            "Indeterminate": "LU01_10",
+            "Not assessable": "LU01_10"
+          }
+        },
+        {
+          "node_id": "LU01_10",
+          "question": "Is blood vessel invasion visible?",
+          "attribute": "vascular_invasion",
+          "magnification": "20x–40x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "LU01_11",
+            "Absent": "LU01_11",
+            "Indeterminate": "LU01_11",
+            "Not assessable": "LU01_11"
+          }
+        },
+        {
+          "node_id": "LU01_11",
+          "question": "What is the morphology-based differentiation category, if applicable?",
+          "attribute": "differentiation",
+          "magnification": "multi-scale",
+          "answer_options": [
+            "Well differentiated",
+            "Moderately differentiated",
+            "Poorly differentiated",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Well differentiated": "LU_REVIEW_ADENO",
+            "Moderately differentiated": "LU_REVIEW_ADENO",
+            "Poorly differentiated": "LU_REVIEW_ADENO",
+            "Indeterminate": "LU_REVIEW_ADENO",
+            "Not assessable": "LU_REVIEW_ADENO"
+          }
+        },
+        {
+          "node_id": "LU_REVIEW_ADENO",
+          "question": "Which provisional morphology-based conclusion is supported by the recorded H&E observations?",
+          "attribute": "evidence_synthesis",
+          "magnification": "multi-scale",
+          "answer_options": [
+            "Adenocarcinoma morphology",
+            "Other morphology / additional work-up required",
+            "Indeterminate / insufficient morphological evidence"
+          ],
+          "next_question": {
+            "Adenocarcinoma morphology": "DX_LU_adeno",
+            "Other morphology / additional work-up required": "DX_LU_other",
+            "Indeterminate / insufficient morphological evidence": "DX_LU_indeterminate"
+          },
+          "answer_guards": {
+            "Adenocarcinoma morphology": {
+              "all": [
+                {
+                  "node_id": "LU_ROOT",
+                  "answers": [
+                    "Glandular or acinar structures",
+                    "Alveolar lining growth"
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "node_id": "LU01_03",
+                      "answers": [
+                        "Present"
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "node_id": "LU01_04",
+                          "answers": [
+                            "Present"
+                          ]
+                        },
+                        {
+                          "node_id": "LU01_05",
+                          "answers": [
+                            "Present"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
         }
-      },
-      {
-        "node_id": "LU01_08",
-        "attribute": "mitotic_activity"
-      },
-      {
-        "node_id": "LU01_09",
-        "attribute": "pleural_invasion"
-      },
-      {
-        "node_id": "LU01_10",
-        "attribute": "vascular_invasion"
-      },
-      {
-        "node_id": "LU01_11",
-        "attribute": "differentiation"
-      }
-    ],
-    "case_count": 335
-  },
-  {
-    "route_id": "LU_squamous",
-    "label": "Squamous cell carcinoma",
-    "steps": [
-      {
-        "node_id": "LU02_01",
-        "attribute": "tumor_architecture"
-      },
-      {
-        "node_id": "LU02_02",
-        "attribute": "keratinization"
-      },
-      {
-        "node_id": "LU02_03",
-        "attribute": "keratin_pattern",
-        "when": {
+      ]
+    },
+    {
+      "group_id": "LU_squamous",
+      "label": "Squamous cell carcinoma",
+      "root_answers": [
+        "Solid nests with squamoid morphology"
+      ],
+      "steps": [
+        {
           "node_id": "LU02_02",
-          "answer": "Present"
-        }
-      },
-      {
-        "node_id": "LU02_04",
-        "attribute": "intercellular_bridges"
-      },
-      {
-        "node_id": "LU02_05",
-        "attribute": "nuclear_atypia"
-      },
-      {
-        "node_id": "LU02_06",
-        "attribute": "necrosis"
-      },
-      {
-        "node_id": "LU02_07",
-        "attribute": "necrosis_pattern",
-        "when": {
+          "question": "Is keratinization visible?",
+          "attribute": "keratinization",
+          "magnification": "20x–40x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "LU02_03",
+            "Absent": "LU02_04",
+            "Indeterminate": "LU02_04",
+            "Not assessable": "LU02_04"
+          }
+        },
+        {
+          "node_id": "LU02_03",
+          "question": "Which keratinization pattern is visible?",
+          "attribute": "keratin_pattern",
+          "magnification": "20x–40x",
+          "answer_options": [
+            "Keratin pearls",
+            "Individual cell keratinization",
+            "Both",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Keratin pearls": "LU02_04",
+            "Individual cell keratinization": "LU02_04",
+            "Both": "LU02_04",
+            "Indeterminate": "LU02_04",
+            "Not assessable": "LU02_04"
+          },
+          "when": {
+            "node_id": "LU02_02",
+            "answer": "Present"
+          }
+        },
+        {
+          "node_id": "LU02_04",
+          "question": "Are intercellular bridges visible?",
+          "attribute": "intercellular_bridges",
+          "magnification": "40x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "LU02_05",
+            "Absent": "LU02_05",
+            "Indeterminate": "LU02_05",
+            "Not assessable": "LU02_05"
+          }
+        },
+        {
+          "node_id": "LU02_05",
+          "question": "What is the degree of nuclear atypia?",
+          "attribute": "nuclear_atypia",
+          "magnification": "40x",
+          "answer_options": [
+            "Mild",
+            "Moderate",
+            "Marked",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Mild": "LU02_06",
+            "Moderate": "LU02_06",
+            "Marked": "LU02_06",
+            "Indeterminate": "LU02_06",
+            "Not assessable": "LU02_06"
+          }
+        },
+        {
           "node_id": "LU02_06",
-          "answer": "Present"
+          "question": "Is tumor necrosis visible?",
+          "attribute": "necrosis",
+          "magnification": "10x–20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "LU02_07",
+            "Absent": "LU02_08",
+            "Indeterminate": "LU02_08",
+            "Not assessable": "LU02_08"
+          }
+        },
+        {
+          "node_id": "LU02_07",
+          "question": "Which necrosis pattern predominates?",
+          "attribute": "necrosis_pattern",
+          "magnification": "10x",
+          "answer_options": [
+            "Geographic",
+            "Focal",
+            "Mixed",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Geographic": "LU02_08",
+            "Focal": "LU02_08",
+            "Mixed": "LU02_08",
+            "Indeterminate": "LU02_08",
+            "Not assessable": "LU02_08"
+          },
+          "when": {
+            "node_id": "LU02_06",
+            "answer": "Present"
+          }
+        },
+        {
+          "node_id": "LU02_08",
+          "question": "Are mitotic figures observed?",
+          "attribute": "mitotic_activity",
+          "magnification": "40x",
+          "answer_options": [
+            "Not observed",
+            "Observed",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Not observed": "LU02_09",
+            "Observed": "LU02_09",
+            "Indeterminate": "LU02_09",
+            "Not assessable": "LU02_09"
+          }
+        },
+        {
+          "node_id": "LU02_09",
+          "question": "Is definite pleural invasion visible on H&E?",
+          "attribute": "pleural_invasion",
+          "magnification": "5x–20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "LU02_10",
+            "Absent": "LU02_10",
+            "Indeterminate": "LU02_10",
+            "Not assessable": "LU02_10"
+          }
+        },
+        {
+          "node_id": "LU02_10",
+          "question": "Is blood vessel invasion visible?",
+          "attribute": "vascular_invasion",
+          "magnification": "20x–40x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "LU02_11",
+            "Absent": "LU02_11",
+            "Indeterminate": "LU02_11",
+            "Not assessable": "LU02_11"
+          }
+        },
+        {
+          "node_id": "LU02_11",
+          "question": "What is the morphology-based differentiation category, if applicable?",
+          "attribute": "differentiation",
+          "magnification": "multi-scale",
+          "answer_options": [
+            "Well differentiated",
+            "Moderately differentiated",
+            "Poorly differentiated",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Well differentiated": "LU_REVIEW_SQUAMOUS",
+            "Moderately differentiated": "LU_REVIEW_SQUAMOUS",
+            "Poorly differentiated": "LU_REVIEW_SQUAMOUS",
+            "Indeterminate": "LU_REVIEW_SQUAMOUS",
+            "Not assessable": "LU_REVIEW_SQUAMOUS"
+          }
+        },
+        {
+          "node_id": "LU_REVIEW_SQUAMOUS",
+          "question": "Which provisional morphology-based conclusion is supported by the recorded H&E observations?",
+          "attribute": "evidence_synthesis",
+          "magnification": "multi-scale",
+          "answer_options": [
+            "Squamous cell carcinoma morphology",
+            "Other morphology / additional work-up required",
+            "Indeterminate / insufficient morphological evidence"
+          ],
+          "next_question": {
+            "Squamous cell carcinoma morphology": "DX_LU_squamous",
+            "Other morphology / additional work-up required": "DX_LU_other",
+            "Indeterminate / insufficient morphological evidence": "DX_LU_indeterminate"
+          },
+          "answer_guards": {
+            "Squamous cell carcinoma morphology": {
+              "all": [
+                {
+                  "node_id": "LU_ROOT",
+                  "answers": [
+                    "Solid nests with squamoid morphology"
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "node_id": "LU02_02",
+                      "answers": [
+                        "Present"
+                      ]
+                    },
+                    {
+                      "node_id": "LU02_04",
+                      "answers": [
+                        "Present"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
         }
-      },
-      {
-        "node_id": "LU02_08",
-        "attribute": "mitotic_activity"
-      },
-      {
-        "node_id": "LU02_09",
-        "attribute": "pleural_invasion"
-      },
-      {
-        "node_id": "LU02_10",
-        "attribute": "vascular_invasion"
-      },
-      {
-        "node_id": "LU02_11",
-        "attribute": "differentiation"
-      }
-    ],
-    "case_count": 287
-  },
-  {
-    "route_id": "LU_mixed",
-    "label": "Adenosquamous carcinoma",
-    "steps": [
-      {
-        "node_id": "LU03_01",
-        "attribute": "tumor_architecture"
-      },
-      {
-        "node_id": "LU03_02",
-        "attribute": "glandular_formation"
-      },
-      {
-        "node_id": "LU03_03",
-        "attribute": "keratinization"
-      },
-      {
-        "node_id": "LU03_04",
-        "attribute": "intercellular_bridges"
-      },
-      {
-        "node_id": "LU03_05",
-        "attribute": "nuclear_atypia"
-      },
-      {
-        "node_id": "LU03_06",
-        "attribute": "necrosis"
-      },
-      {
-        "node_id": "LU03_07",
-        "attribute": "mitotic_activity"
-      },
-      {
-        "node_id": "LU03_08",
-        "attribute": "pleural_invasion"
-      },
-      {
-        "node_id": "LU03_09",
-        "attribute": "vascular_invasion"
-      },
-      {
-        "node_id": "LU03_10",
-        "attribute": "differentiation"
-      }
-    ],
-    "case_count": 0
-  },
-  {
-    "route_id": "LU_nsclc",
-    "label": "Non-small-cell carcinoma, lineage unresolved",
-    "steps": [
-      {
-        "node_id": "LU04_01",
-        "attribute": "tumor_architecture"
-      },
-      {
-        "node_id": "LU04_02",
-        "attribute": "glandular_formation"
-      },
-      {
-        "node_id": "LU04_03",
-        "attribute": "keratinization"
-      },
-      {
-        "node_id": "LU04_04",
-        "attribute": "intercellular_bridges"
-      },
-      {
-        "node_id": "LU04_05",
-        "attribute": "nuclear_atypia"
-      },
-      {
-        "node_id": "LU04_06",
-        "attribute": "necrosis"
-      },
-      {
-        "node_id": "LU04_07",
-        "attribute": "mitotic_activity"
-      },
-      {
-        "node_id": "LU04_08",
-        "attribute": "pleural_invasion"
-      },
-      {
-        "node_id": "LU04_09",
-        "attribute": "vascular_invasion"
-      },
-      {
-        "node_id": "LU04_10",
-        "attribute": "differentiation"
-      }
-    ],
-    "case_count": 2
-  },
-  {
-    "route_id": "LU_unresolved",
-    "label": "Unresolved / other lung diagnosis",
-    "steps": [
-      {
-        "node_id": "LU05_01",
-        "attribute": "tumor_architecture"
-      },
-      {
-        "node_id": "LU05_02",
-        "attribute": "glandular_formation"
-      },
-      {
-        "node_id": "LU05_03",
-        "attribute": "keratinization"
-      },
-      {
-        "node_id": "LU05_04",
-        "attribute": "nuclear_atypia"
-      },
-      {
-        "node_id": "LU05_05",
-        "attribute": "necrosis"
-      },
-      {
-        "node_id": "LU05_06",
-        "attribute": "mitotic_activity"
-      },
-      {
-        "node_id": "LU05_07",
-        "attribute": "pleural_invasion"
-      },
-      {
-        "node_id": "LU05_08",
-        "attribute": "vascular_invasion"
-      },
-      {
-        "node_id": "LU05_09",
-        "attribute": "differentiation"
-      }
-    ],
-    "case_count": 183
-  }
-]
+      ]
+    },
+    {
+      "group_id": "LU_mixed",
+      "label": "Adenosquamous carcinoma",
+      "root_answers": [
+        "Mixed glandular and squamoid regions"
+      ],
+      "steps": [
+        {
+          "node_id": "LU03_02",
+          "question": "Are true glandular lumina visible?",
+          "attribute": "glandular_formation",
+          "magnification": "20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "LU03_03",
+            "Absent": "LU03_03",
+            "Indeterminate": "LU03_03",
+            "Not assessable": "LU03_03"
+          }
+        },
+        {
+          "node_id": "LU03_03",
+          "question": "Is keratinization visible?",
+          "attribute": "keratinization",
+          "magnification": "20x–40x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "LU03_04",
+            "Absent": "LU03_04",
+            "Indeterminate": "LU03_04",
+            "Not assessable": "LU03_04"
+          }
+        },
+        {
+          "node_id": "LU03_04",
+          "question": "Are intercellular bridges visible?",
+          "attribute": "intercellular_bridges",
+          "magnification": "40x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "LU03_05",
+            "Absent": "LU03_05",
+            "Indeterminate": "LU03_05",
+            "Not assessable": "LU03_05"
+          }
+        },
+        {
+          "node_id": "LU03_05",
+          "question": "What is the degree of nuclear atypia?",
+          "attribute": "nuclear_atypia",
+          "magnification": "40x",
+          "answer_options": [
+            "Mild",
+            "Moderate",
+            "Marked",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Mild": "LU03_06",
+            "Moderate": "LU03_06",
+            "Marked": "LU03_06",
+            "Indeterminate": "LU03_06",
+            "Not assessable": "LU03_06"
+          }
+        },
+        {
+          "node_id": "LU03_06",
+          "question": "Is tumor necrosis visible?",
+          "attribute": "necrosis",
+          "magnification": "10x–20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "LU03_07",
+            "Absent": "LU03_07",
+            "Indeterminate": "LU03_07",
+            "Not assessable": "LU03_07"
+          }
+        },
+        {
+          "node_id": "LU03_07",
+          "question": "Are mitotic figures observed?",
+          "attribute": "mitotic_activity",
+          "magnification": "40x",
+          "answer_options": [
+            "Not observed",
+            "Observed",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Not observed": "LU03_08",
+            "Observed": "LU03_08",
+            "Indeterminate": "LU03_08",
+            "Not assessable": "LU03_08"
+          }
+        },
+        {
+          "node_id": "LU03_08",
+          "question": "Is definite pleural invasion visible on H&E?",
+          "attribute": "pleural_invasion",
+          "magnification": "5x–20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "LU03_09",
+            "Absent": "LU03_09",
+            "Indeterminate": "LU03_09",
+            "Not assessable": "LU03_09"
+          }
+        },
+        {
+          "node_id": "LU03_09",
+          "question": "Is blood vessel invasion visible?",
+          "attribute": "vascular_invasion",
+          "magnification": "20x–40x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "LU03_10",
+            "Absent": "LU03_10",
+            "Indeterminate": "LU03_10",
+            "Not assessable": "LU03_10"
+          }
+        },
+        {
+          "node_id": "LU03_10",
+          "question": "What is the morphology-based differentiation category, if applicable?",
+          "attribute": "differentiation",
+          "magnification": "multi-scale",
+          "answer_options": [
+            "Well differentiated",
+            "Moderately differentiated",
+            "Poorly differentiated",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Well differentiated": "LU_REVIEW_MIXED",
+            "Moderately differentiated": "LU_REVIEW_MIXED",
+            "Poorly differentiated": "LU_REVIEW_MIXED",
+            "Indeterminate": "LU_REVIEW_MIXED",
+            "Not assessable": "LU_REVIEW_MIXED"
+          }
+        },
+        {
+          "node_id": "LU_REVIEW_MIXED",
+          "question": "Which provisional morphology-based conclusion is supported by the recorded H&E observations?",
+          "attribute": "evidence_synthesis",
+          "magnification": "multi-scale",
+          "answer_options": [
+            "Mixed glandular and squamous morphology",
+            "Other morphology / additional work-up required",
+            "Indeterminate / insufficient morphological evidence"
+          ],
+          "next_question": {
+            "Mixed glandular and squamous morphology": "DX_LU_mixed",
+            "Other morphology / additional work-up required": "DX_LU_other",
+            "Indeterminate / insufficient morphological evidence": "DX_LU_indeterminate"
+          },
+          "answer_guards": {
+            "Mixed glandular and squamous morphology": {
+              "all": [
+                {
+                  "node_id": "LU_ROOT",
+                  "answers": [
+                    "Mixed glandular and squamoid regions"
+                  ]
+                },
+                {
+                  "node_id": "LU03_02",
+                  "answers": [
+                    "Present"
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "node_id": "LU03_03",
+                      "answers": [
+                        "Present"
+                      ]
+                    },
+                    {
+                      "node_id": "LU03_04",
+                      "answers": [
+                        "Present"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "group_id": "LU_nsclc",
+      "label": "Non-small-cell carcinoma, lineage unresolved",
+      "root_answers": [
+        "Solid sheets without clear differentiation"
+      ],
+      "steps": [
+        {
+          "node_id": "LU04_02",
+          "question": "Are glandular lumina visible?",
+          "attribute": "glandular_formation",
+          "magnification": "20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "LU04_03",
+            "Absent": "LU04_03",
+            "Indeterminate": "LU04_03",
+            "Not assessable": "LU04_03"
+          }
+        },
+        {
+          "node_id": "LU04_03",
+          "question": "Is keratinization visible?",
+          "attribute": "keratinization",
+          "magnification": "20x–40x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "LU04_04",
+            "Absent": "LU04_04",
+            "Indeterminate": "LU04_04",
+            "Not assessable": "LU04_04"
+          }
+        },
+        {
+          "node_id": "LU04_04",
+          "question": "Are intercellular bridges visible?",
+          "attribute": "intercellular_bridges",
+          "magnification": "40x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "LU04_05",
+            "Absent": "LU04_05",
+            "Indeterminate": "LU04_05",
+            "Not assessable": "LU04_05"
+          }
+        },
+        {
+          "node_id": "LU04_05",
+          "question": "What is the degree of nuclear atypia?",
+          "attribute": "nuclear_atypia",
+          "magnification": "40x",
+          "answer_options": [
+            "Mild",
+            "Moderate",
+            "Marked",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Mild": "LU04_06",
+            "Moderate": "LU04_06",
+            "Marked": "LU04_06",
+            "Indeterminate": "LU04_06",
+            "Not assessable": "LU04_06"
+          }
+        },
+        {
+          "node_id": "LU04_06",
+          "question": "Is tumor necrosis visible?",
+          "attribute": "necrosis",
+          "magnification": "10x–20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "LU04_07",
+            "Absent": "LU04_07",
+            "Indeterminate": "LU04_07",
+            "Not assessable": "LU04_07"
+          }
+        },
+        {
+          "node_id": "LU04_07",
+          "question": "Are mitotic figures observed?",
+          "attribute": "mitotic_activity",
+          "magnification": "40x",
+          "answer_options": [
+            "Not observed",
+            "Observed",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Not observed": "LU04_08",
+            "Observed": "LU04_08",
+            "Indeterminate": "LU04_08",
+            "Not assessable": "LU04_08"
+          }
+        },
+        {
+          "node_id": "LU04_08",
+          "question": "Is definite pleural invasion visible on H&E?",
+          "attribute": "pleural_invasion",
+          "magnification": "5x–20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "LU04_09",
+            "Absent": "LU04_09",
+            "Indeterminate": "LU04_09",
+            "Not assessable": "LU04_09"
+          }
+        },
+        {
+          "node_id": "LU04_09",
+          "question": "Is blood vessel invasion visible?",
+          "attribute": "vascular_invasion",
+          "magnification": "20x–40x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "LU04_10",
+            "Absent": "LU04_10",
+            "Indeterminate": "LU04_10",
+            "Not assessable": "LU04_10"
+          }
+        },
+        {
+          "node_id": "LU04_10",
+          "question": "What is the morphology-based differentiation category, if applicable?",
+          "attribute": "differentiation",
+          "magnification": "multi-scale",
+          "answer_options": [
+            "Well differentiated",
+            "Moderately differentiated",
+            "Poorly differentiated",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Well differentiated": "LU_REVIEW_NSCLC",
+            "Moderately differentiated": "LU_REVIEW_NSCLC",
+            "Poorly differentiated": "LU_REVIEW_NSCLC",
+            "Indeterminate": "LU_REVIEW_NSCLC",
+            "Not assessable": "LU_REVIEW_NSCLC"
+          }
+        },
+        {
+          "node_id": "LU_REVIEW_NSCLC",
+          "question": "Which provisional morphology-based conclusion is supported by the recorded H&E observations?",
+          "attribute": "evidence_synthesis",
+          "magnification": "multi-scale",
+          "answer_options": [
+            "Poorly differentiated carcinoma, lineage unresolved",
+            "Other morphology / additional work-up required",
+            "Indeterminate / insufficient morphological evidence"
+          ],
+          "next_question": {
+            "Poorly differentiated carcinoma, lineage unresolved": "DX_LU_nsclc",
+            "Other morphology / additional work-up required": "DX_LU_other",
+            "Indeterminate / insufficient morphological evidence": "DX_LU_indeterminate"
+          },
+          "answer_guards": {
+            "Poorly differentiated carcinoma, lineage unresolved": {
+              "all": [
+                {
+                  "node_id": "LU_ROOT",
+                  "answers": [
+                    "Solid sheets without clear differentiation"
+                  ]
+                },
+                {
+                  "node_id": "LU04_02",
+                  "answers": [
+                    "Absent"
+                  ]
+                },
+                {
+                  "node_id": "LU04_03",
+                  "answers": [
+                    "Absent"
+                  ]
+                },
+                {
+                  "node_id": "LU04_04",
+                  "answers": [
+                    "Absent"
+                  ]
+                },
+                {
+                  "node_id": "LU04_05",
+                  "answers": [
+                    "Marked"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "group_id": "LU_unresolved",
+      "label": "Unresolved / other lung diagnosis",
+      "root_answers": [
+        "Other assessable architecture",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "steps": [
+        {
+          "node_id": "LU05_02",
+          "question": "Are glandular lumina visible?",
+          "attribute": "glandular_formation",
+          "magnification": "20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "LU05_03",
+            "Absent": "LU05_03",
+            "Indeterminate": "LU05_03",
+            "Not assessable": "LU05_03"
+          }
+        },
+        {
+          "node_id": "LU05_03",
+          "question": "Is keratinization visible?",
+          "attribute": "keratinization",
+          "magnification": "20x–40x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "LU05_04",
+            "Absent": "LU05_04",
+            "Indeterminate": "LU05_04",
+            "Not assessable": "LU05_04"
+          }
+        },
+        {
+          "node_id": "LU05_04",
+          "question": "What is the degree of nuclear atypia?",
+          "attribute": "nuclear_atypia",
+          "magnification": "40x",
+          "answer_options": [
+            "Mild",
+            "Moderate",
+            "Marked",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Mild": "LU05_05",
+            "Moderate": "LU05_05",
+            "Marked": "LU05_05",
+            "Indeterminate": "LU05_05",
+            "Not assessable": "LU05_05"
+          }
+        },
+        {
+          "node_id": "LU05_05",
+          "question": "Is tumor necrosis visible?",
+          "attribute": "necrosis",
+          "magnification": "10x–20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "LU05_06",
+            "Absent": "LU05_06",
+            "Indeterminate": "LU05_06",
+            "Not assessable": "LU05_06"
+          }
+        },
+        {
+          "node_id": "LU05_06",
+          "question": "Are mitotic figures observed?",
+          "attribute": "mitotic_activity",
+          "magnification": "40x",
+          "answer_options": [
+            "Not observed",
+            "Observed",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Not observed": "LU05_07",
+            "Observed": "LU05_07",
+            "Indeterminate": "LU05_07",
+            "Not assessable": "LU05_07"
+          }
+        },
+        {
+          "node_id": "LU05_07",
+          "question": "Is definite pleural invasion visible on H&E?",
+          "attribute": "pleural_invasion",
+          "magnification": "5x–20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "LU05_08",
+            "Absent": "LU05_08",
+            "Indeterminate": "LU05_08",
+            "Not assessable": "LU05_08"
+          }
+        },
+        {
+          "node_id": "LU05_08",
+          "question": "Is blood vessel invasion visible?",
+          "attribute": "vascular_invasion",
+          "magnification": "20x–40x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "LU05_09",
+            "Absent": "LU05_09",
+            "Indeterminate": "LU05_09",
+            "Not assessable": "LU05_09"
+          }
+        },
+        {
+          "node_id": "LU05_09",
+          "question": "What is the morphology-based differentiation category, if applicable?",
+          "attribute": "differentiation",
+          "magnification": "multi-scale",
+          "answer_options": [
+            "Well differentiated",
+            "Moderately differentiated",
+            "Poorly differentiated",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Well differentiated": "LU_REVIEW_UNRESOLVED",
+            "Moderately differentiated": "LU_REVIEW_UNRESOLVED",
+            "Poorly differentiated": "LU_REVIEW_UNRESOLVED",
+            "Indeterminate": "LU_REVIEW_UNRESOLVED",
+            "Not assessable": "LU_REVIEW_UNRESOLVED"
+          }
+        },
+        {
+          "node_id": "LU_REVIEW_UNRESOLVED",
+          "question": "Which provisional morphology-based conclusion is supported by the recorded H&E observations?",
+          "attribute": "evidence_synthesis",
+          "magnification": "multi-scale",
+          "answer_options": [
+            "Other morphology / additional work-up required",
+            "Indeterminate / insufficient morphological evidence"
+          ],
+          "next_question": {
+            "Other morphology / additional work-up required": "DX_LU_other",
+            "Indeterminate / insufficient morphological evidence": "DX_LU_indeterminate"
+          },
+          "answer_guards": {}
+        }
+      ]
+    }
+  ],
+  "terminals": [
+    {
+      "node_id": "DX_LU_adeno",
+      "role": "terminal",
+      "diagnosis_id": "LU_adeno",
+      "label": "Adenocarcinoma morphology",
+      "provisional": true
+    },
+    {
+      "node_id": "DX_LU_other",
+      "role": "terminal",
+      "diagnosis_id": "LU_other",
+      "label": "Other morphology / additional work-up required",
+      "provisional": true
+    },
+    {
+      "node_id": "DX_LU_indeterminate",
+      "role": "terminal",
+      "diagnosis_id": "LU_indeterminate",
+      "label": "Indeterminate / insufficient morphological evidence",
+      "provisional": true
+    },
+    {
+      "node_id": "DX_LU_squamous",
+      "role": "terminal",
+      "diagnosis_id": "LU_squamous",
+      "label": "Squamous cell carcinoma morphology",
+      "provisional": true
+    },
+    {
+      "node_id": "DX_LU_mixed",
+      "role": "terminal",
+      "diagnosis_id": "LU_mixed",
+      "label": "Mixed glandular and squamous morphology",
+      "provisional": true
+    },
+    {
+      "node_id": "DX_LU_nsclc",
+      "role": "terminal",
+      "diagnosis_id": "LU_nsclc",
+      "label": "Poorly differentiated carcinoma, lineage unresolved",
+      "provisional": true
+    }
+  ],
+  "report_routes": [
+    {
+      "route_id": "LU_adeno",
+      "label": "Adenocarcinoma",
+      "case_count": 335,
+      "source_nodes": [
+        "LU01_01",
+        "LU01_02",
+        "LU01_03",
+        "LU01_04",
+        "LU01_05",
+        "LU01_06",
+        "LU01_07",
+        "LU01_08",
+        "LU01_09",
+        "LU01_10",
+        "LU01_11"
+      ],
+      "graph_nodes": [
+        "LU_ROOT",
+        "LU01_02",
+        "LU01_03",
+        "LU01_04",
+        "LU01_05",
+        "LU01_06",
+        "LU01_07",
+        "LU01_08",
+        "LU01_09",
+        "LU01_10",
+        "LU01_11"
+      ]
+    },
+    {
+      "route_id": "LU_squamous",
+      "label": "Squamous cell carcinoma",
+      "case_count": 287,
+      "source_nodes": [
+        "LU02_01",
+        "LU02_02",
+        "LU02_03",
+        "LU02_04",
+        "LU02_05",
+        "LU02_06",
+        "LU02_07",
+        "LU02_08",
+        "LU02_09",
+        "LU02_10",
+        "LU02_11"
+      ],
+      "graph_nodes": [
+        "LU_ROOT",
+        "LU02_02",
+        "LU02_03",
+        "LU02_04",
+        "LU02_05",
+        "LU02_06",
+        "LU02_07",
+        "LU02_08",
+        "LU02_09",
+        "LU02_10",
+        "LU02_11"
+      ]
+    },
+    {
+      "route_id": "LU_mixed",
+      "label": "Adenosquamous carcinoma",
+      "case_count": 0,
+      "source_nodes": [
+        "LU03_01",
+        "LU03_02",
+        "LU03_03",
+        "LU03_04",
+        "LU03_05",
+        "LU03_06",
+        "LU03_07",
+        "LU03_08",
+        "LU03_09",
+        "LU03_10"
+      ],
+      "graph_nodes": [
+        "LU_ROOT",
+        "LU03_02",
+        "LU03_03",
+        "LU03_04",
+        "LU03_05",
+        "LU03_06",
+        "LU03_07",
+        "LU03_08",
+        "LU03_09",
+        "LU03_10"
+      ]
+    },
+    {
+      "route_id": "LU_nsclc",
+      "label": "Non-small-cell carcinoma, lineage unresolved",
+      "case_count": 2,
+      "source_nodes": [
+        "LU04_01",
+        "LU04_02",
+        "LU04_03",
+        "LU04_04",
+        "LU04_05",
+        "LU04_06",
+        "LU04_07",
+        "LU04_08",
+        "LU04_09",
+        "LU04_10"
+      ],
+      "graph_nodes": [
+        "LU_ROOT",
+        "LU04_02",
+        "LU04_03",
+        "LU04_04",
+        "LU04_05",
+        "LU04_06",
+        "LU04_07",
+        "LU04_08",
+        "LU04_09",
+        "LU04_10"
+      ]
+    },
+    {
+      "route_id": "LU_unresolved",
+      "label": "Unresolved / other lung diagnosis",
+      "case_count": 183,
+      "source_nodes": [
+        "LU05_01",
+        "LU05_02",
+        "LU05_03",
+        "LU05_04",
+        "LU05_05",
+        "LU05_06",
+        "LU05_07",
+        "LU05_08",
+        "LU05_09"
+      ],
+      "graph_nodes": [
+        "LU_ROOT",
+        "LU05_02",
+        "LU05_03",
+        "LU05_04",
+        "LU05_05",
+        "LU05_06",
+        "LU05_07",
+        "LU05_08",
+        "LU05_09"
+      ]
+    }
+  ]
+}

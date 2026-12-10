@@ -94,14 +94,18 @@
   "note": "TCGA project codes are taken from the curated manifest; barcode alone does not identify the project. Source WSI/report matching is distinct from candidate diagnosis routing and independent slide-level CoT verification.",
   "version": "4.0",
   "annotation_status": {
+    "graph_version": "5.0",
     "routed_report_candidates": 2181,
     "unresolved_or_conflicting": 490,
     "report_candidate_training_records": {
-      "train": 746,
+      "train": 749,
       "val": 83,
-      "test": 201
+      "test": 202
     },
-    "visual_verification": "not performed in this revision",
+    "graph_prefix_cases": 7,
+    "graph_prefix_steps": 14,
+    "complete_report_only_graph_paths": 0,
+    "visual_verification": "not performed; no final CoT promoted",
     "unique_patient_barcodes": 2671,
     "patient_barcodes_across_splits": 0
   }

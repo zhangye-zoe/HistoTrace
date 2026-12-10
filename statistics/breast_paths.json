@@ -1,310 +1,1591 @@
-[
-  {
-    "route_id": "BR_nst",
-    "label": "Invasive breast carcinoma NST / ductal",
-    "steps": [
-      {
-        "node_id": "BR01_01",
-        "attribute": "tumor_architecture"
-      },
-      {
-        "node_id": "BR01_02",
-        "attribute": "stromal_invasion"
-      },
-      {
-        "node_id": "BR01_03",
-        "attribute": "invasive_pattern"
-      },
-      {
-        "node_id": "BR01_04",
-        "attribute": "tubule_score"
-      },
-      {
-        "node_id": "BR01_05",
-        "attribute": "nuclear_score"
-      },
-      {
-        "node_id": "BR01_06",
-        "attribute": "mitotic_score"
-      },
-      {
-        "node_id": "BR01_07",
-        "attribute": "dcis"
-      },
-      {
-        "node_id": "BR01_08",
-        "attribute": "dcis_necrosis",
-        "when": {
+{
+  "version": "5.0",
+  "organ": "Breast",
+  "start_node": "BR_ROOT",
+  "graph": {
+    "questions": 57,
+    "terminals": 9,
+    "answer_edges": 242,
+    "legacy_nodes": 56,
+    "groups": 8,
+    "guards": 7
+  },
+  "groups": [
+    {
+      "group_id": "BR_nst",
+      "label": "Invasive breast carcinoma NST / ductal",
+      "root_answers": [
+        "Irregular glands or nests in stroma"
+      ],
+      "steps": [
+        {
+          "node_id": "BR01_02",
+          "question": "Is stromal invasion visible?",
+          "attribute": "stromal_invasion",
+          "magnification": "10x–20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "BR01_03",
+            "Absent": "BR01_03",
+            "Indeterminate": "BR01_03",
+            "Not assessable": "BR01_03"
+          }
+        },
+        {
+          "node_id": "BR01_03",
+          "question": "Which invasive arrangement predominates?",
+          "attribute": "invasive_pattern",
+          "magnification": "10x",
+          "answer_options": [
+            "Irregular glands",
+            "Solid nests",
+            "Mixed",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Irregular glands": "BR01_04",
+            "Solid nests": "BR01_04",
+            "Mixed": "BR01_04",
+            "Indeterminate": "BR01_04",
+            "Not assessable": "BR01_04"
+          }
+        },
+        {
+          "node_id": "BR01_04",
+          "question": "What is the tubule formation score?",
+          "attribute": "tubule_score",
+          "magnification": "10x–20x",
+          "answer_options": [
+            "1",
+            "2",
+            "3",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "1": "BR01_05",
+            "2": "BR01_05",
+            "3": "BR01_05",
+            "Indeterminate": "BR01_05",
+            "Not assessable": "BR01_05"
+          }
+        },
+        {
+          "node_id": "BR01_05",
+          "question": "What is the invasive tumor nuclear pleomorphism score?",
+          "attribute": "nuclear_score",
+          "magnification": "20x–40x",
+          "answer_options": [
+            "1",
+            "2",
+            "3",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "1": "BR01_06",
+            "2": "BR01_06",
+            "3": "BR01_06",
+            "Indeterminate": "BR01_06",
+            "Not assessable": "BR01_06"
+          }
+        },
+        {
+          "node_id": "BR01_06",
+          "question": "What is the calibrated mitotic score?",
+          "attribute": "mitotic_score",
+          "magnification": "40x",
+          "answer_options": [
+            "1",
+            "2",
+            "3",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "1": "BR01_07",
+            "2": "BR01_07",
+            "3": "BR01_07",
+            "Indeterminate": "BR01_07",
+            "Not assessable": "BR01_07"
+          }
+        },
+        {
           "node_id": "BR01_07",
-          "answer": "Present"
+          "question": "Is a ductal in situ component visible?",
+          "attribute": "dcis",
+          "magnification": "10x–20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "BR01_08",
+            "Absent": "BR01_09",
+            "Indeterminate": "BR01_09",
+            "Not assessable": "BR01_09"
+          }
+        },
+        {
+          "node_id": "BR01_08",
+          "question": "Is intraductal necrosis visible?",
+          "attribute": "dcis_necrosis",
+          "magnification": "20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "BR01_09",
+            "Absent": "BR01_09",
+            "Indeterminate": "BR01_09",
+            "Not assessable": "BR01_09"
+          },
+          "when": {
+            "node_id": "BR01_07",
+            "answer": "Present"
+          }
+        },
+        {
+          "node_id": "BR01_09",
+          "question": "Is lymphovascular invasion visible?",
+          "attribute": "lymphovascular_invasion",
+          "magnification": "20x–40x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "BR_REVIEW_NST",
+            "Absent": "BR_REVIEW_NST",
+            "Indeterminate": "BR_REVIEW_NST",
+            "Not assessable": "BR_REVIEW_NST"
+          }
+        },
+        {
+          "node_id": "BR_REVIEW_NST",
+          "question": "Which provisional morphology-based conclusion is supported by the recorded H&E observations?",
+          "attribute": "evidence_synthesis",
+          "magnification": "multi-scale",
+          "answer_options": [
+            "Invasive breast carcinoma NST morphology",
+            "Other morphology / additional work-up required",
+            "Indeterminate / insufficient morphological evidence"
+          ],
+          "next_question": {
+            "Invasive breast carcinoma NST morphology": "DX_BR_nst",
+            "Other morphology / additional work-up required": "DX_BR_other",
+            "Indeterminate / insufficient morphological evidence": "DX_BR_indeterminate"
+          },
+          "answer_guards": {
+            "Invasive breast carcinoma NST morphology": {
+              "all": [
+                {
+                  "node_id": "BR_ROOT",
+                  "answers": [
+                    "Irregular glands or nests in stroma"
+                  ]
+                },
+                {
+                  "node_id": "BR01_02",
+                  "answers": [
+                    "Present"
+                  ]
+                },
+                {
+                  "node_id": "BR01_03",
+                  "answers": [
+                    "Irregular glands",
+                    "Solid nests",
+                    "Mixed"
+                  ]
+                }
+              ]
+            }
+          }
         }
-      },
-      {
-        "node_id": "BR01_09",
-        "attribute": "lymphovascular_invasion"
-      }
-    ],
-    "case_count": 513
-  },
-  {
-    "route_id": "BR_lobular",
-    "label": "Invasive lobular carcinoma",
-    "steps": [
-      {
-        "node_id": "BR02_01",
-        "attribute": "tumor_architecture"
-      },
-      {
-        "node_id": "BR02_02",
-        "attribute": "single_file_growth"
-      },
-      {
-        "node_id": "BR02_03",
-        "attribute": "stromal_invasion"
-      },
-      {
-        "node_id": "BR02_04",
-        "attribute": "nuclear_atypia"
-      },
-      {
-        "node_id": "BR02_05",
-        "attribute": "dcis"
-      },
-      {
-        "node_id": "BR02_06",
-        "attribute": "dcis_necrosis",
-        "when": {
+      ]
+    },
+    {
+      "group_id": "BR_lobular",
+      "label": "Invasive lobular carcinoma",
+      "root_answers": [
+        "Discohesive cells or single files"
+      ],
+      "steps": [
+        {
+          "node_id": "BR02_02",
+          "question": "Is single-file infiltration visible?",
+          "attribute": "single_file_growth",
+          "magnification": "10x–20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "BR02_03",
+            "Absent": "BR02_03",
+            "Indeterminate": "BR02_03",
+            "Not assessable": "BR02_03"
+          }
+        },
+        {
+          "node_id": "BR02_03",
+          "question": "Is stromal invasion visible?",
+          "attribute": "stromal_invasion",
+          "magnification": "10x–20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "BR02_04",
+            "Absent": "BR02_04",
+            "Indeterminate": "BR02_04",
+            "Not assessable": "BR02_04"
+          }
+        },
+        {
+          "node_id": "BR02_04",
+          "question": "What is the degree of nuclear atypia?",
+          "attribute": "nuclear_atypia",
+          "magnification": "40x",
+          "answer_options": [
+            "Mild",
+            "Moderate",
+            "Marked",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Mild": "BR02_05",
+            "Moderate": "BR02_05",
+            "Marked": "BR02_05",
+            "Indeterminate": "BR02_05",
+            "Not assessable": "BR02_05"
+          }
+        },
+        {
           "node_id": "BR02_05",
-          "answer": "Present"
+          "question": "Is a ductal in situ component visible?",
+          "attribute": "dcis",
+          "magnification": "10x–20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "BR02_06",
+            "Absent": "BR02_07",
+            "Indeterminate": "BR02_07",
+            "Not assessable": "BR02_07"
+          }
+        },
+        {
+          "node_id": "BR02_06",
+          "question": "Is intraductal necrosis visible?",
+          "attribute": "dcis_necrosis",
+          "magnification": "20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "BR02_07",
+            "Absent": "BR02_07",
+            "Indeterminate": "BR02_07",
+            "Not assessable": "BR02_07"
+          },
+          "when": {
+            "node_id": "BR02_05",
+            "answer": "Present"
+          }
+        },
+        {
+          "node_id": "BR02_07",
+          "question": "Is lymphovascular invasion visible?",
+          "attribute": "lymphovascular_invasion",
+          "magnification": "20x–40x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "BR_REVIEW_LOBULAR",
+            "Absent": "BR_REVIEW_LOBULAR",
+            "Indeterminate": "BR_REVIEW_LOBULAR",
+            "Not assessable": "BR_REVIEW_LOBULAR"
+          }
+        },
+        {
+          "node_id": "BR_REVIEW_LOBULAR",
+          "question": "Which provisional morphology-based conclusion is supported by the recorded H&E observations?",
+          "attribute": "evidence_synthesis",
+          "magnification": "multi-scale",
+          "answer_options": [
+            "Lobular carcinoma morphology",
+            "Other morphology / additional work-up required",
+            "Indeterminate / insufficient morphological evidence"
+          ],
+          "next_question": {
+            "Lobular carcinoma morphology": "DX_BR_lobular",
+            "Other morphology / additional work-up required": "DX_BR_other",
+            "Indeterminate / insufficient morphological evidence": "DX_BR_indeterminate"
+          },
+          "answer_guards": {
+            "Lobular carcinoma morphology": {
+              "all": [
+                {
+                  "node_id": "BR_ROOT",
+                  "answers": [
+                    "Discohesive cells or single files"
+                  ]
+                },
+                {
+                  "node_id": "BR02_03",
+                  "answers": [
+                    "Present"
+                  ]
+                },
+                {
+                  "node_id": "BR02_02",
+                  "answers": [
+                    "Present"
+                  ]
+                }
+              ]
+            }
+          }
         }
-      },
-      {
-        "node_id": "BR02_07",
-        "attribute": "lymphovascular_invasion"
-      }
-    ],
-    "case_count": 123
-  },
-  {
-    "route_id": "BR_dcis",
-    "label": "Ductal carcinoma in situ",
-    "steps": [
-      {
-        "node_id": "BR03_01",
-        "attribute": "tumor_architecture"
-      },
-      {
-        "node_id": "BR03_02",
-        "attribute": "dcis_architecture"
-      },
-      {
-        "node_id": "BR03_03",
-        "attribute": "stromal_invasion"
-      },
-      {
-        "node_id": "BR03_04",
-        "attribute": "dcis_necrosis"
-      },
-      {
-        "node_id": "BR03_05",
-        "attribute": "nuclear_atypia"
-      }
-    ],
-    "case_count": 39
-  },
-  {
-    "route_id": "BR_mucinous",
-    "label": "Mucinous carcinoma",
-    "steps": [
-      {
-        "node_id": "BR04_01",
-        "attribute": "tumor_architecture"
-      },
-      {
-        "node_id": "BR04_02",
-        "attribute": "mucinous_growth"
-      },
-      {
-        "node_id": "BR04_03",
-        "attribute": "stromal_invasion"
-      },
-      {
-        "node_id": "BR04_04",
-        "attribute": "nuclear_atypia"
-      },
-      {
-        "node_id": "BR04_05",
-        "attribute": "dcis"
-      },
-      {
-        "node_id": "BR04_06",
-        "attribute": "dcis_necrosis",
-        "when": {
+      ]
+    },
+    {
+      "group_id": "BR_dcis",
+      "label": "Ductal carcinoma in situ",
+      "root_answers": [
+        "Duct-confined epithelial proliferation"
+      ],
+      "steps": [
+        {
+          "node_id": "BR03_02",
+          "question": "What is the predominant intraductal pattern?",
+          "attribute": "dcis_architecture",
+          "magnification": "10x",
+          "answer_options": [
+            "Solid",
+            "Cribriform",
+            "Papillary",
+            "Micropapillary",
+            "Mixed",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Solid": "BR03_03",
+            "Cribriform": "BR03_03",
+            "Papillary": "BR03_03",
+            "Micropapillary": "BR03_03",
+            "Mixed": "BR03_03",
+            "Indeterminate": "BR03_03",
+            "Not assessable": "BR03_03"
+          }
+        },
+        {
+          "node_id": "BR03_03",
+          "question": "Is stromal invasion visible?",
+          "attribute": "stromal_invasion",
+          "magnification": "10x–20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "BR03_04",
+            "Absent": "BR03_04",
+            "Indeterminate": "BR03_04",
+            "Not assessable": "BR03_04"
+          }
+        },
+        {
+          "node_id": "BR03_04",
+          "question": "Is intraductal necrosis visible?",
+          "attribute": "dcis_necrosis",
+          "magnification": "20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "BR03_05",
+            "Absent": "BR03_05",
+            "Indeterminate": "BR03_05",
+            "Not assessable": "BR03_05"
+          }
+        },
+        {
+          "node_id": "BR03_05",
+          "question": "What is the degree of nuclear atypia?",
+          "attribute": "nuclear_atypia",
+          "magnification": "40x",
+          "answer_options": [
+            "Mild",
+            "Moderate",
+            "Marked",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Mild": "BR_REVIEW_DCIS",
+            "Moderate": "BR_REVIEW_DCIS",
+            "Marked": "BR_REVIEW_DCIS",
+            "Indeterminate": "BR_REVIEW_DCIS",
+            "Not assessable": "BR_REVIEW_DCIS"
+          }
+        },
+        {
+          "node_id": "BR_REVIEW_DCIS",
+          "question": "Which provisional morphology-based conclusion is supported by the recorded H&E observations?",
+          "attribute": "evidence_synthesis",
+          "magnification": "multi-scale",
+          "answer_options": [
+            "DCIS morphology",
+            "Other morphology / additional work-up required",
+            "Indeterminate / insufficient morphological evidence"
+          ],
+          "next_question": {
+            "DCIS morphology": "DX_BR_dcis",
+            "Other morphology / additional work-up required": "DX_BR_other",
+            "Indeterminate / insufficient morphological evidence": "DX_BR_indeterminate"
+          },
+          "answer_guards": {
+            "DCIS morphology": {
+              "all": [
+                {
+                  "node_id": "BR_ROOT",
+                  "answers": [
+                    "Duct-confined epithelial proliferation"
+                  ]
+                },
+                {
+                  "node_id": "BR03_03",
+                  "answers": [
+                    "Absent"
+                  ]
+                },
+                {
+                  "node_id": "BR03_02",
+                  "answers": [
+                    "Solid",
+                    "Cribriform",
+                    "Papillary",
+                    "Micropapillary",
+                    "Mixed"
+                  ]
+                },
+                {
+                  "node_id": "BR03_05",
+                  "answers": [
+                    "Mild",
+                    "Moderate",
+                    "Marked"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "group_id": "BR_mucinous",
+      "label": "Mucinous carcinoma",
+      "root_answers": [
+        "Mucin-rich extracellular pools"
+      ],
+      "steps": [
+        {
+          "node_id": "BR04_02",
+          "question": "Are epithelial clusters suspended in extracellular mucin?",
+          "attribute": "mucinous_growth",
+          "magnification": "10x–20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "BR04_03",
+            "Absent": "BR04_03",
+            "Indeterminate": "BR04_03",
+            "Not assessable": "BR04_03"
+          }
+        },
+        {
+          "node_id": "BR04_03",
+          "question": "Is stromal invasion visible?",
+          "attribute": "stromal_invasion",
+          "magnification": "10x–20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "BR04_04",
+            "Absent": "BR04_04",
+            "Indeterminate": "BR04_04",
+            "Not assessable": "BR04_04"
+          }
+        },
+        {
+          "node_id": "BR04_04",
+          "question": "What is the degree of nuclear atypia?",
+          "attribute": "nuclear_atypia",
+          "magnification": "40x",
+          "answer_options": [
+            "Mild",
+            "Moderate",
+            "Marked",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Mild": "BR04_05",
+            "Moderate": "BR04_05",
+            "Marked": "BR04_05",
+            "Indeterminate": "BR04_05",
+            "Not assessable": "BR04_05"
+          }
+        },
+        {
           "node_id": "BR04_05",
-          "answer": "Present"
+          "question": "Is a ductal in situ component visible?",
+          "attribute": "dcis",
+          "magnification": "10x–20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "BR04_06",
+            "Absent": "BR04_07",
+            "Indeterminate": "BR04_07",
+            "Not assessable": "BR04_07"
+          }
+        },
+        {
+          "node_id": "BR04_06",
+          "question": "Is intraductal necrosis visible?",
+          "attribute": "dcis_necrosis",
+          "magnification": "20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "BR04_07",
+            "Absent": "BR04_07",
+            "Indeterminate": "BR04_07",
+            "Not assessable": "BR04_07"
+          },
+          "when": {
+            "node_id": "BR04_05",
+            "answer": "Present"
+          }
+        },
+        {
+          "node_id": "BR04_07",
+          "question": "Is lymphovascular invasion visible?",
+          "attribute": "lymphovascular_invasion",
+          "magnification": "20x–40x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "BR_REVIEW_MUCINOUS",
+            "Absent": "BR_REVIEW_MUCINOUS",
+            "Indeterminate": "BR_REVIEW_MUCINOUS",
+            "Not assessable": "BR_REVIEW_MUCINOUS"
+          }
+        },
+        {
+          "node_id": "BR_REVIEW_MUCINOUS",
+          "question": "Which provisional morphology-based conclusion is supported by the recorded H&E observations?",
+          "attribute": "evidence_synthesis",
+          "magnification": "multi-scale",
+          "answer_options": [
+            "Mucinous carcinoma morphology",
+            "Other morphology / additional work-up required",
+            "Indeterminate / insufficient morphological evidence"
+          ],
+          "next_question": {
+            "Mucinous carcinoma morphology": "DX_BR_mucinous",
+            "Other morphology / additional work-up required": "DX_BR_other",
+            "Indeterminate / insufficient morphological evidence": "DX_BR_indeterminate"
+          },
+          "answer_guards": {
+            "Mucinous carcinoma morphology": {
+              "all": [
+                {
+                  "node_id": "BR_ROOT",
+                  "answers": [
+                    "Mucin-rich extracellular pools"
+                  ]
+                },
+                {
+                  "node_id": "BR04_03",
+                  "answers": [
+                    "Present"
+                  ]
+                },
+                {
+                  "node_id": "BR04_02",
+                  "answers": [
+                    "Present"
+                  ]
+                }
+              ]
+            }
+          }
         }
-      },
-      {
-        "node_id": "BR04_07",
-        "attribute": "lymphovascular_invasion"
-      }
-    ],
-    "case_count": 8
-  },
-  {
-    "route_id": "BR_metaplastic",
-    "label": "Metaplastic carcinoma",
-    "steps": [
-      {
-        "node_id": "BR05_01",
-        "attribute": "tumor_architecture"
-      },
-      {
-        "node_id": "BR05_02",
-        "attribute": "metaplastic_morphology"
-      },
-      {
-        "node_id": "BR05_03",
-        "attribute": "stromal_invasion"
-      },
-      {
-        "node_id": "BR05_04",
-        "attribute": "nuclear_atypia"
-      },
-      {
-        "node_id": "BR05_05",
-        "attribute": "dcis"
-      },
-      {
-        "node_id": "BR05_06",
-        "attribute": "dcis_necrosis",
-        "when": {
+      ]
+    },
+    {
+      "group_id": "BR_metaplastic",
+      "label": "Metaplastic carcinoma",
+      "root_answers": [
+        "Spindle or squamoid epithelial regions"
+      ],
+      "steps": [
+        {
+          "node_id": "BR05_02",
+          "question": "Which unusual morphology predominates?",
+          "attribute": "metaplastic_morphology",
+          "magnification": "20x",
+          "answer_options": [
+            "Spindle",
+            "Squamoid",
+            "Mixed",
+            "Neither",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Spindle": "BR05_03",
+            "Squamoid": "BR05_03",
+            "Mixed": "BR05_03",
+            "Neither": "BR05_03",
+            "Indeterminate": "BR05_03",
+            "Not assessable": "BR05_03"
+          }
+        },
+        {
+          "node_id": "BR05_03",
+          "question": "Is stromal invasion visible?",
+          "attribute": "stromal_invasion",
+          "magnification": "10x–20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "BR05_04",
+            "Absent": "BR05_04",
+            "Indeterminate": "BR05_04",
+            "Not assessable": "BR05_04"
+          }
+        },
+        {
+          "node_id": "BR05_04",
+          "question": "What is the degree of nuclear atypia?",
+          "attribute": "nuclear_atypia",
+          "magnification": "40x",
+          "answer_options": [
+            "Mild",
+            "Moderate",
+            "Marked",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Mild": "BR05_05",
+            "Moderate": "BR05_05",
+            "Marked": "BR05_05",
+            "Indeterminate": "BR05_05",
+            "Not assessable": "BR05_05"
+          }
+        },
+        {
           "node_id": "BR05_05",
-          "answer": "Present"
+          "question": "Is a ductal in situ component visible?",
+          "attribute": "dcis",
+          "magnification": "10x–20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "BR05_06",
+            "Absent": "BR05_07",
+            "Indeterminate": "BR05_07",
+            "Not assessable": "BR05_07"
+          }
+        },
+        {
+          "node_id": "BR05_06",
+          "question": "Is intraductal necrosis visible?",
+          "attribute": "dcis_necrosis",
+          "magnification": "20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "BR05_07",
+            "Absent": "BR05_07",
+            "Indeterminate": "BR05_07",
+            "Not assessable": "BR05_07"
+          },
+          "when": {
+            "node_id": "BR05_05",
+            "answer": "Present"
+          }
+        },
+        {
+          "node_id": "BR05_07",
+          "question": "Is lymphovascular invasion visible?",
+          "attribute": "lymphovascular_invasion",
+          "magnification": "20x–40x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "BR_REVIEW_METAPLASTIC",
+            "Absent": "BR_REVIEW_METAPLASTIC",
+            "Indeterminate": "BR_REVIEW_METAPLASTIC",
+            "Not assessable": "BR_REVIEW_METAPLASTIC"
+          }
+        },
+        {
+          "node_id": "BR_REVIEW_METAPLASTIC",
+          "question": "Which provisional morphology-based conclusion is supported by the recorded H&E observations?",
+          "attribute": "evidence_synthesis",
+          "magnification": "multi-scale",
+          "answer_options": [
+            "Metaplastic carcinoma-like morphology",
+            "Other morphology / additional work-up required",
+            "Indeterminate / insufficient morphological evidence"
+          ],
+          "next_question": {
+            "Metaplastic carcinoma-like morphology": "DX_BR_metaplastic",
+            "Other morphology / additional work-up required": "DX_BR_other",
+            "Indeterminate / insufficient morphological evidence": "DX_BR_indeterminate"
+          },
+          "answer_guards": {
+            "Metaplastic carcinoma-like morphology": {
+              "all": [
+                {
+                  "node_id": "BR_ROOT",
+                  "answers": [
+                    "Spindle or squamoid epithelial regions"
+                  ]
+                },
+                {
+                  "node_id": "BR05_03",
+                  "answers": [
+                    "Present"
+                  ]
+                },
+                {
+                  "node_id": "BR05_02",
+                  "answers": [
+                    "Spindle",
+                    "Squamoid",
+                    "Mixed"
+                  ]
+                }
+              ]
+            }
+          }
         }
-      },
-      {
-        "node_id": "BR05_07",
-        "attribute": "lymphovascular_invasion"
-      }
-    ],
-    "case_count": 6
-  },
-  {
-    "route_id": "BR_medullary",
-    "label": "Carcinoma with medullary pattern",
-    "steps": [
-      {
-        "node_id": "BR06_01",
-        "attribute": "tumor_architecture"
-      },
-      {
-        "node_id": "BR06_02",
-        "attribute": "lymphoid_background"
-      },
-      {
-        "node_id": "BR06_03",
-        "attribute": "nuclear_atypia"
-      },
-      {
-        "node_id": "BR06_04",
-        "attribute": "stromal_invasion"
-      },
-      {
-        "node_id": "BR06_05",
-        "attribute": "dcis"
-      },
-      {
-        "node_id": "BR06_06",
-        "attribute": "dcis_necrosis",
-        "when": {
+      ]
+    },
+    {
+      "group_id": "BR_medullary",
+      "label": "Carcinoma with medullary pattern",
+      "root_answers": [
+        "Syncytial sheets with lymphoid infiltrate"
+      ],
+      "steps": [
+        {
+          "node_id": "BR06_02",
+          "question": "Is prominent lymphoid infiltration visible?",
+          "attribute": "lymphoid_background",
+          "magnification": "10x–20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "BR06_03",
+            "Absent": "BR06_03",
+            "Indeterminate": "BR06_03",
+            "Not assessable": "BR06_03"
+          }
+        },
+        {
+          "node_id": "BR06_03",
+          "question": "What is the degree of nuclear atypia?",
+          "attribute": "nuclear_atypia",
+          "magnification": "40x",
+          "answer_options": [
+            "Mild",
+            "Moderate",
+            "Marked",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Mild": "BR06_04",
+            "Moderate": "BR06_04",
+            "Marked": "BR06_04",
+            "Indeterminate": "BR06_04",
+            "Not assessable": "BR06_04"
+          }
+        },
+        {
+          "node_id": "BR06_04",
+          "question": "Is stromal invasion visible?",
+          "attribute": "stromal_invasion",
+          "magnification": "10x–20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "BR06_05",
+            "Absent": "BR06_05",
+            "Indeterminate": "BR06_05",
+            "Not assessable": "BR06_05"
+          }
+        },
+        {
           "node_id": "BR06_05",
-          "answer": "Present"
+          "question": "Is a ductal in situ component visible?",
+          "attribute": "dcis",
+          "magnification": "10x–20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "BR06_06",
+            "Absent": "BR06_07",
+            "Indeterminate": "BR06_07",
+            "Not assessable": "BR06_07"
+          }
+        },
+        {
+          "node_id": "BR06_06",
+          "question": "Is intraductal necrosis visible?",
+          "attribute": "dcis_necrosis",
+          "magnification": "20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "BR06_07",
+            "Absent": "BR06_07",
+            "Indeterminate": "BR06_07",
+            "Not assessable": "BR06_07"
+          },
+          "when": {
+            "node_id": "BR06_05",
+            "answer": "Present"
+          }
+        },
+        {
+          "node_id": "BR06_07",
+          "question": "Is lymphovascular invasion visible?",
+          "attribute": "lymphovascular_invasion",
+          "magnification": "20x–40x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "BR_REVIEW_MEDULLARY",
+            "Absent": "BR_REVIEW_MEDULLARY",
+            "Indeterminate": "BR_REVIEW_MEDULLARY",
+            "Not assessable": "BR_REVIEW_MEDULLARY"
+          }
+        },
+        {
+          "node_id": "BR_REVIEW_MEDULLARY",
+          "question": "Which provisional morphology-based conclusion is supported by the recorded H&E observations?",
+          "attribute": "evidence_synthesis",
+          "magnification": "multi-scale",
+          "answer_options": [
+            "Carcinoma with medullary pattern",
+            "Other morphology / additional work-up required",
+            "Indeterminate / insufficient morphological evidence"
+          ],
+          "next_question": {
+            "Carcinoma with medullary pattern": "DX_BR_medullary",
+            "Other morphology / additional work-up required": "DX_BR_other",
+            "Indeterminate / insufficient morphological evidence": "DX_BR_indeterminate"
+          },
+          "answer_guards": {
+            "Carcinoma with medullary pattern": {
+              "all": [
+                {
+                  "node_id": "BR_ROOT",
+                  "answers": [
+                    "Syncytial sheets with lymphoid infiltrate"
+                  ]
+                },
+                {
+                  "node_id": "BR06_04",
+                  "answers": [
+                    "Present"
+                  ]
+                },
+                {
+                  "node_id": "BR06_02",
+                  "answers": [
+                    "Present"
+                  ]
+                },
+                {
+                  "node_id": "BR06_03",
+                  "answers": [
+                    "Marked"
+                  ]
+                }
+              ]
+            }
+          }
         }
-      },
-      {
-        "node_id": "BR06_07",
-        "attribute": "lymphovascular_invasion"
-      }
-    ],
-    "case_count": 4
-  },
-  {
-    "route_id": "BR_mixed",
-    "label": "Mixed ductal and lobular carcinoma",
-    "steps": [
-      {
-        "node_id": "BR07_01",
-        "attribute": "tumor_architecture"
-      },
-      {
-        "node_id": "BR07_02",
-        "attribute": "invasive_pattern"
-      },
-      {
-        "node_id": "BR07_03",
-        "attribute": "single_file_growth"
-      },
-      {
-        "node_id": "BR07_04",
-        "attribute": "stromal_invasion"
-      },
-      {
-        "node_id": "BR07_05",
-        "attribute": "nuclear_atypia"
-      },
-      {
-        "node_id": "BR07_06",
-        "attribute": "dcis"
-      },
-      {
-        "node_id": "BR07_07",
-        "attribute": "dcis_necrosis",
-        "when": {
+      ]
+    },
+    {
+      "group_id": "BR_mixed",
+      "label": "Mixed ductal and lobular carcinoma",
+      "root_answers": [
+        "Mixed glandular and discohesive / single-file regions"
+      ],
+      "steps": [
+        {
+          "node_id": "BR07_02",
+          "question": "Which invasive arrangement predominates?",
+          "attribute": "invasive_pattern",
+          "magnification": "10x",
+          "answer_options": [
+            "Irregular glands",
+            "Solid nests",
+            "Mixed",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Irregular glands": "BR07_03",
+            "Solid nests": "BR07_03",
+            "Mixed": "BR07_03",
+            "Indeterminate": "BR07_03",
+            "Not assessable": "BR07_03"
+          }
+        },
+        {
+          "node_id": "BR07_03",
+          "question": "Is single-file infiltration visible?",
+          "attribute": "single_file_growth",
+          "magnification": "10x–20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "BR07_04",
+            "Absent": "BR07_04",
+            "Indeterminate": "BR07_04",
+            "Not assessable": "BR07_04"
+          }
+        },
+        {
+          "node_id": "BR07_04",
+          "question": "Is stromal invasion visible?",
+          "attribute": "stromal_invasion",
+          "magnification": "10x–20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "BR07_05",
+            "Absent": "BR07_05",
+            "Indeterminate": "BR07_05",
+            "Not assessable": "BR07_05"
+          }
+        },
+        {
+          "node_id": "BR07_05",
+          "question": "What is the degree of nuclear atypia?",
+          "attribute": "nuclear_atypia",
+          "magnification": "40x",
+          "answer_options": [
+            "Mild",
+            "Moderate",
+            "Marked",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Mild": "BR07_06",
+            "Moderate": "BR07_06",
+            "Marked": "BR07_06",
+            "Indeterminate": "BR07_06",
+            "Not assessable": "BR07_06"
+          }
+        },
+        {
           "node_id": "BR07_06",
-          "answer": "Present"
+          "question": "Is a ductal in situ component visible?",
+          "attribute": "dcis",
+          "magnification": "10x–20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "BR07_07",
+            "Absent": "BR07_08",
+            "Indeterminate": "BR07_08",
+            "Not assessable": "BR07_08"
+          }
+        },
+        {
+          "node_id": "BR07_07",
+          "question": "Is intraductal necrosis visible?",
+          "attribute": "dcis_necrosis",
+          "magnification": "20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "BR07_08",
+            "Absent": "BR07_08",
+            "Indeterminate": "BR07_08",
+            "Not assessable": "BR07_08"
+          },
+          "when": {
+            "node_id": "BR07_06",
+            "answer": "Present"
+          }
+        },
+        {
+          "node_id": "BR07_08",
+          "question": "Is lymphovascular invasion visible?",
+          "attribute": "lymphovascular_invasion",
+          "magnification": "20x–40x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "BR_REVIEW_MIXED",
+            "Absent": "BR_REVIEW_MIXED",
+            "Indeterminate": "BR_REVIEW_MIXED",
+            "Not assessable": "BR_REVIEW_MIXED"
+          }
+        },
+        {
+          "node_id": "BR_REVIEW_MIXED",
+          "question": "Which provisional morphology-based conclusion is supported by the recorded H&E observations?",
+          "attribute": "evidence_synthesis",
+          "magnification": "multi-scale",
+          "answer_options": [
+            "Mixed ductal and lobular morphology",
+            "Other morphology / additional work-up required",
+            "Indeterminate / insufficient morphological evidence"
+          ],
+          "next_question": {
+            "Mixed ductal and lobular morphology": "DX_BR_mixed",
+            "Other morphology / additional work-up required": "DX_BR_other",
+            "Indeterminate / insufficient morphological evidence": "DX_BR_indeterminate"
+          },
+          "answer_guards": {
+            "Mixed ductal and lobular morphology": {
+              "all": [
+                {
+                  "node_id": "BR_ROOT",
+                  "answers": [
+                    "Mixed glandular and discohesive / single-file regions"
+                  ]
+                },
+                {
+                  "node_id": "BR07_04",
+                  "answers": [
+                    "Present"
+                  ]
+                },
+                {
+                  "node_id": "BR07_02",
+                  "answers": [
+                    "Irregular glands",
+                    "Solid nests",
+                    "Mixed"
+                  ]
+                },
+                {
+                  "node_id": "BR07_03",
+                  "answers": [
+                    "Present"
+                  ]
+                }
+              ]
+            }
+          }
         }
-      },
-      {
-        "node_id": "BR07_08",
-        "attribute": "lymphovascular_invasion"
-      }
-    ],
-    "case_count": 12
-  },
-  {
-    "route_id": "BR_unresolved",
-    "label": "Unresolved / other breast diagnosis",
-    "steps": [
-      {
-        "node_id": "BR08_01",
-        "attribute": "tumor_architecture"
-      },
-      {
-        "node_id": "BR08_02",
-        "attribute": "stromal_invasion"
-      },
-      {
-        "node_id": "BR08_03",
-        "attribute": "nuclear_atypia"
-      },
-      {
-        "node_id": "BR08_04",
-        "attribute": "dcis"
-      },
-      {
-        "node_id": "BR08_05",
-        "attribute": "dcis_necrosis",
-        "when": {
+      ]
+    },
+    {
+      "group_id": "BR_unresolved",
+      "label": "Unresolved / other breast diagnosis",
+      "root_answers": [
+        "Other assessable architecture",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "steps": [
+        {
+          "node_id": "BR08_02",
+          "question": "Is stromal invasion visible?",
+          "attribute": "stromal_invasion",
+          "magnification": "10x–20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "BR08_03",
+            "Absent": "BR08_03",
+            "Indeterminate": "BR08_03",
+            "Not assessable": "BR08_03"
+          }
+        },
+        {
+          "node_id": "BR08_03",
+          "question": "What is the degree of nuclear atypia?",
+          "attribute": "nuclear_atypia",
+          "magnification": "40x",
+          "answer_options": [
+            "Mild",
+            "Moderate",
+            "Marked",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Mild": "BR08_04",
+            "Moderate": "BR08_04",
+            "Marked": "BR08_04",
+            "Indeterminate": "BR08_04",
+            "Not assessable": "BR08_04"
+          }
+        },
+        {
           "node_id": "BR08_04",
-          "answer": "Present"
+          "question": "Is a ductal in situ component visible?",
+          "attribute": "dcis",
+          "magnification": "10x–20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "BR08_05",
+            "Absent": "BR08_06",
+            "Indeterminate": "BR08_06",
+            "Not assessable": "BR08_06"
+          }
+        },
+        {
+          "node_id": "BR08_05",
+          "question": "Is intraductal necrosis visible?",
+          "attribute": "dcis_necrosis",
+          "magnification": "20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "BR08_06",
+            "Absent": "BR08_06",
+            "Indeterminate": "BR08_06",
+            "Not assessable": "BR08_06"
+          },
+          "when": {
+            "node_id": "BR08_04",
+            "answer": "Present"
+          }
+        },
+        {
+          "node_id": "BR08_06",
+          "question": "Is lymphovascular invasion visible?",
+          "attribute": "lymphovascular_invasion",
+          "magnification": "20x–40x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "BR_REVIEW_UNRESOLVED",
+            "Absent": "BR_REVIEW_UNRESOLVED",
+            "Indeterminate": "BR_REVIEW_UNRESOLVED",
+            "Not assessable": "BR_REVIEW_UNRESOLVED"
+          }
+        },
+        {
+          "node_id": "BR_REVIEW_UNRESOLVED",
+          "question": "Which provisional morphology-based conclusion is supported by the recorded H&E observations?",
+          "attribute": "evidence_synthesis",
+          "magnification": "multi-scale",
+          "answer_options": [
+            "Other morphology / additional work-up required",
+            "Indeterminate / insufficient morphological evidence"
+          ],
+          "next_question": {
+            "Other morphology / additional work-up required": "DX_BR_other",
+            "Indeterminate / insufficient morphological evidence": "DX_BR_indeterminate"
+          },
+          "answer_guards": {}
         }
-      },
-      {
-        "node_id": "BR08_06",
-        "attribute": "lymphovascular_invasion"
-      }
-    ],
-    "case_count": 150
-  }
-]
+      ]
+    }
+  ],
+  "terminals": [
+    {
+      "node_id": "DX_BR_nst",
+      "role": "terminal",
+      "diagnosis_id": "BR_nst",
+      "label": "Invasive breast carcinoma NST morphology",
+      "provisional": true
+    },
+    {
+      "node_id": "DX_BR_other",
+      "role": "terminal",
+      "diagnosis_id": "BR_other",
+      "label": "Other morphology / additional work-up required",
+      "provisional": true
+    },
+    {
+      "node_id": "DX_BR_indeterminate",
+      "role": "terminal",
+      "diagnosis_id": "BR_indeterminate",
+      "label": "Indeterminate / insufficient morphological evidence",
+      "provisional": true
+    },
+    {
+      "node_id": "DX_BR_lobular",
+      "role": "terminal",
+      "diagnosis_id": "BR_lobular",
+      "label": "Lobular carcinoma morphology",
+      "provisional": true
+    },
+    {
+      "node_id": "DX_BR_dcis",
+      "role": "terminal",
+      "diagnosis_id": "BR_dcis",
+      "label": "DCIS morphology",
+      "provisional": true
+    },
+    {
+      "node_id": "DX_BR_mucinous",
+      "role": "terminal",
+      "diagnosis_id": "BR_mucinous",
+      "label": "Mucinous carcinoma morphology",
+      "provisional": true
+    },
+    {
+      "node_id": "DX_BR_metaplastic",
+      "role": "terminal",
+      "diagnosis_id": "BR_metaplastic",
+      "label": "Metaplastic carcinoma-like morphology",
+      "provisional": true
+    },
+    {
+      "node_id": "DX_BR_medullary",
+      "role": "terminal",
+      "diagnosis_id": "BR_medullary",
+      "label": "Carcinoma with medullary pattern",
+      "provisional": true
+    },
+    {
+      "node_id": "DX_BR_mixed",
+      "role": "terminal",
+      "diagnosis_id": "BR_mixed",
+      "label": "Mixed ductal and lobular morphology",
+      "provisional": true
+    }
+  ],
+  "report_routes": [
+    {
+      "route_id": "BR_nst",
+      "label": "Invasive breast carcinoma NST / ductal",
+      "case_count": 513,
+      "source_nodes": [
+        "BR01_01",
+        "BR01_02",
+        "BR01_03",
+        "BR01_04",
+        "BR01_05",
+        "BR01_06",
+        "BR01_07",
+        "BR01_08",
+        "BR01_09"
+      ],
+      "graph_nodes": [
+        "BR_ROOT",
+        "BR01_02",
+        "BR01_03",
+        "BR01_04",
+        "BR01_05",
+        "BR01_06",
+        "BR01_07",
+        "BR01_08",
+        "BR01_09"
+      ]
+    },
+    {
+      "route_id": "BR_lobular",
+      "label": "Invasive lobular carcinoma",
+      "case_count": 123,
+      "source_nodes": [
+        "BR02_01",
+        "BR02_02",
+        "BR02_03",
+        "BR02_04",
+        "BR02_05",
+        "BR02_06",
+        "BR02_07"
+      ],
+      "graph_nodes": [
+        "BR_ROOT",
+        "BR02_02",
+        "BR02_03",
+        "BR02_04",
+        "BR02_05",
+        "BR02_06",
+        "BR02_07"
+      ]
+    },
+    {
+      "route_id": "BR_dcis",
+      "label": "Ductal carcinoma in situ",
+      "case_count": 39,
+      "source_nodes": [
+        "BR03_01",
+        "BR03_02",
+        "BR03_03",
+        "BR03_04",
+        "BR03_05"
+      ],
+      "graph_nodes": [
+        "BR_ROOT",
+        "BR03_02",
+        "BR03_03",
+        "BR03_04",
+        "BR03_05"
+      ]
+    },
+    {
+      "route_id": "BR_mucinous",
+      "label": "Mucinous carcinoma",
+      "case_count": 8,
+      "source_nodes": [
+        "BR04_01",
+        "BR04_02",
+        "BR04_03",
+        "BR04_04",
+        "BR04_05",
+        "BR04_06",
+        "BR04_07"
+      ],
+      "graph_nodes": [
+        "BR_ROOT",
+        "BR04_02",
+        "BR04_03",
+        "BR04_04",
+        "BR04_05",
+        "BR04_06",
+        "BR04_07"
+      ]
+    },
+    {
+      "route_id": "BR_metaplastic",
+      "label": "Metaplastic carcinoma",
+      "case_count": 6,
+      "source_nodes": [
+        "BR05_01",
+        "BR05_02",
+        "BR05_03",
+        "BR05_04",
+        "BR05_05",
+        "BR05_06",
+        "BR05_07"
+      ],
+      "graph_nodes": [
+        "BR_ROOT",
+        "BR05_02",
+        "BR05_03",
+        "BR05_04",
+        "BR05_05",
+        "BR05_06",
+        "BR05_07"
+      ]
+    },
+    {
+      "route_id": "BR_medullary",
+      "label": "Carcinoma with medullary pattern",
+      "case_count": 4,
+      "source_nodes": [
+        "BR06_01",
+        "BR06_02",
+        "BR06_03",
+        "BR06_04",
+        "BR06_05",
+        "BR06_06",
+        "BR06_07"
+      ],
+      "graph_nodes": [
+        "BR_ROOT",
+        "BR06_02",
+        "BR06_03",
+        "BR06_04",
+        "BR06_05",
+        "BR06_06",
+        "BR06_07"
+      ]
+    },
+    {
+      "route_id": "BR_mixed",
+      "label": "Mixed ductal and lobular carcinoma",
+      "case_count": 12,
+      "source_nodes": [
+        "BR07_01",
+        "BR07_02",
+        "BR07_03",
+        "BR07_04",
+        "BR07_05",
+        "BR07_06",
+        "BR07_07",
+        "BR07_08"
+      ],
+      "graph_nodes": [
+        "BR_ROOT",
+        "BR07_02",
+        "BR07_03",
+        "BR07_04",
+        "BR07_05",
+        "BR07_06",
+        "BR07_07",
+        "BR07_08"
+      ]
+    },
+    {
+      "route_id": "BR_unresolved",
+      "label": "Unresolved / other breast diagnosis",
+      "case_count": 150,
+      "source_nodes": [
+        "BR08_01",
+        "BR08_02",
+        "BR08_03",
+        "BR08_04",
+        "BR08_05",
+        "BR08_06"
+      ],
+      "graph_nodes": [
+        "BR_ROOT",
+        "BR08_02",
+        "BR08_03",
+        "BR08_04",
+        "BR08_05",
+        "BR08_06"
+      ]
+    }
+  ]
+}

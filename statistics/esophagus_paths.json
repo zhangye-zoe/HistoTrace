@@ -1,206 +1,1065 @@
-[
-  {
-    "route_id": "ES_adeno",
-    "label": "Adenocarcinoma",
-    "steps": [
-      {
-        "node_id": "ES01_01",
-        "attribute": "tumor_architecture"
-      },
-      {
-        "node_id": "ES01_02",
-        "attribute": "glandular_formation"
-      },
-      {
-        "node_id": "ES01_03",
-        "attribute": "columnar_mucosa"
-      },
-      {
-        "node_id": "ES01_04",
-        "attribute": "goblet_cells",
-        "when": {
+{
+  "version": "5.0",
+  "organ": "Esophagus",
+  "start_node": "ES_ROOT",
+  "graph": {
+    "questions": 37,
+    "terminals": 6,
+    "answer_edges": 168,
+    "legacy_nodes": 36,
+    "groups": 4,
+    "guards": 4
+  },
+  "groups": [
+    {
+      "group_id": "ES_adeno",
+      "label": "Adenocarcinoma",
+      "root_answers": [
+        "Infiltrative glandular structures"
+      ],
+      "steps": [
+        {
+          "node_id": "ES01_02",
+          "question": "Are malignant glandular lumina visible?",
+          "attribute": "glandular_formation",
+          "magnification": "10x–20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "ES01_03",
+            "Absent": "ES01_03",
+            "Indeterminate": "ES01_03",
+            "Not assessable": "ES01_03"
+          }
+        },
+        {
           "node_id": "ES01_03",
-          "answer": "Present"
-        }
-      },
-      {
-        "node_id": "ES01_05",
-        "attribute": "invasion_layer"
-      },
-      {
-        "node_id": "ES01_06",
-        "attribute": "submucosal_interface",
-        "when": {
+          "question": "Is adjacent columnar-lined mucosa visible?",
+          "attribute": "columnar_mucosa",
+          "magnification": "10x–20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "ES01_04",
+            "Absent": "ES01_05",
+            "Indeterminate": "ES01_05",
+            "Not assessable": "ES01_05"
+          }
+        },
+        {
+          "node_id": "ES01_04",
+          "question": "Are goblet cells visible in adjacent columnar mucosa?",
+          "attribute": "goblet_cells",
+          "magnification": "20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "ES01_05",
+            "Absent": "ES01_05",
+            "Indeterminate": "ES01_05",
+            "Not assessable": "ES01_05"
+          },
+          "when": {
+            "node_id": "ES01_03",
+            "answer": "Present"
+          }
+        },
+        {
           "node_id": "ES01_05",
-          "answer": "Submucosa"
+          "question": "What is the deepest involved wall layer visible on this slide?",
+          "attribute": "invasion_layer",
+          "magnification": "5x–10x",
+          "answer_options": [
+            "Epithelium only",
+            "Lamina propria or muscularis mucosae",
+            "Submucosa",
+            "Muscularis propria",
+            "Adventitia",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Epithelium only": "ES01_08",
+            "Lamina propria or muscularis mucosae": "ES01_08",
+            "Submucosa": "ES01_06",
+            "Muscularis propria": "ES01_07",
+            "Adventitia": "ES01_08",
+            "Indeterminate": "ES01_08",
+            "Not assessable": "ES01_08"
+          }
+        },
+        {
+          "node_id": "ES01_06",
+          "question": "Is the involved submucosal interface clearly represented?",
+          "attribute": "submucosal_interface",
+          "magnification": "5x–10x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "ES01_08",
+            "Absent": "ES01_08",
+            "Indeterminate": "ES01_08",
+            "Not assessable": "ES01_08"
+          },
+          "when": {
+            "node_id": "ES01_05",
+            "answer": "Submucosa"
+          }
+        },
+        {
+          "node_id": "ES01_07",
+          "question": "Are tumor cells interspersed between muscularis propria bundles?",
+          "attribute": "muscle_infiltration",
+          "magnification": "10x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "ES01_08",
+            "Absent": "ES01_08",
+            "Indeterminate": "ES01_08",
+            "Not assessable": "ES01_08"
+          },
+          "when": {
+            "node_id": "ES01_05",
+            "answer": "Muscularis propria"
+          }
+        },
+        {
+          "node_id": "ES01_08",
+          "question": "Is perineural invasion visible?",
+          "attribute": "perineural_invasion",
+          "magnification": "20x–40x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "ES01_09",
+            "Absent": "ES01_09",
+            "Indeterminate": "ES01_09",
+            "Not assessable": "ES01_09"
+          }
+        },
+        {
+          "node_id": "ES01_09",
+          "question": "Is lymphovascular invasion visible?",
+          "attribute": "lymphovascular_invasion",
+          "magnification": "20x–40x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "ES01_10",
+            "Absent": "ES01_10",
+            "Indeterminate": "ES01_10",
+            "Not assessable": "ES01_10"
+          }
+        },
+        {
+          "node_id": "ES01_10",
+          "question": "What is the morphology-based differentiation category, if applicable?",
+          "attribute": "differentiation",
+          "magnification": "multi-scale",
+          "answer_options": [
+            "Well differentiated",
+            "Moderately differentiated",
+            "Poorly differentiated",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Well differentiated": "ES_REVIEW_ADENO",
+            "Moderately differentiated": "ES_REVIEW_ADENO",
+            "Poorly differentiated": "ES_REVIEW_ADENO",
+            "Indeterminate": "ES_REVIEW_ADENO",
+            "Not assessable": "ES_REVIEW_ADENO"
+          }
+        },
+        {
+          "node_id": "ES_REVIEW_ADENO",
+          "question": "Which provisional morphology-based conclusion is supported by the recorded H&E observations?",
+          "attribute": "evidence_synthesis",
+          "magnification": "multi-scale",
+          "answer_options": [
+            "Adenocarcinoma morphology",
+            "Other morphology / additional work-up required",
+            "Indeterminate / insufficient morphological evidence"
+          ],
+          "next_question": {
+            "Adenocarcinoma morphology": "DX_ES_adeno",
+            "Other morphology / additional work-up required": "DX_ES_other",
+            "Indeterminate / insufficient morphological evidence": "DX_ES_indeterminate"
+          },
+          "answer_guards": {
+            "Adenocarcinoma morphology": {
+              "all": [
+                {
+                  "node_id": "ES_ROOT",
+                  "answers": [
+                    "Infiltrative glandular structures"
+                  ]
+                },
+                {
+                  "node_id": "ES01_02",
+                  "answers": [
+                    "Present"
+                  ]
+                },
+                {
+                  "node_id": "ES01_05",
+                  "answers": [
+                    "Lamina propria or muscularis mucosae",
+                    "Submucosa",
+                    "Muscularis propria",
+                    "Adventitia"
+                  ]
+                }
+              ]
+            }
+          }
         }
-      },
-      {
-        "node_id": "ES01_07",
-        "attribute": "muscle_infiltration",
-        "when": {
-          "node_id": "ES01_05",
-          "answer": "Muscularis propria"
-        }
-      },
-      {
-        "node_id": "ES01_08",
-        "attribute": "perineural_invasion"
-      },
-      {
-        "node_id": "ES01_09",
-        "attribute": "lymphovascular_invasion"
-      },
-      {
-        "node_id": "ES01_10",
-        "attribute": "differentiation"
-      }
-    ],
-    "case_count": 36
-  },
-  {
-    "route_id": "ES_squamous",
-    "label": "Squamous cell carcinoma",
-    "steps": [
-      {
-        "node_id": "ES02_01",
-        "attribute": "tumor_architecture"
-      },
-      {
-        "node_id": "ES02_02",
-        "attribute": "keratinization"
-      },
-      {
-        "node_id": "ES02_03",
-        "attribute": "keratin_pattern",
-        "when": {
+      ]
+    },
+    {
+      "group_id": "ES_squamous",
+      "label": "Squamous cell carcinoma",
+      "root_answers": [
+        "Keratinizing nests",
+        "Nonkeratinizing solid nests"
+      ],
+      "steps": [
+        {
           "node_id": "ES02_02",
-          "answer": "Present"
-        }
-      },
-      {
-        "node_id": "ES02_04",
-        "attribute": "intercellular_bridges"
-      },
-      {
-        "node_id": "ES02_05",
-        "attribute": "nuclear_atypia"
-      },
-      {
-        "node_id": "ES02_06",
-        "attribute": "invasion_layer"
-      },
-      {
-        "node_id": "ES02_07",
-        "attribute": "submucosal_interface",
-        "when": {
+          "question": "Is keratinization visible?",
+          "attribute": "keratinization",
+          "magnification": "20x–40x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "ES02_03",
+            "Absent": "ES02_04",
+            "Indeterminate": "ES02_04",
+            "Not assessable": "ES02_04"
+          }
+        },
+        {
+          "node_id": "ES02_03",
+          "question": "Which keratinization pattern is visible?",
+          "attribute": "keratin_pattern",
+          "magnification": "20x–40x",
+          "answer_options": [
+            "Keratin pearls",
+            "Individual cell keratinization",
+            "Both",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Keratin pearls": "ES02_04",
+            "Individual cell keratinization": "ES02_04",
+            "Both": "ES02_04",
+            "Indeterminate": "ES02_04",
+            "Not assessable": "ES02_04"
+          },
+          "when": {
+            "node_id": "ES02_02",
+            "answer": "Present"
+          }
+        },
+        {
+          "node_id": "ES02_04",
+          "question": "Are intercellular bridges visible?",
+          "attribute": "intercellular_bridges",
+          "magnification": "40x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "ES02_05",
+            "Absent": "ES02_05",
+            "Indeterminate": "ES02_05",
+            "Not assessable": "ES02_05"
+          }
+        },
+        {
+          "node_id": "ES02_05",
+          "question": "What is the degree of nuclear atypia?",
+          "attribute": "nuclear_atypia",
+          "magnification": "40x",
+          "answer_options": [
+            "Mild",
+            "Moderate",
+            "Marked",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Mild": "ES02_06",
+            "Moderate": "ES02_06",
+            "Marked": "ES02_06",
+            "Indeterminate": "ES02_06",
+            "Not assessable": "ES02_06"
+          }
+        },
+        {
           "node_id": "ES02_06",
-          "answer": "Submucosa"
+          "question": "What is the deepest involved wall layer visible on this slide?",
+          "attribute": "invasion_layer",
+          "magnification": "5x–10x",
+          "answer_options": [
+            "Epithelium only",
+            "Lamina propria or muscularis mucosae",
+            "Submucosa",
+            "Muscularis propria",
+            "Adventitia",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Epithelium only": "ES02_09",
+            "Lamina propria or muscularis mucosae": "ES02_09",
+            "Submucosa": "ES02_07",
+            "Muscularis propria": "ES02_08",
+            "Adventitia": "ES02_09",
+            "Indeterminate": "ES02_09",
+            "Not assessable": "ES02_09"
+          }
+        },
+        {
+          "node_id": "ES02_07",
+          "question": "Is the involved submucosal interface clearly represented?",
+          "attribute": "submucosal_interface",
+          "magnification": "5x–10x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "ES02_09",
+            "Absent": "ES02_09",
+            "Indeterminate": "ES02_09",
+            "Not assessable": "ES02_09"
+          },
+          "when": {
+            "node_id": "ES02_06",
+            "answer": "Submucosa"
+          }
+        },
+        {
+          "node_id": "ES02_08",
+          "question": "Are tumor cells interspersed between muscularis propria bundles?",
+          "attribute": "muscle_infiltration",
+          "magnification": "10x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "ES02_09",
+            "Absent": "ES02_09",
+            "Indeterminate": "ES02_09",
+            "Not assessable": "ES02_09"
+          },
+          "when": {
+            "node_id": "ES02_06",
+            "answer": "Muscularis propria"
+          }
+        },
+        {
+          "node_id": "ES02_09",
+          "question": "Is perineural invasion visible?",
+          "attribute": "perineural_invasion",
+          "magnification": "20x–40x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "ES02_10",
+            "Absent": "ES02_10",
+            "Indeterminate": "ES02_10",
+            "Not assessable": "ES02_10"
+          }
+        },
+        {
+          "node_id": "ES02_10",
+          "question": "Is lymphovascular invasion visible?",
+          "attribute": "lymphovascular_invasion",
+          "magnification": "20x–40x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "ES02_11",
+            "Absent": "ES02_11",
+            "Indeterminate": "ES02_11",
+            "Not assessable": "ES02_11"
+          }
+        },
+        {
+          "node_id": "ES02_11",
+          "question": "What is the morphology-based differentiation category, if applicable?",
+          "attribute": "differentiation",
+          "magnification": "multi-scale",
+          "answer_options": [
+            "Well differentiated",
+            "Moderately differentiated",
+            "Poorly differentiated",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Well differentiated": "ES_REVIEW_SQUAMOUS",
+            "Moderately differentiated": "ES_REVIEW_SQUAMOUS",
+            "Poorly differentiated": "ES_REVIEW_SQUAMOUS",
+            "Indeterminate": "ES_REVIEW_SQUAMOUS",
+            "Not assessable": "ES_REVIEW_SQUAMOUS"
+          }
+        },
+        {
+          "node_id": "ES_REVIEW_SQUAMOUS",
+          "question": "Which provisional morphology-based conclusion is supported by the recorded H&E observations?",
+          "attribute": "evidence_synthesis",
+          "magnification": "multi-scale",
+          "answer_options": [
+            "Squamous cell carcinoma morphology",
+            "Other morphology / additional work-up required",
+            "Indeterminate / insufficient morphological evidence"
+          ],
+          "next_question": {
+            "Squamous cell carcinoma morphology": "DX_ES_squamous",
+            "Other morphology / additional work-up required": "DX_ES_other",
+            "Indeterminate / insufficient morphological evidence": "DX_ES_indeterminate"
+          },
+          "answer_guards": {
+            "Squamous cell carcinoma morphology": {
+              "all": [
+                {
+                  "node_id": "ES_ROOT",
+                  "answers": [
+                    "Keratinizing nests",
+                    "Nonkeratinizing solid nests"
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "node_id": "ES02_02",
+                      "answers": [
+                        "Present"
+                      ]
+                    },
+                    {
+                      "node_id": "ES02_04",
+                      "answers": [
+                        "Present"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "node_id": "ES02_06",
+                  "answers": [
+                    "Lamina propria or muscularis mucosae",
+                    "Submucosa",
+                    "Muscularis propria",
+                    "Adventitia"
+                  ]
+                }
+              ]
+            }
+          }
         }
-      },
-      {
-        "node_id": "ES02_08",
-        "attribute": "muscle_infiltration",
-        "when": {
-          "node_id": "ES02_06",
-          "answer": "Muscularis propria"
+      ]
+    },
+    {
+      "group_id": "ES_in_situ",
+      "label": "Intraepithelial neoplasia / in situ carcinoma",
+      "root_answers": [
+        "Surface-confined epithelial atypia"
+      ],
+      "steps": [
+        {
+          "node_id": "ES03_02",
+          "question": "Which epithelial morphology is present?",
+          "attribute": "epithelial_pattern",
+          "magnification": "10x–20x",
+          "answer_options": [
+            "Squamous",
+            "Glandular",
+            "Mixed",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Squamous": "ES03_03",
+            "Glandular": "ES03_03",
+            "Mixed": "ES03_03",
+            "Indeterminate": "ES03_03",
+            "Not assessable": "ES03_03"
+          }
+        },
+        {
+          "node_id": "ES03_03",
+          "question": "Is stromal invasion visible?",
+          "attribute": "invasion",
+          "magnification": "10x–20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "ES03_04",
+            "Absent": "ES03_04",
+            "Indeterminate": "ES03_04",
+            "Not assessable": "ES03_04"
+          }
+        },
+        {
+          "node_id": "ES03_04",
+          "question": "What is the degree of nuclear atypia?",
+          "attribute": "nuclear_atypia",
+          "magnification": "40x",
+          "answer_options": [
+            "Mild",
+            "Moderate",
+            "Marked",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Mild": "ES03_05",
+            "Moderate": "ES03_05",
+            "Marked": "ES03_05",
+            "Indeterminate": "ES03_05",
+            "Not assessable": "ES03_05"
+          }
+        },
+        {
+          "node_id": "ES03_05",
+          "question": "What is the deepest involved wall layer visible on this slide?",
+          "attribute": "invasion_layer",
+          "magnification": "5x–10x",
+          "answer_options": [
+            "Epithelium only",
+            "Lamina propria or muscularis mucosae",
+            "Submucosa",
+            "Muscularis propria",
+            "Adventitia",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Epithelium only": "ES_REVIEW_IN_SITU",
+            "Lamina propria or muscularis mucosae": "ES_REVIEW_IN_SITU",
+            "Submucosa": "ES_REVIEW_IN_SITU",
+            "Muscularis propria": "ES_REVIEW_IN_SITU",
+            "Adventitia": "ES_REVIEW_IN_SITU",
+            "Indeterminate": "ES_REVIEW_IN_SITU",
+            "Not assessable": "ES_REVIEW_IN_SITU"
+          }
+        },
+        {
+          "node_id": "ES_REVIEW_IN_SITU",
+          "question": "Which provisional morphology-based conclusion is supported by the recorded H&E observations?",
+          "attribute": "evidence_synthesis",
+          "magnification": "multi-scale",
+          "answer_options": [
+            "Intraepithelial neoplasia morphology",
+            "Other morphology / additional work-up required",
+            "Indeterminate / insufficient morphological evidence"
+          ],
+          "next_question": {
+            "Intraepithelial neoplasia morphology": "DX_ES_in_situ",
+            "Other morphology / additional work-up required": "DX_ES_other",
+            "Indeterminate / insufficient morphological evidence": "DX_ES_indeterminate"
+          },
+          "answer_guards": {
+            "Intraepithelial neoplasia morphology": {
+              "all": [
+                {
+                  "node_id": "ES_ROOT",
+                  "answers": [
+                    "Surface-confined epithelial atypia"
+                  ]
+                },
+                {
+                  "node_id": "ES03_03",
+                  "answers": [
+                    "Absent"
+                  ]
+                },
+                {
+                  "node_id": "ES03_05",
+                  "answers": [
+                    "Epithelium only"
+                  ]
+                },
+                {
+                  "node_id": "ES03_02",
+                  "answers": [
+                    "Squamous",
+                    "Glandular",
+                    "Mixed"
+                  ]
+                },
+                {
+                  "node_id": "ES03_04",
+                  "answers": [
+                    "Mild",
+                    "Moderate",
+                    "Marked"
+                  ]
+                }
+              ]
+            }
+          }
         }
-      },
-      {
-        "node_id": "ES02_09",
-        "attribute": "perineural_invasion"
-      },
-      {
-        "node_id": "ES02_10",
-        "attribute": "lymphovascular_invasion"
-      },
-      {
-        "node_id": "ES02_11",
-        "attribute": "differentiation"
-      }
-    ],
-    "case_count": 34
-  },
-  {
-    "route_id": "ES_in_situ",
-    "label": "Intraepithelial neoplasia / in situ carcinoma",
-    "steps": [
-      {
-        "node_id": "ES03_01",
-        "attribute": "tumor_architecture"
-      },
-      {
-        "node_id": "ES03_02",
-        "attribute": "epithelial_pattern"
-      },
-      {
-        "node_id": "ES03_03",
-        "attribute": "invasion"
-      },
-      {
-        "node_id": "ES03_04",
-        "attribute": "nuclear_atypia"
-      },
-      {
-        "node_id": "ES03_05",
-        "attribute": "invasion_layer"
-      }
-    ],
-    "case_count": 0
-  },
-  {
-    "route_id": "ES_unresolved",
-    "label": "Unresolved / other esophageal diagnosis",
-    "steps": [
-      {
-        "node_id": "ES04_01",
-        "attribute": "tumor_architecture"
-      },
-      {
-        "node_id": "ES04_02",
-        "attribute": "glandular_formation"
-      },
-      {
-        "node_id": "ES04_03",
-        "attribute": "keratinization"
-      },
-      {
-        "node_id": "ES04_04",
-        "attribute": "nuclear_atypia"
-      },
-      {
-        "node_id": "ES04_05",
-        "attribute": "invasion_layer"
-      },
-      {
-        "node_id": "ES04_06",
-        "attribute": "submucosal_interface",
-        "when": {
+      ]
+    },
+    {
+      "group_id": "ES_unresolved",
+      "label": "Unresolved / other esophageal diagnosis",
+      "root_answers": [
+        "Mixed or poorly differentiated growth",
+        "Other assessable architecture",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "steps": [
+        {
+          "node_id": "ES04_02",
+          "question": "Are malignant glandular lumina visible?",
+          "attribute": "glandular_formation",
+          "magnification": "20x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "ES04_03",
+            "Absent": "ES04_03",
+            "Indeterminate": "ES04_03",
+            "Not assessable": "ES04_03"
+          }
+        },
+        {
+          "node_id": "ES04_03",
+          "question": "Is keratinization visible?",
+          "attribute": "keratinization",
+          "magnification": "20x–40x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "ES04_04",
+            "Absent": "ES04_04",
+            "Indeterminate": "ES04_04",
+            "Not assessable": "ES04_04"
+          }
+        },
+        {
+          "node_id": "ES04_04",
+          "question": "What is the degree of nuclear atypia?",
+          "attribute": "nuclear_atypia",
+          "magnification": "40x",
+          "answer_options": [
+            "Mild",
+            "Moderate",
+            "Marked",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Mild": "ES04_05",
+            "Moderate": "ES04_05",
+            "Marked": "ES04_05",
+            "Indeterminate": "ES04_05",
+            "Not assessable": "ES04_05"
+          }
+        },
+        {
           "node_id": "ES04_05",
-          "answer": "Submucosa"
+          "question": "What is the deepest involved wall layer visible on this slide?",
+          "attribute": "invasion_layer",
+          "magnification": "5x–10x",
+          "answer_options": [
+            "Epithelium only",
+            "Lamina propria or muscularis mucosae",
+            "Submucosa",
+            "Muscularis propria",
+            "Adventitia",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Epithelium only": "ES04_08",
+            "Lamina propria or muscularis mucosae": "ES04_08",
+            "Submucosa": "ES04_06",
+            "Muscularis propria": "ES04_07",
+            "Adventitia": "ES04_08",
+            "Indeterminate": "ES04_08",
+            "Not assessable": "ES04_08"
+          }
+        },
+        {
+          "node_id": "ES04_06",
+          "question": "Is the involved submucosal interface clearly represented?",
+          "attribute": "submucosal_interface",
+          "magnification": "5x–10x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "ES04_08",
+            "Absent": "ES04_08",
+            "Indeterminate": "ES04_08",
+            "Not assessable": "ES04_08"
+          },
+          "when": {
+            "node_id": "ES04_05",
+            "answer": "Submucosa"
+          }
+        },
+        {
+          "node_id": "ES04_07",
+          "question": "Are tumor cells interspersed between muscularis propria bundles?",
+          "attribute": "muscle_infiltration",
+          "magnification": "10x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "ES04_08",
+            "Absent": "ES04_08",
+            "Indeterminate": "ES04_08",
+            "Not assessable": "ES04_08"
+          },
+          "when": {
+            "node_id": "ES04_05",
+            "answer": "Muscularis propria"
+          }
+        },
+        {
+          "node_id": "ES04_08",
+          "question": "Is perineural invasion visible?",
+          "attribute": "perineural_invasion",
+          "magnification": "20x–40x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "ES04_09",
+            "Absent": "ES04_09",
+            "Indeterminate": "ES04_09",
+            "Not assessable": "ES04_09"
+          }
+        },
+        {
+          "node_id": "ES04_09",
+          "question": "Is lymphovascular invasion visible?",
+          "attribute": "lymphovascular_invasion",
+          "magnification": "20x–40x",
+          "answer_options": [
+            "Present",
+            "Absent",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Present": "ES04_10",
+            "Absent": "ES04_10",
+            "Indeterminate": "ES04_10",
+            "Not assessable": "ES04_10"
+          }
+        },
+        {
+          "node_id": "ES04_10",
+          "question": "What is the morphology-based differentiation category, if applicable?",
+          "attribute": "differentiation",
+          "magnification": "multi-scale",
+          "answer_options": [
+            "Well differentiated",
+            "Moderately differentiated",
+            "Poorly differentiated",
+            "Indeterminate",
+            "Not assessable"
+          ],
+          "next_question": {
+            "Well differentiated": "ES_REVIEW_UNRESOLVED",
+            "Moderately differentiated": "ES_REVIEW_UNRESOLVED",
+            "Poorly differentiated": "ES_REVIEW_UNRESOLVED",
+            "Indeterminate": "ES_REVIEW_UNRESOLVED",
+            "Not assessable": "ES_REVIEW_UNRESOLVED"
+          }
+        },
+        {
+          "node_id": "ES_REVIEW_UNRESOLVED",
+          "question": "Which provisional morphology-based conclusion is supported by the recorded H&E observations?",
+          "attribute": "evidence_synthesis",
+          "magnification": "multi-scale",
+          "answer_options": [
+            "Poorly differentiated carcinoma, lineage unresolved",
+            "Other morphology / additional work-up required",
+            "Indeterminate / insufficient morphological evidence"
+          ],
+          "next_question": {
+            "Poorly differentiated carcinoma, lineage unresolved": "DX_ES_poorly",
+            "Other morphology / additional work-up required": "DX_ES_other",
+            "Indeterminate / insufficient morphological evidence": "DX_ES_indeterminate"
+          },
+          "answer_guards": {
+            "Poorly differentiated carcinoma, lineage unresolved": {
+              "all": [
+                {
+                  "node_id": "ES_ROOT",
+                  "answers": [
+                    "Mixed or poorly differentiated growth"
+                  ]
+                },
+                {
+                  "node_id": "ES04_02",
+                  "answers": [
+                    "Absent"
+                  ]
+                },
+                {
+                  "node_id": "ES04_03",
+                  "answers": [
+                    "Absent"
+                  ]
+                },
+                {
+                  "node_id": "ES04_04",
+                  "answers": [
+                    "Marked"
+                  ]
+                },
+                {
+                  "node_id": "ES04_05",
+                  "answers": [
+                    "Lamina propria or muscularis mucosae",
+                    "Submucosa",
+                    "Muscularis propria",
+                    "Adventitia"
+                  ]
+                }
+              ]
+            }
+          }
         }
-      },
-      {
-        "node_id": "ES04_07",
-        "attribute": "muscle_infiltration",
-        "when": {
-          "node_id": "ES04_05",
-          "answer": "Muscularis propria"
-        }
-      },
-      {
-        "node_id": "ES04_08",
-        "attribute": "perineural_invasion"
-      },
-      {
-        "node_id": "ES04_09",
-        "attribute": "lymphovascular_invasion"
-      },
-      {
-        "node_id": "ES04_10",
-        "attribute": "differentiation"
-      }
-    ],
-    "case_count": 42
-  }
-]
+      ]
+    }
+  ],
+  "terminals": [
+    {
+      "node_id": "DX_ES_adeno",
+      "role": "terminal",
+      "diagnosis_id": "ES_adeno",
+      "label": "Adenocarcinoma morphology",
+      "provisional": true
+    },
+    {
+      "node_id": "DX_ES_other",
+      "role": "terminal",
+      "diagnosis_id": "ES_other",
+      "label": "Other morphology / additional work-up required",
+      "provisional": true
+    },
+    {
+      "node_id": "DX_ES_indeterminate",
+      "role": "terminal",
+      "diagnosis_id": "ES_indeterminate",
+      "label": "Indeterminate / insufficient morphological evidence",
+      "provisional": true
+    },
+    {
+      "node_id": "DX_ES_squamous",
+      "role": "terminal",
+      "diagnosis_id": "ES_squamous",
+      "label": "Squamous cell carcinoma morphology",
+      "provisional": true
+    },
+    {
+      "node_id": "DX_ES_in_situ",
+      "role": "terminal",
+      "diagnosis_id": "ES_in_situ",
+      "label": "Intraepithelial neoplasia morphology",
+      "provisional": true
+    },
+    {
+      "node_id": "DX_ES_poorly",
+      "role": "terminal",
+      "diagnosis_id": "ES_poorly",
+      "label": "Poorly differentiated carcinoma, lineage unresolved",
+      "provisional": true
+    }
+  ],
+  "report_routes": [
+    {
+      "route_id": "ES_adeno",
+      "label": "Adenocarcinoma",
+      "case_count": 36,
+      "source_nodes": [
+        "ES01_01",
+        "ES01_02",
+        "ES01_03",
+        "ES01_04",
+        "ES01_05",
+        "ES01_06",
+        "ES01_07",
+        "ES01_08",
+        "ES01_09",
+        "ES01_10"
+      ],
+      "graph_nodes": [
+        "ES_ROOT",
+        "ES01_02",
+        "ES01_03",
+        "ES01_04",
+        "ES01_05",
+        "ES01_06",
+        "ES01_07",
+        "ES01_08",
+        "ES01_09",
+        "ES01_10"
+      ]
+    },
+    {
+      "route_id": "ES_squamous",
+      "label": "Squamous cell carcinoma",
+      "case_count": 34,
+      "source_nodes": [
+        "ES02_01",
+        "ES02_02",
+        "ES02_03",
+        "ES02_04",
+        "ES02_05",
+        "ES02_06",
+        "ES02_07",
+        "ES02_08",
+        "ES02_09",
+        "ES02_10",
+        "ES02_11"
+      ],
+      "graph_nodes": [
+        "ES_ROOT",
+        "ES02_02",
+        "ES02_03",
+        "ES02_04",
+        "ES02_05",
+        "ES02_06",
+        "ES02_07",
+        "ES02_08",
+        "ES02_09",
+        "ES02_10",
+        "ES02_11"
+      ]
+    },
+    {
+      "route_id": "ES_in_situ",
+      "label": "Intraepithelial neoplasia / in situ carcinoma",
+      "case_count": 0,
+      "source_nodes": [
+        "ES03_01",
+        "ES03_02",
+        "ES03_03",
+        "ES03_04",
+        "ES03_05"
+      ],
+      "graph_nodes": [
+        "ES_ROOT",
+        "ES03_02",
+        "ES03_03",
+        "ES03_04",
+        "ES03_05"
+      ]
+    },
+    {
+      "route_id": "ES_unresolved",
+      "label": "Unresolved / other esophageal diagnosis",
+      "case_count": 42,
+      "source_nodes": [
+        "ES04_01",
+        "ES04_02",
+        "ES04_03",
+        "ES04_04",
+        "ES04_05",
+        "ES04_06",
+        "ES04_07",
+        "ES04_08",
+        "ES04_09",
+        "ES04_10"
+      ],
+      "graph_nodes": [
+        "ES_ROOT",
+        "ES04_02",
+        "ES04_03",
+        "ES04_04",
+        "ES04_05",
+        "ES04_06",
+        "ES04_07",
+        "ES04_08",
+        "ES04_09",
+        "ES04_10"
+      ]
+    }
+  ]
+}

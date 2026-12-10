@@ -4,18 +4,21 @@
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_unresolved",
       "status": "unresolved_diagnosis",
       "evidence": []
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-IG-A5S3-01Z-00-DX1.2410F826-855B-41CD-ADC1-25BECB2A801C",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_squamous",
       "status": "report_candidate",
@@ -48,6 +51,47 @@
           }
         ]
       }
+    },
+    "graph_evidence": {
+      "ES01_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Moderately differentiated",
+            "start": 253,
+            "end": 296
+          }
+        ]
+      },
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Moderately differentiated",
+            "start": 253,
+            "end": 296
+          }
+        ]
+      },
+      "ES04_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Moderately differentiated",
+            "start": 253,
+            "end": 296
+          }
+        ]
+      }
     }
   },
   {
@@ -55,6 +99,7 @@
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_squamous",
       "status": "report_candidate",
@@ -87,6 +132,47 @@
           }
         ]
       }
+    },
+    "graph_evidence": {
+      "ES01_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Moderately differentiated",
+            "start": 167,
+            "end": 210
+          }
+        ]
+      },
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Moderately differentiated",
+            "start": 167,
+            "end": 210
+          }
+        ]
+      },
+      "ES04_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Moderately differentiated",
+            "start": 167,
+            "end": 210
+          }
+        ]
+      }
     }
   },
   {
@@ -94,18 +180,21 @@
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_unresolved",
       "status": "unresolved_diagnosis",
       "evidence": []
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-2H-A9GL-01Z-00-DX1.8560DF40-122E-4E7F-B2B8-C77769F88ECC",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_adeno",
       "status": "report_candidate",
@@ -124,13 +213,15 @@
         }
       ]
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-2H-A9GO-01Z-00-DX1.A3AEE5BB-3825-49B4-8F7B-B2CB9015515A",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_adeno",
       "status": "report_candidate",
@@ -149,13 +240,15 @@
         }
       ]
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-S8-A6BW-01Z-00-DX1.3DD9D2C3-73C9-4B9C-9491-5A438A9DE2C0",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_squamous",
       "status": "report_candidate",
@@ -214,6 +307,138 @@
           }
         ]
       }
+    },
+    "graph_evidence": {
+      "ES01_05": {
+        "status": "report_supported",
+        "answer": "Muscularis propria",
+        "evidence": [
+          {
+            "answer": "Muscularis propria",
+            "source": "explicit_report",
+            "text": "Tumor invades into the muscularis propria",
+            "start": 896,
+            "end": 937
+          }
+        ]
+      },
+      "ES01_08": {
+        "status": "report_supported",
+        "answer": "Absent",
+        "evidence": [
+          {
+            "answer": "Absent",
+            "source": "explicit_report",
+            "text": "Perineural invasion: Not identified",
+            "start": 1349,
+            "end": 1384
+          }
+        ]
+      },
+      "ES01_10": {
+        "status": "report_supported",
+        "answer": "Well differentiated",
+        "evidence": [
+          {
+            "answer": "Well differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Well differentiated",
+            "start": 828,
+            "end": 865
+          }
+        ]
+      },
+      "ES02_06": {
+        "status": "report_supported",
+        "answer": "Muscularis propria",
+        "evidence": [
+          {
+            "answer": "Muscularis propria",
+            "source": "explicit_report",
+            "text": "Tumor invades into the muscularis propria",
+            "start": 896,
+            "end": 937
+          }
+        ]
+      },
+      "ES02_09": {
+        "status": "report_supported",
+        "answer": "Absent",
+        "evidence": [
+          {
+            "answer": "Absent",
+            "source": "explicit_report",
+            "text": "Perineural invasion: Not identified",
+            "start": 1349,
+            "end": 1384
+          }
+        ]
+      },
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Well differentiated",
+        "evidence": [
+          {
+            "answer": "Well differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Well differentiated",
+            "start": 828,
+            "end": 865
+          }
+        ]
+      },
+      "ES03_05": {
+        "status": "report_supported",
+        "answer": "Muscularis propria",
+        "evidence": [
+          {
+            "answer": "Muscularis propria",
+            "source": "explicit_report",
+            "text": "Tumor invades into the muscularis propria",
+            "start": 896,
+            "end": 937
+          }
+        ]
+      },
+      "ES04_05": {
+        "status": "report_supported",
+        "answer": "Muscularis propria",
+        "evidence": [
+          {
+            "answer": "Muscularis propria",
+            "source": "explicit_report",
+            "text": "Tumor invades into the muscularis propria",
+            "start": 896,
+            "end": 937
+          }
+        ]
+      },
+      "ES04_08": {
+        "status": "report_supported",
+        "answer": "Absent",
+        "evidence": [
+          {
+            "answer": "Absent",
+            "source": "explicit_report",
+            "text": "Perineural invasion: Not identified",
+            "start": 1349,
+            "end": 1384
+          }
+        ]
+      },
+      "ES04_10": {
+        "status": "report_supported",
+        "answer": "Well differentiated",
+        "evidence": [
+          {
+            "answer": "Well differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Well differentiated",
+            "start": 828,
+            "end": 865
+          }
+        ]
+      }
     }
   },
   {
@@ -221,6 +446,7 @@
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_adeno",
       "status": "report_candidate",
@@ -299,6 +525,198 @@
           }
         ]
       }
+    },
+    "graph_evidence": {
+      "ES01_05": {
+        "status": "report_supported",
+        "answer": "Adventitia",
+        "evidence": [
+          {
+            "answer": "Adventitia",
+            "source": "explicit_report",
+            "text": "Tumor invades adventitia",
+            "start": 2869,
+            "end": 2893
+          }
+        ]
+      },
+      "ES01_08": {
+        "status": "report_supported",
+        "answer": "Present",
+        "evidence": [
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "Perineural Invasion: Present",
+            "start": 2781,
+            "end": 2809
+          }
+        ]
+      },
+      "ES01_09": {
+        "status": "report_supported",
+        "answer": "Present",
+        "evidence": [
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "lymphovascular invasion are present",
+            "start": 851,
+            "end": 886
+          },
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "Lymphovascular Invasion: Present",
+            "start": 2747,
+            "end": 2779
+          }
+        ]
+      },
+      "ES01_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic Grade: G2: Moderately differentiated",
+            "start": 2255,
+            "end": 2302
+          }
+        ]
+      },
+      "ES02_06": {
+        "status": "report_supported",
+        "answer": "Adventitia",
+        "evidence": [
+          {
+            "answer": "Adventitia",
+            "source": "explicit_report",
+            "text": "Tumor invades adventitia",
+            "start": 2869,
+            "end": 2893
+          }
+        ]
+      },
+      "ES02_09": {
+        "status": "report_supported",
+        "answer": "Present",
+        "evidence": [
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "Perineural Invasion: Present",
+            "start": 2781,
+            "end": 2809
+          }
+        ]
+      },
+      "ES02_10": {
+        "status": "report_supported",
+        "answer": "Present",
+        "evidence": [
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "lymphovascular invasion are present",
+            "start": 851,
+            "end": 886
+          },
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "Lymphovascular Invasion: Present",
+            "start": 2747,
+            "end": 2779
+          }
+        ]
+      },
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic Grade: G2: Moderately differentiated",
+            "start": 2255,
+            "end": 2302
+          }
+        ]
+      },
+      "ES03_05": {
+        "status": "report_supported",
+        "answer": "Adventitia",
+        "evidence": [
+          {
+            "answer": "Adventitia",
+            "source": "explicit_report",
+            "text": "Tumor invades adventitia",
+            "start": 2869,
+            "end": 2893
+          }
+        ]
+      },
+      "ES04_05": {
+        "status": "report_supported",
+        "answer": "Adventitia",
+        "evidence": [
+          {
+            "answer": "Adventitia",
+            "source": "explicit_report",
+            "text": "Tumor invades adventitia",
+            "start": 2869,
+            "end": 2893
+          }
+        ]
+      },
+      "ES04_08": {
+        "status": "report_supported",
+        "answer": "Present",
+        "evidence": [
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "Perineural Invasion: Present",
+            "start": 2781,
+            "end": 2809
+          }
+        ]
+      },
+      "ES04_09": {
+        "status": "report_supported",
+        "answer": "Present",
+        "evidence": [
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "lymphovascular invasion are present",
+            "start": 851,
+            "end": 886
+          },
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "Lymphovascular Invasion: Present",
+            "start": 2747,
+            "end": 2779
+          }
+        ]
+      },
+      "ES04_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic Grade: G2: Moderately differentiated",
+            "start": 2255,
+            "end": 2302
+          }
+        ]
+      }
     }
   },
   {
@@ -306,6 +724,7 @@
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_adeno",
       "status": "report_candidate",
@@ -340,13 +759,15 @@
         }
       ]
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-Q9-A6FU-01Z-00-DX1.26F7FAF0-D839-42B9-BE7A-6B16008A1AE5",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_squamous",
       "status": "report_candidate",
@@ -425,6 +846,198 @@
           }
         ]
       }
+    },
+    "graph_evidence": {
+      "ES01_05": {
+        "status": "report_supported",
+        "answer": "Adventitia",
+        "evidence": [
+          {
+            "answer": "Adventitia",
+            "source": "explicit_report",
+            "text": "Tumor invades adventitia",
+            "start": 3145,
+            "end": 3169
+          }
+        ]
+      },
+      "ES01_08": {
+        "status": "report_supported",
+        "answer": "Present",
+        "evidence": [
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "PERINEURAL INVASION ARE PRESENT",
+            "start": 1258,
+            "end": 1289
+          },
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "Perineural Invasion: Present",
+            "start": 3057,
+            "end": 3085
+          }
+        ]
+      },
+      "ES01_09": {
+        "status": "report_supported",
+        "answer": "Present",
+        "evidence": [
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "Lymphovascular Invasion: Present",
+            "start": 2719,
+            "end": 2751
+          }
+        ]
+      },
+      "ES01_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic Grade: G2: Moderately differentiated",
+            "start": 2235,
+            "end": 2282
+          }
+        ]
+      },
+      "ES02_06": {
+        "status": "report_supported",
+        "answer": "Adventitia",
+        "evidence": [
+          {
+            "answer": "Adventitia",
+            "source": "explicit_report",
+            "text": "Tumor invades adventitia",
+            "start": 3145,
+            "end": 3169
+          }
+        ]
+      },
+      "ES02_09": {
+        "status": "report_supported",
+        "answer": "Present",
+        "evidence": [
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "PERINEURAL INVASION ARE PRESENT",
+            "start": 1258,
+            "end": 1289
+          },
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "Perineural Invasion: Present",
+            "start": 3057,
+            "end": 3085
+          }
+        ]
+      },
+      "ES02_10": {
+        "status": "report_supported",
+        "answer": "Present",
+        "evidence": [
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "Lymphovascular Invasion: Present",
+            "start": 2719,
+            "end": 2751
+          }
+        ]
+      },
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic Grade: G2: Moderately differentiated",
+            "start": 2235,
+            "end": 2282
+          }
+        ]
+      },
+      "ES03_05": {
+        "status": "report_supported",
+        "answer": "Adventitia",
+        "evidence": [
+          {
+            "answer": "Adventitia",
+            "source": "explicit_report",
+            "text": "Tumor invades adventitia",
+            "start": 3145,
+            "end": 3169
+          }
+        ]
+      },
+      "ES04_05": {
+        "status": "report_supported",
+        "answer": "Adventitia",
+        "evidence": [
+          {
+            "answer": "Adventitia",
+            "source": "explicit_report",
+            "text": "Tumor invades adventitia",
+            "start": 3145,
+            "end": 3169
+          }
+        ]
+      },
+      "ES04_08": {
+        "status": "report_supported",
+        "answer": "Present",
+        "evidence": [
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "PERINEURAL INVASION ARE PRESENT",
+            "start": 1258,
+            "end": 1289
+          },
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "Perineural Invasion: Present",
+            "start": 3057,
+            "end": 3085
+          }
+        ]
+      },
+      "ES04_09": {
+        "status": "report_supported",
+        "answer": "Present",
+        "evidence": [
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "Lymphovascular Invasion: Present",
+            "start": 2719,
+            "end": 2751
+          }
+        ]
+      },
+      "ES04_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic Grade: G2: Moderately differentiated",
+            "start": 2235,
+            "end": 2282
+          }
+        ]
+      }
     }
   },
   {
@@ -432,6 +1045,7 @@
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_squamous",
       "status": "report_candidate",
@@ -477,6 +1091,99 @@
           }
         ]
       }
+    },
+    "graph_evidence": {
+      "ES01_05": {
+        "status": "report_supported",
+        "answer": "Adventitia",
+        "evidence": [
+          {
+            "answer": "Adventitia",
+            "source": "explicit_report",
+            "text": "Tumor invades adventitia",
+            "start": 1276,
+            "end": 1300
+          }
+        ]
+      },
+      "ES01_10": {
+        "status": "report_supported",
+        "answer": "Well differentiated",
+        "evidence": [
+          {
+            "answer": "Well differentiated",
+            "source": "explicit_report",
+            "text": "Histologic Grade: G1 - Well differentiated",
+            "start": 1198,
+            "end": 1240
+          }
+        ]
+      },
+      "ES02_06": {
+        "status": "report_supported",
+        "answer": "Adventitia",
+        "evidence": [
+          {
+            "answer": "Adventitia",
+            "source": "explicit_report",
+            "text": "Tumor invades adventitia",
+            "start": 1276,
+            "end": 1300
+          }
+        ]
+      },
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Well differentiated",
+        "evidence": [
+          {
+            "answer": "Well differentiated",
+            "source": "explicit_report",
+            "text": "Histologic Grade: G1 - Well differentiated",
+            "start": 1198,
+            "end": 1240
+          }
+        ]
+      },
+      "ES03_05": {
+        "status": "report_supported",
+        "answer": "Adventitia",
+        "evidence": [
+          {
+            "answer": "Adventitia",
+            "source": "explicit_report",
+            "text": "Tumor invades adventitia",
+            "start": 1276,
+            "end": 1300
+          }
+        ]
+      },
+      "ES04_05": {
+        "status": "report_supported",
+        "answer": "Adventitia",
+        "evidence": [
+          {
+            "answer": "Adventitia",
+            "source": "explicit_report",
+            "text": "Tumor invades adventitia",
+            "start": 1276,
+            "end": 1300
+          }
+        ]
+      },
+      "ES04_10": {
+        "status": "report_supported",
+        "answer": "Well differentiated",
+        "evidence": [
+          {
+            "answer": "Well differentiated",
+            "source": "explicit_report",
+            "text": "Histologic Grade: G1 - Well differentiated",
+            "start": 1198,
+            "end": 1240
+          }
+        ]
+      }
     }
   },
   {
@@ -484,30 +1191,35 @@
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_unresolved",
       "status": "unresolved_diagnosis",
       "evidence": []
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-L5-A4OM-01Z-00-DX1.09D4AD58-654C-495D-BD03-4973977E50EE",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_unresolved",
       "status": "unresolved_diagnosis",
       "evidence": []
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-JY-A93E-01Z-00-DX1.ECCA983B-C9EE-4074-A288-A35129C0E0EB",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_adeno",
       "status": "report_candidate",
@@ -526,25 +1238,29 @@
         }
       ]
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-L5-A4OG-01Z-00-DX1.3C731688-D9DA-4F83-97E9-F59D00CAE280",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_unresolved",
       "status": "unresolved_diagnosis",
       "evidence": []
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-IG-A625-01Z-00-DX1.48DC96DA-6573-4AA3-898A-44B8B55C7451",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_squamous",
       "status": "report_candidate",
@@ -590,6 +1306,86 @@
           }
         ]
       }
+    },
+    "graph_evidence": {
+      "ES01_09": {
+        "status": "report_supported",
+        "answer": "Present",
+        "evidence": [
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "Lymphatic invasion: Present",
+            "start": 1017,
+            "end": 1044
+          }
+        ]
+      },
+      "ES01_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Moderately differentiated",
+            "start": 892,
+            "end": 935
+          }
+        ]
+      },
+      "ES02_10": {
+        "status": "report_supported",
+        "answer": "Present",
+        "evidence": [
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "Lymphatic invasion: Present",
+            "start": 1017,
+            "end": 1044
+          }
+        ]
+      },
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Moderately differentiated",
+            "start": 892,
+            "end": 935
+          }
+        ]
+      },
+      "ES04_09": {
+        "status": "report_supported",
+        "answer": "Present",
+        "evidence": [
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "Lymphatic invasion: Present",
+            "start": 1017,
+            "end": 1044
+          }
+        ]
+      },
+      "ES04_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Moderately differentiated",
+            "start": 892,
+            "end": 935
+          }
+        ]
+      }
     }
   },
   {
@@ -597,6 +1393,7 @@
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_adeno",
       "status": "report_candidate",
@@ -615,13 +1412,15 @@
         }
       ]
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-Z6-A9VB-01Z-00-DX1.D35A32ED-DFEE-4070-9542-F91726BDB6A2",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_squamous",
       "status": "report_candidate",
@@ -640,13 +1439,15 @@
         }
       ]
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-2H-A9GI-01Z-00-DX1.02AA1DD3-2082-4B82-B396-957A127D8278",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_adeno",
       "status": "report_candidate",
@@ -665,25 +1466,29 @@
         }
       ]
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-VR-A8Q7-01Z-00-DX1.A85EC6C9-A5F4-4497-BFA0-9FE10A0E9A37",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_unresolved",
       "status": "unresolved_diagnosis",
       "evidence": []
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-Z6-A8JD-01Z-00-DX1.6BB5BC5F-B96F-4548-96E8-84891F36B0B3",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_squamous",
       "status": "report_candidate",
@@ -702,25 +1507,29 @@
         }
       ]
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-L5-A43E-01Z-00-DX1.03B10F6C-C211-4357-941C-6414D0DA5335",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_unresolved",
       "status": "unresolved_diagnosis",
       "evidence": []
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-R6-A8W5-01Z-00-DX1.DD3F48D7-3C8E-4468-BB2F-797F2F0FCB7B",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_adeno",
       "status": "report_candidate",
@@ -739,13 +1548,15 @@
         }
       ]
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-JY-A6FE-01Z-00-DX1.BB3951AD-AA8D-4B2A-86E5-E0C4AA90E7AC",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_squamous",
       "status": "report_candidate",
@@ -791,6 +1602,99 @@
           }
         ]
       }
+    },
+    "graph_evidence": {
+      "ES01_05": {
+        "status": "report_supported",
+        "answer": "Adventitia",
+        "evidence": [
+          {
+            "answer": "Adventitia",
+            "source": "explicit_report",
+            "text": "Tumor invades adventitia",
+            "start": 1342,
+            "end": 1366
+          }
+        ]
+      },
+      "ES01_10": {
+        "status": "report_supported",
+        "answer": "Poorly differentiated",
+        "evidence": [
+          {
+            "answer": "Poorly differentiated",
+            "source": "explicit_report",
+            "text": "Histologic Grade: G3: Poorly differentiated",
+            "start": 1265,
+            "end": 1308
+          }
+        ]
+      },
+      "ES02_06": {
+        "status": "report_supported",
+        "answer": "Adventitia",
+        "evidence": [
+          {
+            "answer": "Adventitia",
+            "source": "explicit_report",
+            "text": "Tumor invades adventitia",
+            "start": 1342,
+            "end": 1366
+          }
+        ]
+      },
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Poorly differentiated",
+        "evidence": [
+          {
+            "answer": "Poorly differentiated",
+            "source": "explicit_report",
+            "text": "Histologic Grade: G3: Poorly differentiated",
+            "start": 1265,
+            "end": 1308
+          }
+        ]
+      },
+      "ES03_05": {
+        "status": "report_supported",
+        "answer": "Adventitia",
+        "evidence": [
+          {
+            "answer": "Adventitia",
+            "source": "explicit_report",
+            "text": "Tumor invades adventitia",
+            "start": 1342,
+            "end": 1366
+          }
+        ]
+      },
+      "ES04_05": {
+        "status": "report_supported",
+        "answer": "Adventitia",
+        "evidence": [
+          {
+            "answer": "Adventitia",
+            "source": "explicit_report",
+            "text": "Tumor invades adventitia",
+            "start": 1342,
+            "end": 1366
+          }
+        ]
+      },
+      "ES04_10": {
+        "status": "report_supported",
+        "answer": "Poorly differentiated",
+        "evidence": [
+          {
+            "answer": "Poorly differentiated",
+            "source": "explicit_report",
+            "text": "Histologic Grade: G3: Poorly differentiated",
+            "start": 1265,
+            "end": 1308
+          }
+        ]
+      }
     }
   },
   {
@@ -798,6 +1702,7 @@
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_unresolved",
       "status": "conflicting_diagnoses",
@@ -825,13 +1730,15 @@
         }
       ]
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-VR-A8ER-01Z-00-DX1.E0C2826D-B269-4F75-B6CF-CAEA9D1D8F38",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_squamous",
       "status": "report_candidate",
@@ -890,6 +1797,125 @@
           }
         ]
       }
+    },
+    "graph_evidence": {
+      "ES01_08": {
+        "status": "report_supported",
+        "answer": "Absent",
+        "evidence": [
+          {
+            "answer": "Absent",
+            "source": "explicit_report",
+            "text": "Perineural invasion: Not identified",
+            "start": 448,
+            "end": 483
+          }
+        ]
+      },
+      "ES01_09": {
+        "status": "report_supported",
+        "answer": "Absent",
+        "evidence": [
+          {
+            "answer": "Absent",
+            "source": "explicit_report",
+            "text": "Lymphovascular invasion: Not identified",
+            "start": 407,
+            "end": 446
+          }
+        ]
+      },
+      "ES01_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: G2 moderately differentiated",
+            "start": 261,
+            "end": 307
+          }
+        ]
+      },
+      "ES02_09": {
+        "status": "report_supported",
+        "answer": "Absent",
+        "evidence": [
+          {
+            "answer": "Absent",
+            "source": "explicit_report",
+            "text": "Perineural invasion: Not identified",
+            "start": 448,
+            "end": 483
+          }
+        ]
+      },
+      "ES02_10": {
+        "status": "report_supported",
+        "answer": "Absent",
+        "evidence": [
+          {
+            "answer": "Absent",
+            "source": "explicit_report",
+            "text": "Lymphovascular invasion: Not identified",
+            "start": 407,
+            "end": 446
+          }
+        ]
+      },
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: G2 moderately differentiated",
+            "start": 261,
+            "end": 307
+          }
+        ]
+      },
+      "ES04_08": {
+        "status": "report_supported",
+        "answer": "Absent",
+        "evidence": [
+          {
+            "answer": "Absent",
+            "source": "explicit_report",
+            "text": "Perineural invasion: Not identified",
+            "start": 448,
+            "end": 483
+          }
+        ]
+      },
+      "ES04_09": {
+        "status": "report_supported",
+        "answer": "Absent",
+        "evidence": [
+          {
+            "answer": "Absent",
+            "source": "explicit_report",
+            "text": "Lymphovascular invasion: Not identified",
+            "start": 407,
+            "end": 446
+          }
+        ]
+      },
+      "ES04_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: G2 moderately differentiated",
+            "start": 261,
+            "end": 307
+          }
+        ]
+      }
     }
   },
   {
@@ -897,6 +1923,7 @@
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_adeno",
       "status": "report_candidate",
@@ -915,13 +1942,15 @@
         }
       ]
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-JY-A6FH-01Z-00-DX1.4065B89C-528B-4D3A-BBE1-81DFE5BD1F4C",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_adeno",
       "status": "report_candidate",
@@ -981,6 +2010,155 @@
           }
         ]
       }
+    },
+    "graph_evidence": {
+      "ES01_05": {
+        "status": "report_supported",
+        "answer": "Muscularis propria",
+        "evidence": [
+          {
+            "answer": "Muscularis propria",
+            "source": "explicit_report",
+            "text": "tumor invades muscularis propria",
+            "start": 1577,
+            "end": 1609
+          },
+          {
+            "answer": "Muscularis propria",
+            "source": "explicit_report",
+            "text": "Tumor invades muscularis propria",
+            "start": 2945,
+            "end": 2977
+          },
+          {
+            "answer": "Muscularis propria",
+            "source": "explicit_report",
+            "text": "Tumor invades muscularis propria",
+            "start": 3499,
+            "end": 3531
+          }
+        ]
+      },
+      "ES01_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic Grade: G2: Moderately differentiated",
+            "start": 2867,
+            "end": 2914
+          }
+        ]
+      },
+      "ES02_06": {
+        "status": "report_supported",
+        "answer": "Muscularis propria",
+        "evidence": [
+          {
+            "answer": "Muscularis propria",
+            "source": "explicit_report",
+            "text": "tumor invades muscularis propria",
+            "start": 1577,
+            "end": 1609
+          },
+          {
+            "answer": "Muscularis propria",
+            "source": "explicit_report",
+            "text": "Tumor invades muscularis propria",
+            "start": 2945,
+            "end": 2977
+          },
+          {
+            "answer": "Muscularis propria",
+            "source": "explicit_report",
+            "text": "Tumor invades muscularis propria",
+            "start": 3499,
+            "end": 3531
+          }
+        ]
+      },
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic Grade: G2: Moderately differentiated",
+            "start": 2867,
+            "end": 2914
+          }
+        ]
+      },
+      "ES03_05": {
+        "status": "report_supported",
+        "answer": "Muscularis propria",
+        "evidence": [
+          {
+            "answer": "Muscularis propria",
+            "source": "explicit_report",
+            "text": "tumor invades muscularis propria",
+            "start": 1577,
+            "end": 1609
+          },
+          {
+            "answer": "Muscularis propria",
+            "source": "explicit_report",
+            "text": "Tumor invades muscularis propria",
+            "start": 2945,
+            "end": 2977
+          },
+          {
+            "answer": "Muscularis propria",
+            "source": "explicit_report",
+            "text": "Tumor invades muscularis propria",
+            "start": 3499,
+            "end": 3531
+          }
+        ]
+      },
+      "ES04_05": {
+        "status": "report_supported",
+        "answer": "Muscularis propria",
+        "evidence": [
+          {
+            "answer": "Muscularis propria",
+            "source": "explicit_report",
+            "text": "tumor invades muscularis propria",
+            "start": 1577,
+            "end": 1609
+          },
+          {
+            "answer": "Muscularis propria",
+            "source": "explicit_report",
+            "text": "Tumor invades muscularis propria",
+            "start": 2945,
+            "end": 2977
+          },
+          {
+            "answer": "Muscularis propria",
+            "source": "explicit_report",
+            "text": "Tumor invades muscularis propria",
+            "start": 3499,
+            "end": 3531
+          }
+        ]
+      },
+      "ES04_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic Grade: G2: Moderately differentiated",
+            "start": 2867,
+            "end": 2914
+          }
+        ]
+      }
     }
   },
   {
@@ -988,18 +2166,21 @@
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_unresolved",
       "status": "unresolved_diagnosis",
       "evidence": []
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-IG-A3YA-01Z-00-DX1.C2A7B316-44E0-4CA3-B76A-241C61BFE492",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_squamous",
       "status": "report_candidate",
@@ -1032,6 +2213,47 @@
           }
         ]
       }
+    },
+    "graph_evidence": {
+      "ES01_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Moderately differentiated",
+            "start": 168,
+            "end": 211
+          }
+        ]
+      },
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Moderately differentiated",
+            "start": 168,
+            "end": 211
+          }
+        ]
+      },
+      "ES04_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Moderately differentiated",
+            "start": 168,
+            "end": 211
+          }
+        ]
+      }
     }
   },
   {
@@ -1039,6 +2261,7 @@
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_squamous",
       "status": "report_candidate",
@@ -1097,6 +2320,138 @@
           }
         ]
       }
+    },
+    "graph_evidence": {
+      "ES01_05": {
+        "status": "report_supported",
+        "answer": "Muscularis propria",
+        "evidence": [
+          {
+            "answer": "Muscularis propria",
+            "source": "explicit_report",
+            "text": "Tumor invades into muscularis propria",
+            "start": 315,
+            "end": 352
+          }
+        ]
+      },
+      "ES01_08": {
+        "status": "report_supported",
+        "answer": "Present",
+        "evidence": [
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "Perineural invasion: Present",
+            "start": 406,
+            "end": 434
+          }
+        ]
+      },
+      "ES01_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: G2 (moderately differentiated",
+            "start": 236,
+            "end": 283
+          }
+        ]
+      },
+      "ES02_06": {
+        "status": "report_supported",
+        "answer": "Muscularis propria",
+        "evidence": [
+          {
+            "answer": "Muscularis propria",
+            "source": "explicit_report",
+            "text": "Tumor invades into muscularis propria",
+            "start": 315,
+            "end": 352
+          }
+        ]
+      },
+      "ES02_09": {
+        "status": "report_supported",
+        "answer": "Present",
+        "evidence": [
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "Perineural invasion: Present",
+            "start": 406,
+            "end": 434
+          }
+        ]
+      },
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: G2 (moderately differentiated",
+            "start": 236,
+            "end": 283
+          }
+        ]
+      },
+      "ES03_05": {
+        "status": "report_supported",
+        "answer": "Muscularis propria",
+        "evidence": [
+          {
+            "answer": "Muscularis propria",
+            "source": "explicit_report",
+            "text": "Tumor invades into muscularis propria",
+            "start": 315,
+            "end": 352
+          }
+        ]
+      },
+      "ES04_05": {
+        "status": "report_supported",
+        "answer": "Muscularis propria",
+        "evidence": [
+          {
+            "answer": "Muscularis propria",
+            "source": "explicit_report",
+            "text": "Tumor invades into muscularis propria",
+            "start": 315,
+            "end": 352
+          }
+        ]
+      },
+      "ES04_08": {
+        "status": "report_supported",
+        "answer": "Present",
+        "evidence": [
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "Perineural invasion: Present",
+            "start": 406,
+            "end": 434
+          }
+        ]
+      },
+      "ES04_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: G2 (moderately differentiated",
+            "start": 236,
+            "end": 283
+          }
+        ]
+      }
     }
   },
   {
@@ -1104,30 +2459,35 @@
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_unresolved",
       "status": "unresolved_diagnosis",
       "evidence": []
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-VR-AA7B-01Z-00-DX1.2C59E44A-5691-4193-8970-774591B83CC9",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_unresolved",
       "status": "unresolved_diagnosis",
       "evidence": []
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-JY-A6FA-01Z-00-DX1.F23F28C7-5514-4696-8CA3-30CF367DFEB1",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_squamous",
       "status": "report_candidate",
@@ -1173,6 +2533,99 @@
           }
         ]
       }
+    },
+    "graph_evidence": {
+      "ES01_05": {
+        "status": "report_supported",
+        "answer": "Muscularis propria",
+        "evidence": [
+          {
+            "answer": "Muscularis propria",
+            "source": "explicit_report",
+            "text": "Tumor invades muscularis propria",
+            "start": 1060,
+            "end": 1092
+          }
+        ]
+      },
+      "ES01_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic Grade: G2: Moderately differentiated",
+            "start": 979,
+            "end": 1026
+          }
+        ]
+      },
+      "ES02_06": {
+        "status": "report_supported",
+        "answer": "Muscularis propria",
+        "evidence": [
+          {
+            "answer": "Muscularis propria",
+            "source": "explicit_report",
+            "text": "Tumor invades muscularis propria",
+            "start": 1060,
+            "end": 1092
+          }
+        ]
+      },
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic Grade: G2: Moderately differentiated",
+            "start": 979,
+            "end": 1026
+          }
+        ]
+      },
+      "ES03_05": {
+        "status": "report_supported",
+        "answer": "Muscularis propria",
+        "evidence": [
+          {
+            "answer": "Muscularis propria",
+            "source": "explicit_report",
+            "text": "Tumor invades muscularis propria",
+            "start": 1060,
+            "end": 1092
+          }
+        ]
+      },
+      "ES04_05": {
+        "status": "report_supported",
+        "answer": "Muscularis propria",
+        "evidence": [
+          {
+            "answer": "Muscularis propria",
+            "source": "explicit_report",
+            "text": "Tumor invades muscularis propria",
+            "start": 1060,
+            "end": 1092
+          }
+        ]
+      },
+      "ES04_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic Grade: G2: Moderately differentiated",
+            "start": 979,
+            "end": 1026
+          }
+        ]
+      }
     }
   },
   {
@@ -1180,6 +2633,7 @@
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_squamous",
       "status": "report_candidate",
@@ -1225,6 +2679,86 @@
           }
         ]
       }
+    },
+    "graph_evidence": {
+      "ES01_08": {
+        "status": "report_supported",
+        "answer": "Absent",
+        "evidence": [
+          {
+            "answer": "Absent",
+            "source": "explicit_report",
+            "text": "Perineural invasion not identified",
+            "start": 591,
+            "end": 625
+          }
+        ]
+      },
+      "ES01_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: G2 moderately differentiated",
+            "start": 385,
+            "end": 431
+          }
+        ]
+      },
+      "ES02_09": {
+        "status": "report_supported",
+        "answer": "Absent",
+        "evidence": [
+          {
+            "answer": "Absent",
+            "source": "explicit_report",
+            "text": "Perineural invasion not identified",
+            "start": 591,
+            "end": 625
+          }
+        ]
+      },
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: G2 moderately differentiated",
+            "start": 385,
+            "end": 431
+          }
+        ]
+      },
+      "ES04_08": {
+        "status": "report_supported",
+        "answer": "Absent",
+        "evidence": [
+          {
+            "answer": "Absent",
+            "source": "explicit_report",
+            "text": "Perineural invasion not identified",
+            "start": 591,
+            "end": 625
+          }
+        ]
+      },
+      "ES04_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: G2 moderately differentiated",
+            "start": 385,
+            "end": 431
+          }
+        ]
+      }
     }
   },
   {
@@ -1232,18 +2766,21 @@
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_unresolved",
       "status": "unresolved_diagnosis",
       "evidence": []
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-R6-A6Y2-01Z-00-DX1.9B1F1957-2C59-4D5A-BCE7-9FCBF1417B42",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_unresolved",
       "status": "conflicting_diagnoses",
@@ -1271,13 +2808,15 @@
         }
       ]
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-RE-A7BO-01Z-00-DX1.E6F76917-D416-420D-A3A7-A89576B22D01",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_unresolved",
       "status": "conflicting_diagnoses",
@@ -1305,25 +2844,29 @@
         }
       ]
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-L5-A4OS-01Z-00-DX1.DB97C677-73CB-49E9-8F0A-216EFFF364EC",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_unresolved",
       "status": "unresolved_diagnosis",
       "evidence": []
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-V5-AASW-01Z-00-DX1.9471B124-3BB5-4C98-9165-00F07164E099",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_adeno",
       "status": "report_candidate",
@@ -1350,37 +2893,43 @@
         }
       ]
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-L5-A4OT-01Z-00-DX1.23F2765D-7674-49EB-A932-5D63A0A2E551",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_unresolved",
       "status": "unresolved_diagnosis",
       "evidence": []
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-JY-A93F-01Z-00-DX1.8DCF766B-0B3F-4B4C-8FD3-8378BECD2C9C",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_unresolved",
       "status": "unresolved_diagnosis",
       "evidence": []
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-JY-A6F8-01Z-00-DX1.0AA9B993-9DFA-431D-9FA4-1EEDAB3CDA1C",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_unresolved",
       "status": "conflicting_diagnoses",
@@ -1408,25 +2957,29 @@
         }
       ]
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-L5-A4OU-01Z-00-DX1.104C7782-2C80-41ED-9E22-1628AA649A03",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_unresolved",
       "status": "unresolved_diagnosis",
       "evidence": []
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-2H-A9GF-01Z-00-DX1.FA1016AF-3FE3-45DC-A77B-F1ACC2B33B2A",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_adeno",
       "status": "report_candidate",
@@ -1445,13 +2998,15 @@
         }
       ]
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-JY-A939-01Z-00-DX1.BD1BA160-929F-442B-8080-71B2725A7ED1",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_adeno",
       "status": "report_candidate",
@@ -1470,13 +3025,15 @@
         }
       ]
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-R6-A6KZ-01Z-00-DX1.B886CFAB-E8D0-4FA5-AD76-70704B66A4E0",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_adeno",
       "status": "report_candidate",
@@ -1503,25 +3060,29 @@
         }
       ]
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-L5-A4OI-01Z-00-DX1.1F7F53B3-17E7-48D2-AF41-51694EEB14F7",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_unresolved",
       "status": "unresolved_diagnosis",
       "evidence": []
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-VR-A8EU-01Z-00-DX1.EB679D42-1505-4220-83BD-0D5B51F42EE6",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_squamous",
       "status": "report_candidate",
@@ -1580,6 +3141,125 @@
           }
         ]
       }
+    },
+    "graph_evidence": {
+      "ES01_08": {
+        "status": "report_supported",
+        "answer": "Absent",
+        "evidence": [
+          {
+            "answer": "Absent",
+            "source": "explicit_report",
+            "text": "Perineural invasion: Not identified",
+            "start": 377,
+            "end": 412
+          }
+        ]
+      },
+      "ES01_09": {
+        "status": "report_supported",
+        "answer": "Absent",
+        "evidence": [
+          {
+            "answer": "Absent",
+            "source": "explicit_report",
+            "text": "Lymphovascular invasion: Not identified",
+            "start": 336,
+            "end": 375
+          }
+        ]
+      },
+      "ES01_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: G2 (moderately differentiated",
+            "start": 220,
+            "end": 267
+          }
+        ]
+      },
+      "ES02_09": {
+        "status": "report_supported",
+        "answer": "Absent",
+        "evidence": [
+          {
+            "answer": "Absent",
+            "source": "explicit_report",
+            "text": "Perineural invasion: Not identified",
+            "start": 377,
+            "end": 412
+          }
+        ]
+      },
+      "ES02_10": {
+        "status": "report_supported",
+        "answer": "Absent",
+        "evidence": [
+          {
+            "answer": "Absent",
+            "source": "explicit_report",
+            "text": "Lymphovascular invasion: Not identified",
+            "start": 336,
+            "end": 375
+          }
+        ]
+      },
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: G2 (moderately differentiated",
+            "start": 220,
+            "end": 267
+          }
+        ]
+      },
+      "ES04_08": {
+        "status": "report_supported",
+        "answer": "Absent",
+        "evidence": [
+          {
+            "answer": "Absent",
+            "source": "explicit_report",
+            "text": "Perineural invasion: Not identified",
+            "start": 377,
+            "end": 412
+          }
+        ]
+      },
+      "ES04_09": {
+        "status": "report_supported",
+        "answer": "Absent",
+        "evidence": [
+          {
+            "answer": "Absent",
+            "source": "explicit_report",
+            "text": "Lymphovascular invasion: Not identified",
+            "start": 336,
+            "end": 375
+          }
+        ]
+      },
+      "ES04_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: G2 (moderately differentiated",
+            "start": 220,
+            "end": 267
+          }
+        ]
+      }
     }
   },
   {
@@ -1587,6 +3267,7 @@
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_squamous",
       "status": "report_candidate",
@@ -1605,13 +3286,15 @@
         }
       ]
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-JY-A93D-01Z-00-DX1.14D17584-237D-4197-AC50-F8293D576445",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_adeno",
       "status": "report_candidate",
@@ -1671,6 +3354,148 @@
           }
         ]
       }
+    },
+    "graph_evidence": {
+      "ES01_05": {
+        "status": "report_supported",
+        "answer": "Muscularis propria",
+        "evidence": [
+          {
+            "answer": "Muscularis propria",
+            "source": "explicit_report",
+            "text": "Tumor invades muscularis propria",
+            "start": 3216,
+            "end": 3248
+          },
+          {
+            "answer": "Muscularis propria",
+            "source": "explicit_report",
+            "text": "Tumor invades muscularis propria",
+            "start": 3822,
+            "end": 3854
+          }
+        ]
+      },
+      "ES01_08": {
+        "status": "report_supported",
+        "answer": "Present",
+        "evidence": [
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "perineural invasion are seen",
+            "start": 1068,
+            "end": 1096
+          },
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "Perineural Invasion: Present",
+            "start": 3708,
+            "end": 3736
+          }
+        ]
+      },
+      "ES02_06": {
+        "status": "report_supported",
+        "answer": "Muscularis propria",
+        "evidence": [
+          {
+            "answer": "Muscularis propria",
+            "source": "explicit_report",
+            "text": "Tumor invades muscularis propria",
+            "start": 3216,
+            "end": 3248
+          },
+          {
+            "answer": "Muscularis propria",
+            "source": "explicit_report",
+            "text": "Tumor invades muscularis propria",
+            "start": 3822,
+            "end": 3854
+          }
+        ]
+      },
+      "ES02_09": {
+        "status": "report_supported",
+        "answer": "Present",
+        "evidence": [
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "perineural invasion are seen",
+            "start": 1068,
+            "end": 1096
+          },
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "Perineural Invasion: Present",
+            "start": 3708,
+            "end": 3736
+          }
+        ]
+      },
+      "ES03_05": {
+        "status": "report_supported",
+        "answer": "Muscularis propria",
+        "evidence": [
+          {
+            "answer": "Muscularis propria",
+            "source": "explicit_report",
+            "text": "Tumor invades muscularis propria",
+            "start": 3216,
+            "end": 3248
+          },
+          {
+            "answer": "Muscularis propria",
+            "source": "explicit_report",
+            "text": "Tumor invades muscularis propria",
+            "start": 3822,
+            "end": 3854
+          }
+        ]
+      },
+      "ES04_05": {
+        "status": "report_supported",
+        "answer": "Muscularis propria",
+        "evidence": [
+          {
+            "answer": "Muscularis propria",
+            "source": "explicit_report",
+            "text": "Tumor invades muscularis propria",
+            "start": 3216,
+            "end": 3248
+          },
+          {
+            "answer": "Muscularis propria",
+            "source": "explicit_report",
+            "text": "Tumor invades muscularis propria",
+            "start": 3822,
+            "end": 3854
+          }
+        ]
+      },
+      "ES04_08": {
+        "status": "report_supported",
+        "answer": "Present",
+        "evidence": [
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "perineural invasion are seen",
+            "start": 1068,
+            "end": 1096
+          },
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "Perineural Invasion: Present",
+            "start": 3708,
+            "end": 3736
+          }
+        ]
+      }
     }
   },
   {
@@ -1678,12 +3503,54 @@
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_unresolved",
       "status": "unresolved_diagnosis",
       "evidence": []
     },
     "attributes": {
+      "ES04_08": {
+        "status": "report_supported",
+        "answer": "Present",
+        "evidence": [
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "Perineural invasion: present",
+            "start": 354,
+            "end": 382
+          }
+        ]
+      }
+    },
+    "graph_evidence": {
+      "ES01_08": {
+        "status": "report_supported",
+        "answer": "Present",
+        "evidence": [
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "Perineural invasion: present",
+            "start": 354,
+            "end": 382
+          }
+        ]
+      },
+      "ES02_09": {
+        "status": "report_supported",
+        "answer": "Present",
+        "evidence": [
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "Perineural invasion: present",
+            "start": 354,
+            "end": 382
+          }
+        ]
+      },
       "ES04_08": {
         "status": "report_supported",
         "answer": "Present",
@@ -1704,6 +3571,7 @@
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_adeno",
       "status": "report_candidate",
@@ -1722,13 +3590,15 @@
         }
       ]
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-2H-A9GG-01Z-00-DX1.0C979026-128C-4124-96CB-0B93FF35CFFF",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_adeno",
       "status": "report_candidate",
@@ -1747,13 +3617,15 @@
         }
       ]
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-IG-A8O2-01Z-00-DX1.FABD0323-82D9-44F2-87B5-E5A93FEB64DE",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_squamous",
       "status": "report_candidate",
@@ -1786,6 +3658,47 @@
           }
         ]
       }
+    },
+    "graph_evidence": {
+      "ES01_10": {
+        "status": "report_supported",
+        "answer": "Poorly differentiated",
+        "evidence": [
+          {
+            "answer": "Poorly differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Poorly differentiated",
+            "start": 920,
+            "end": 959
+          }
+        ]
+      },
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Poorly differentiated",
+        "evidence": [
+          {
+            "answer": "Poorly differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Poorly differentiated",
+            "start": 920,
+            "end": 959
+          }
+        ]
+      },
+      "ES04_10": {
+        "status": "report_supported",
+        "answer": "Poorly differentiated",
+        "evidence": [
+          {
+            "answer": "Poorly differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Poorly differentiated",
+            "start": 920,
+            "end": 959
+          }
+        ]
+      }
     }
   },
   {
@@ -1793,6 +3706,7 @@
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_squamous",
       "status": "report_candidate",
@@ -1825,6 +3739,47 @@
           }
         ]
       }
+    },
+    "graph_evidence": {
+      "ES01_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic Grade: Moderately differentiated",
+            "start": 165,
+            "end": 208
+          }
+        ]
+      },
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic Grade: Moderately differentiated",
+            "start": 165,
+            "end": 208
+          }
+        ]
+      },
+      "ES04_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic Grade: Moderately differentiated",
+            "start": 165,
+            "end": 208
+          }
+        ]
+      }
     }
   },
   {
@@ -1832,18 +3787,21 @@
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_unresolved",
       "status": "unresolved_diagnosis",
       "evidence": []
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-VR-A8EX-01Z-00-DX1.66139610-382F-4E5E-8B27-4532DC866BA8",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_squamous",
       "status": "report_candidate",
@@ -1889,6 +3847,86 @@
           }
         ]
       }
+    },
+    "graph_evidence": {
+      "ES01_08": {
+        "status": "report_supported",
+        "answer": "Absent",
+        "evidence": [
+          {
+            "answer": "Absent",
+            "source": "explicit_report",
+            "text": "Perineural invasion: Not identified",
+            "start": 423,
+            "end": 458
+          }
+        ]
+      },
+      "ES01_09": {
+        "status": "report_supported",
+        "answer": "Absent",
+        "evidence": [
+          {
+            "answer": "Absent",
+            "source": "explicit_report",
+            "text": "Lymphovascular invasion: Not identified",
+            "start": 380,
+            "end": 419
+          }
+        ]
+      },
+      "ES02_09": {
+        "status": "report_supported",
+        "answer": "Absent",
+        "evidence": [
+          {
+            "answer": "Absent",
+            "source": "explicit_report",
+            "text": "Perineural invasion: Not identified",
+            "start": 423,
+            "end": 458
+          }
+        ]
+      },
+      "ES02_10": {
+        "status": "report_supported",
+        "answer": "Absent",
+        "evidence": [
+          {
+            "answer": "Absent",
+            "source": "explicit_report",
+            "text": "Lymphovascular invasion: Not identified",
+            "start": 380,
+            "end": 419
+          }
+        ]
+      },
+      "ES04_08": {
+        "status": "report_supported",
+        "answer": "Absent",
+        "evidence": [
+          {
+            "answer": "Absent",
+            "source": "explicit_report",
+            "text": "Perineural invasion: Not identified",
+            "start": 423,
+            "end": 458
+          }
+        ]
+      },
+      "ES04_09": {
+        "status": "report_supported",
+        "answer": "Absent",
+        "evidence": [
+          {
+            "answer": "Absent",
+            "source": "explicit_report",
+            "text": "Lymphovascular invasion: Not identified",
+            "start": 380,
+            "end": 419
+          }
+        ]
+      }
     }
   },
   {
@@ -1896,6 +3934,7 @@
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_adeno",
       "status": "report_candidate",
@@ -1914,13 +3953,15 @@
         }
       ]
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-IG-A97H-01Z-00-DX1.DB5FAE75-4F0D-4D25-BE6F-928CA784EEF7",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_squamous",
       "status": "report_candidate",
@@ -1953,6 +3994,47 @@
           }
         ]
       }
+    },
+    "graph_evidence": {
+      "ES01_10": {
+        "status": "report_supported",
+        "answer": "Poorly differentiated",
+        "evidence": [
+          {
+            "answer": "Poorly differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Poorly differentiated",
+            "start": 932,
+            "end": 971
+          }
+        ]
+      },
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Poorly differentiated",
+        "evidence": [
+          {
+            "answer": "Poorly differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Poorly differentiated",
+            "start": 932,
+            "end": 971
+          }
+        ]
+      },
+      "ES04_10": {
+        "status": "report_supported",
+        "answer": "Poorly differentiated",
+        "evidence": [
+          {
+            "answer": "Poorly differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Poorly differentiated",
+            "start": 932,
+            "end": 971
+          }
+        ]
+      }
     }
   },
   {
@@ -1960,6 +4042,7 @@
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_squamous",
       "status": "report_candidate",
@@ -1992,6 +4075,47 @@
           }
         ]
       }
+    },
+    "graph_evidence": {
+      "ES01_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Moderately differentiated",
+            "start": 986,
+            "end": 1029
+          }
+        ]
+      },
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Moderately differentiated",
+            "start": 986,
+            "end": 1029
+          }
+        ]
+      },
+      "ES04_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Moderately differentiated",
+            "start": 986,
+            "end": 1029
+          }
+        ]
+      }
     }
   },
   {
@@ -1999,6 +4123,7 @@
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_squamous",
       "status": "report_candidate",
@@ -2031,6 +4156,47 @@
           }
         ]
       }
+    },
+    "graph_evidence": {
+      "ES01_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Moderately differentiated",
+            "start": 705,
+            "end": 748
+          }
+        ]
+      },
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Moderately differentiated",
+            "start": 705,
+            "end": 748
+          }
+        ]
+      },
+      "ES04_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Moderately differentiated",
+            "start": 705,
+            "end": 748
+          }
+        ]
+      }
     }
   },
   {
@@ -2038,18 +4204,21 @@
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_unresolved",
       "status": "unresolved_diagnosis",
       "evidence": []
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-IG-A4P3-01Z-00-DX1.C470B2B7-F55E-4E0C-A7E9-B7146AA9CF0E",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_squamous",
       "status": "report_candidate",
@@ -2082,6 +4251,47 @@
           }
         ]
       }
+    },
+    "graph_evidence": {
+      "ES01_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Moderately differentiated",
+            "start": 860,
+            "end": 903
+          }
+        ]
+      },
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Moderately differentiated",
+            "start": 860,
+            "end": 903
+          }
+        ]
+      },
+      "ES04_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Moderately differentiated",
+            "start": 860,
+            "end": 903
+          }
+        ]
+      }
     }
   },
   {
@@ -2089,6 +4299,7 @@
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_adeno",
       "status": "report_candidate",
@@ -2147,6 +4358,138 @@
           }
         ]
       }
+    },
+    "graph_evidence": {
+      "ES01_05": {
+        "status": "report_supported",
+        "answer": "Adventitia",
+        "evidence": [
+          {
+            "answer": "Adventitia",
+            "source": "explicit_report",
+            "text": "Tumor invades adventitia",
+            "start": 4163,
+            "end": 4187
+          }
+        ]
+      },
+      "ES01_08": {
+        "status": "report_supported",
+        "answer": "Present",
+        "evidence": [
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "Perineural Invasion: Present",
+            "start": 4075,
+            "end": 4103
+          }
+        ]
+      },
+      "ES01_10": {
+        "status": "report_supported",
+        "answer": "Poorly differentiated",
+        "evidence": [
+          {
+            "answer": "Poorly differentiated",
+            "source": "explicit_report",
+            "text": "Histologic Grade: G3: Poorly differentiated",
+            "start": 3342,
+            "end": 3385
+          }
+        ]
+      },
+      "ES02_06": {
+        "status": "report_supported",
+        "answer": "Adventitia",
+        "evidence": [
+          {
+            "answer": "Adventitia",
+            "source": "explicit_report",
+            "text": "Tumor invades adventitia",
+            "start": 4163,
+            "end": 4187
+          }
+        ]
+      },
+      "ES02_09": {
+        "status": "report_supported",
+        "answer": "Present",
+        "evidence": [
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "Perineural Invasion: Present",
+            "start": 4075,
+            "end": 4103
+          }
+        ]
+      },
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Poorly differentiated",
+        "evidence": [
+          {
+            "answer": "Poorly differentiated",
+            "source": "explicit_report",
+            "text": "Histologic Grade: G3: Poorly differentiated",
+            "start": 3342,
+            "end": 3385
+          }
+        ]
+      },
+      "ES03_05": {
+        "status": "report_supported",
+        "answer": "Adventitia",
+        "evidence": [
+          {
+            "answer": "Adventitia",
+            "source": "explicit_report",
+            "text": "Tumor invades adventitia",
+            "start": 4163,
+            "end": 4187
+          }
+        ]
+      },
+      "ES04_05": {
+        "status": "report_supported",
+        "answer": "Adventitia",
+        "evidence": [
+          {
+            "answer": "Adventitia",
+            "source": "explicit_report",
+            "text": "Tumor invades adventitia",
+            "start": 4163,
+            "end": 4187
+          }
+        ]
+      },
+      "ES04_08": {
+        "status": "report_supported",
+        "answer": "Present",
+        "evidence": [
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "Perineural Invasion: Present",
+            "start": 4075,
+            "end": 4103
+          }
+        ]
+      },
+      "ES04_10": {
+        "status": "report_supported",
+        "answer": "Poorly differentiated",
+        "evidence": [
+          {
+            "answer": "Poorly differentiated",
+            "source": "explicit_report",
+            "text": "Histologic Grade: G3: Poorly differentiated",
+            "start": 3342,
+            "end": 3385
+          }
+        ]
+      }
     }
   },
   {
@@ -2154,6 +4497,7 @@
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_squamous",
       "status": "report_candidate",
@@ -2186,6 +4530,47 @@
           }
         ]
       }
+    },
+    "graph_evidence": {
+      "ES01_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Moderately differentiated",
+            "start": 196,
+            "end": 239
+          }
+        ]
+      },
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Moderately differentiated",
+            "start": 196,
+            "end": 239
+          }
+        ]
+      },
+      "ES04_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Moderately differentiated",
+            "start": 196,
+            "end": 239
+          }
+        ]
+      }
     }
   },
   {
@@ -2193,6 +4578,7 @@
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_squamous",
       "status": "report_candidate",
@@ -2211,25 +4597,29 @@
         }
       ]
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-L5-A4OX-01Z-00-DX1.44575F16-A28B-4865-BAF2-165DA3A1D4FA",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_unresolved",
       "status": "unresolved_diagnosis",
       "evidence": []
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-IG-A5B8-01Z-00-DX1.3FC85163-3C6F-4D39-A0EC-BB5C59CE2AC3",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_squamous",
       "status": "report_candidate",
@@ -2262,6 +4652,47 @@
           }
         ]
       }
+    },
+    "graph_evidence": {
+      "ES01_10": {
+        "status": "report_supported",
+        "answer": "Well differentiated",
+        "evidence": [
+          {
+            "answer": "Well differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Well differentiated",
+            "start": 731,
+            "end": 768
+          }
+        ]
+      },
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Well differentiated",
+        "evidence": [
+          {
+            "answer": "Well differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Well differentiated",
+            "start": 731,
+            "end": 768
+          }
+        ]
+      },
+      "ES04_10": {
+        "status": "report_supported",
+        "answer": "Well differentiated",
+        "evidence": [
+          {
+            "answer": "Well differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Well differentiated",
+            "start": 731,
+            "end": 768
+          }
+        ]
+      }
     }
   },
   {
@@ -2269,36 +4700,82 @@
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_unresolved",
       "status": "unresolved_diagnosis",
       "evidence": []
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-R6-A6DN-01Z-00-DX1.F0F21659-8F9E-415A-A0A8-8EB27FF6D312",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_unresolved",
       "status": "unresolved_diagnosis",
       "evidence": []
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-VR-AA7D-01Z-00-DX1.AD494B8B-A938-4C8A-8795-5505B9261F82",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_unresolved",
       "status": "unresolved_diagnosis",
       "evidence": []
     },
     "attributes": {
+      "ES04_08": {
+        "status": "report_supported",
+        "answer": "Present",
+        "evidence": [
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "Perineural invasion present",
+            "start": 535,
+            "end": 562
+          }
+        ]
+      }
+    },
+    "graph_evidence": {
+      "ES01_08": {
+        "status": "report_supported",
+        "answer": "Present",
+        "evidence": [
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "Perineural invasion present",
+            "start": 535,
+            "end": 562
+          }
+        ]
+      },
+      "ES02_09": {
+        "status": "report_supported",
+        "answer": "Present",
+        "evidence": [
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "Perineural invasion present",
+            "start": 535,
+            "end": 562
+          }
+        ]
+      },
       "ES04_08": {
         "status": "report_supported",
         "answer": "Present",
@@ -2319,6 +4796,7 @@
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_squamous",
       "status": "report_candidate",
@@ -2351,6 +4829,47 @@
           }
         ]
       }
+    },
+    "graph_evidence": {
+      "ES01_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Moderately differentiated",
+            "start": 204,
+            "end": 247
+          }
+        ]
+      },
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Moderately differentiated",
+            "start": 204,
+            "end": 247
+          }
+        ]
+      },
+      "ES04_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Moderately differentiated",
+            "start": 204,
+            "end": 247
+          }
+        ]
+      }
     }
   },
   {
@@ -2358,6 +4877,7 @@
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_adeno",
       "status": "report_candidate",
@@ -2376,13 +4896,15 @@
         }
       ]
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-IG-A97I-01Z-00-DX1.3C27B8C0-A346-4B05-98EF-6470C91F57BC",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_squamous",
       "status": "report_candidate",
@@ -2415,6 +4937,47 @@
           }
         ]
       }
+    },
+    "graph_evidence": {
+      "ES01_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic Grade: Moderately differentiated",
+            "start": 797,
+            "end": 840
+          }
+        ]
+      },
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic Grade: Moderately differentiated",
+            "start": 797,
+            "end": 840
+          }
+        ]
+      },
+      "ES04_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic Grade: Moderately differentiated",
+            "start": 797,
+            "end": 840
+          }
+        ]
+      }
     }
   },
   {
@@ -2422,6 +4985,7 @@
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_adeno",
       "status": "report_candidate",
@@ -2440,25 +5004,29 @@
         }
       ]
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-L5-A4ON-01Z-00-DX1.0C8EF68C-AA46-42E3-9F14-01AF78077DB3",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_unresolved",
       "status": "unresolved_diagnosis",
       "evidence": []
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-R6-A8WC-01Z-00-DX1.D7838B62-73C9-4FC8-AC0A-28DAB10470BA",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_adeno",
       "status": "report_candidate",
@@ -2477,13 +5045,15 @@
         }
       ]
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-IG-A3YC-01Z-00-DX1.71785237-8DA6-4034-9CDA-9BE227D53A49",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_squamous",
       "status": "report_candidate",
@@ -2516,6 +5086,47 @@
           }
         ]
       }
+    },
+    "graph_evidence": {
+      "ES01_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic Grade: Moderately Differentiated",
+            "start": 163,
+            "end": 206
+          }
+        ]
+      },
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic Grade: Moderately Differentiated",
+            "start": 163,
+            "end": 206
+          }
+        ]
+      },
+      "ES04_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic Grade: Moderately Differentiated",
+            "start": 163,
+            "end": 206
+          }
+        ]
+      }
     }
   },
   {
@@ -2523,18 +5134,21 @@
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_unresolved",
       "status": "unresolved_diagnosis",
       "evidence": []
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-IG-A7DP-01Z-00-DX1.81A5A30F-6979-4DC1-A2D5-250EC5E42C4C",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_adeno",
       "status": "report_candidate",
@@ -2567,6 +5181,47 @@
           }
         ]
       }
+    },
+    "graph_evidence": {
+      "ES01_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Moderately differentiated",
+            "start": 360,
+            "end": 403
+          }
+        ]
+      },
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Moderately differentiated",
+            "start": 360,
+            "end": 403
+          }
+        ]
+      },
+      "ES04_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Moderately differentiated",
+            "start": 360,
+            "end": 403
+          }
+        ]
+      }
     }
   },
   {
@@ -2574,6 +5229,7 @@
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_squamous",
       "status": "report_candidate",
@@ -2606,6 +5262,47 @@
           }
         ]
       }
+    },
+    "graph_evidence": {
+      "ES01_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic Grade: Moderately differentiated",
+            "start": 261,
+            "end": 304
+          }
+        ]
+      },
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic Grade: Moderately differentiated",
+            "start": 261,
+            "end": 304
+          }
+        ]
+      },
+      "ES04_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic Grade: Moderately differentiated",
+            "start": 261,
+            "end": 304
+          }
+        ]
+      }
     }
   },
   {
@@ -2613,6 +5310,7 @@
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_adeno",
       "status": "report_candidate",
@@ -2645,6 +5343,47 @@
           }
         ]
       }
+    },
+    "graph_evidence": {
+      "ES01_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Moderately differentiated",
+            "start": 454,
+            "end": 497
+          }
+        ]
+      },
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Moderately differentiated",
+            "start": 454,
+            "end": 497
+          }
+        ]
+      },
+      "ES04_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Moderately differentiated",
+            "start": 454,
+            "end": 497
+          }
+        ]
+      }
     }
   },
   {
@@ -2652,6 +5391,7 @@
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_adeno",
       "status": "report_candidate",
@@ -2710,6 +5450,138 @@
           }
         ]
       }
+    },
+    "graph_evidence": {
+      "ES01_05": {
+        "status": "report_supported",
+        "answer": "Muscularis propria",
+        "evidence": [
+          {
+            "answer": "Muscularis propria",
+            "source": "explicit_report",
+            "text": "Tumor invades the muscularis propria",
+            "start": 1081,
+            "end": 1117
+          }
+        ]
+      },
+      "ES01_08": {
+        "status": "report_supported",
+        "answer": "Absent",
+        "evidence": [
+          {
+            "answer": "Absent",
+            "source": "explicit_report",
+            "text": "Perineural invasion: Not seen",
+            "start": 1483,
+            "end": 1512
+          }
+        ]
+      },
+      "ES01_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Moderately differentiated",
+            "start": 1007,
+            "end": 1050
+          }
+        ]
+      },
+      "ES02_06": {
+        "status": "report_supported",
+        "answer": "Muscularis propria",
+        "evidence": [
+          {
+            "answer": "Muscularis propria",
+            "source": "explicit_report",
+            "text": "Tumor invades the muscularis propria",
+            "start": 1081,
+            "end": 1117
+          }
+        ]
+      },
+      "ES02_09": {
+        "status": "report_supported",
+        "answer": "Absent",
+        "evidence": [
+          {
+            "answer": "Absent",
+            "source": "explicit_report",
+            "text": "Perineural invasion: Not seen",
+            "start": 1483,
+            "end": 1512
+          }
+        ]
+      },
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Moderately differentiated",
+            "start": 1007,
+            "end": 1050
+          }
+        ]
+      },
+      "ES03_05": {
+        "status": "report_supported",
+        "answer": "Muscularis propria",
+        "evidence": [
+          {
+            "answer": "Muscularis propria",
+            "source": "explicit_report",
+            "text": "Tumor invades the muscularis propria",
+            "start": 1081,
+            "end": 1117
+          }
+        ]
+      },
+      "ES04_05": {
+        "status": "report_supported",
+        "answer": "Muscularis propria",
+        "evidence": [
+          {
+            "answer": "Muscularis propria",
+            "source": "explicit_report",
+            "text": "Tumor invades the muscularis propria",
+            "start": 1081,
+            "end": 1117
+          }
+        ]
+      },
+      "ES04_08": {
+        "status": "report_supported",
+        "answer": "Absent",
+        "evidence": [
+          {
+            "answer": "Absent",
+            "source": "explicit_report",
+            "text": "Perineural invasion: Not seen",
+            "start": 1483,
+            "end": 1512
+          }
+        ]
+      },
+      "ES04_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Moderately differentiated",
+            "start": 1007,
+            "end": 1050
+          }
+        ]
+      }
     }
   },
   {
@@ -2717,18 +5589,21 @@
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "train",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_unresolved",
       "status": "unresolved_diagnosis",
       "evidence": []
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-2H-A9GN-01Z-00-DX1.2373BEFC-931F-460D-8F6C-49C424600930",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "val",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_adeno",
       "status": "report_candidate",
@@ -2747,13 +5622,15 @@
         }
       ]
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-VR-A8EO-01Z-00-DX1.34D04FE6-3C6B-4F9B-8A89-3A3AAC25205B",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "val",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_squamous",
       "status": "report_candidate",
@@ -2799,6 +5676,86 @@
           }
         ]
       }
+    },
+    "graph_evidence": {
+      "ES01_08": {
+        "status": "report_supported",
+        "answer": "Absent",
+        "evidence": [
+          {
+            "answer": "Absent",
+            "source": "explicit_report",
+            "text": "Perineural invasion: Not identified",
+            "start": 430,
+            "end": 465
+          }
+        ]
+      },
+      "ES01_10": {
+        "status": "report_supported",
+        "answer": "Poorly differentiated",
+        "evidence": [
+          {
+            "answer": "Poorly differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: G3 poorly differentiated",
+            "start": 257,
+            "end": 299
+          }
+        ]
+      },
+      "ES02_09": {
+        "status": "report_supported",
+        "answer": "Absent",
+        "evidence": [
+          {
+            "answer": "Absent",
+            "source": "explicit_report",
+            "text": "Perineural invasion: Not identified",
+            "start": 430,
+            "end": 465
+          }
+        ]
+      },
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Poorly differentiated",
+        "evidence": [
+          {
+            "answer": "Poorly differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: G3 poorly differentiated",
+            "start": 257,
+            "end": 299
+          }
+        ]
+      },
+      "ES04_08": {
+        "status": "report_supported",
+        "answer": "Absent",
+        "evidence": [
+          {
+            "answer": "Absent",
+            "source": "explicit_report",
+            "text": "Perineural invasion: Not identified",
+            "start": 430,
+            "end": 465
+          }
+        ]
+      },
+      "ES04_10": {
+        "status": "report_supported",
+        "answer": "Poorly differentiated",
+        "evidence": [
+          {
+            "answer": "Poorly differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: G3 poorly differentiated",
+            "start": 257,
+            "end": 299
+          }
+        ]
+      }
     }
   },
   {
@@ -2806,18 +5763,21 @@
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "val",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_unresolved",
       "status": "unresolved_diagnosis",
       "evidence": []
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-V5-AASX-01Z-00-DX1.DBE6A995-4C81-47F6-89E9-FCFFE92190F3",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "val",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_adeno",
       "status": "report_candidate",
@@ -2836,61 +5796,71 @@
         }
       ]
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-VR-AA4D-01Z-00-DX1.1267B1EC-1EBB-46AE-9AA3-9162F5559862",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "val",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_unresolved",
       "status": "unresolved_diagnosis",
       "evidence": []
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-L5-A43J-01Z-00-DX1.9416C31D-C72C-4665-9345-7AE1395F4B86",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "val",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_unresolved",
       "status": "unresolved_diagnosis",
       "evidence": []
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-JY-A6FB-01Z-00-DX1.8BCAB739-0AEE-41C1-B45B-07C615677DBB",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "val",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_unresolved",
       "status": "unresolved_diagnosis",
       "evidence": []
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-VR-A8EQ-01Z-00-DX1.95A03B88-63AB-4432-8D4A-B4B73D8ACEDD",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "val",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_unresolved",
       "status": "unresolved_diagnosis",
       "evidence": []
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-KH-A6WC-01Z-00-DX1.3F29FCD8-7176-41F0-93D2-66A1628389AA",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "val",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_squamous",
       "status": "report_candidate",
@@ -2909,13 +5879,15 @@
         }
       ]
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-VR-A8EP-01Z-00-DX1.90476E9D-D574-4559-A07E-B360360902C6",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "test",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_squamous",
       "status": "report_candidate",
@@ -2948,6 +5920,47 @@
           }
         ]
       }
+    },
+    "graph_evidence": {
+      "ES01_08": {
+        "status": "report_supported",
+        "answer": "Present",
+        "evidence": [
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "Perineural invasion: Present",
+            "start": 495,
+            "end": 523
+          }
+        ]
+      },
+      "ES02_09": {
+        "status": "report_supported",
+        "answer": "Present",
+        "evidence": [
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "Perineural invasion: Present",
+            "start": 495,
+            "end": 523
+          }
+        ]
+      },
+      "ES04_08": {
+        "status": "report_supported",
+        "answer": "Present",
+        "evidence": [
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "Perineural invasion: Present",
+            "start": 495,
+            "end": 523
+          }
+        ]
+      }
     }
   },
   {
@@ -2955,6 +5968,7 @@
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "test",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_adeno",
       "status": "report_candidate",
@@ -2987,6 +6001,47 @@
           }
         ]
       }
+    },
+    "graph_evidence": {
+      "ES01_10": {
+        "status": "report_supported",
+        "answer": "Poorly differentiated",
+        "evidence": [
+          {
+            "answer": "Poorly differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Poorly differentiated",
+            "start": 1015,
+            "end": 1054
+          }
+        ]
+      },
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Poorly differentiated",
+        "evidence": [
+          {
+            "answer": "Poorly differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Poorly differentiated",
+            "start": 1015,
+            "end": 1054
+          }
+        ]
+      },
+      "ES04_10": {
+        "status": "report_supported",
+        "answer": "Poorly differentiated",
+        "evidence": [
+          {
+            "answer": "Poorly differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Poorly differentiated",
+            "start": 1015,
+            "end": 1054
+          }
+        ]
+      }
     }
   },
   {
@@ -2994,6 +6049,7 @@
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "test",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_adeno",
       "status": "report_candidate",
@@ -3012,13 +6068,15 @@
         }
       ]
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-2H-A9GJ-01Z-00-DX1.F6CC7FC9-85DB-4791-B367-312F1AA3CDA2",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "test",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_adeno",
       "status": "report_candidate",
@@ -3037,25 +6095,29 @@
         }
       ]
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-ZR-A9CJ-01Z-00-DX1.4A1AE826-FB78-4DD3-8814-570CE0E186AE",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "test",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_unresolved",
       "status": "unresolved_diagnosis",
       "evidence": []
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-R6-A8W8-01Z-00-DX1.8DFF22E6-F331-4B20-80C0-4EAF12884DBB",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "test",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_adeno",
       "status": "report_candidate",
@@ -3074,13 +6136,15 @@
         }
       ]
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-R6-A6Y0-01Z-00-DX1.E5DC2FD6-F518-4AEB-BF97-BF018F0F6B28",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "test",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_adeno",
       "status": "report_candidate",
@@ -3099,25 +6163,29 @@
         }
       ]
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-XP-A8T7-01Z-00-DX1.D9AF7974-B595-46C7-8143-D6709F2651BE",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "test",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_unresolved",
       "status": "unresolved_diagnosis",
       "evidence": []
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-2H-A9GQ-01Z-00-DX1.97451E5E-1020-4B75-BF2A-7CDF83CD4734",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "test",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_adeno",
       "status": "report_candidate",
@@ -3136,13 +6204,15 @@
         }
       ]
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-L7-A56G-01Z-00-DX1.D41A6C7A-9D2F-4E4B-984B-26C21066998D",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "test",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_squamous",
       "status": "report_candidate",
@@ -3161,13 +6231,15 @@
         }
       ]
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-R6-A6XG-01Z-00-DX1.88BC85D3-7EF7-4D0A-88DC-1A837084D715",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "test",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_adeno",
       "status": "report_candidate",
@@ -3186,61 +6258,71 @@
         }
       ]
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-L5-A4OQ-01Z-00-DX1.644B5159-E8B8-4BC4-94FB-20F449FBBB01",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "test",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_unresolved",
       "status": "unresolved_diagnosis",
       "evidence": []
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-L5-A4OW-01Z-00-DX1.BA40D477-007A-40BE-B37B-5228C65EED42",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "test",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_unresolved",
       "status": "unresolved_diagnosis",
       "evidence": []
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-X8-AAAR-01Z-00-DX1.1D57D401-00BB-430D-9CC0-C2BF8BE23B7D",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "test",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_unresolved",
       "status": "unresolved_diagnosis",
       "evidence": []
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-L5-A4OP-01Z-00-DX1.D56B7379-2BC1-459A-90A7-EF0502CD29CD",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "test",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_unresolved",
       "status": "unresolved_diagnosis",
       "evidence": []
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-M9-A5M8-01Z-00-DX1.022A7D17-2C98-41D3-9DC9-59BDF661CB35",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "test",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_adeno",
       "status": "report_candidate",
@@ -3267,13 +6349,15 @@
         }
       ]
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-R6-A6L6-01Z-00-DX1.8B0A74E3-35C0-49AE-B130-D956AB6AFC83",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "test",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_adeno",
       "status": "report_candidate",
@@ -3300,18 +6384,21 @@
         }
       ]
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   },
   {
     "id": "TCGA-L5-A43H-01Z-00-DX1.05652837-4FDF-4A30-80FF-C942FB9C62D9",
     "organ": "Esophagus",
     "project": "ESCA",
     "split": "test",
+    "graph_version": "5.0",
     "diagnosis_routing": {
       "route_id": "ES_unresolved",
       "status": "unresolved_diagnosis",
       "evidence": []
     },
-    "attributes": {}
+    "attributes": {},
+    "graph_evidence": {}
   }
 ]

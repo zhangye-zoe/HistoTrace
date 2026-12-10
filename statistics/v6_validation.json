@@ -1,0 +1,81 @@
+{
+  "version": "6.0-proposal",
+  "organs": {
+    "Breast": {
+      "observations": 15,
+      "review_nodes": 1,
+      "terminals": 9,
+      "answer_edges": 81,
+      "adaptive_observation_branches": 4,
+      "merge_nodes": 4,
+      "path_observations_min_max": [
+        11,
+        15
+      ],
+      "all_terminals_guard_feasible": true,
+      "all_root_answers_retain_all_terminals": true,
+      "nondecreasing_magnification": true
+    },
+    "Lung": {
+      "observations": 15,
+      "review_nodes": 1,
+      "terminals": 6,
+      "answer_edges": 74,
+      "adaptive_observation_branches": 3,
+      "merge_nodes": 3,
+      "path_observations_min_max": [
+        12,
+        15
+      ],
+      "all_terminals_guard_feasible": true,
+      "all_root_answers_retain_all_terminals": true,
+      "nondecreasing_magnification": true
+    },
+    "Brain": {
+      "observations": 12,
+      "review_nodes": 1,
+      "terminals": 8,
+      "answer_edges": 61,
+      "adaptive_observation_branches": 2,
+      "merge_nodes": 2,
+      "path_observations_min_max": [
+        10,
+        12
+      ],
+      "all_terminals_guard_feasible": true,
+      "all_root_answers_retain_all_terminals": true,
+      "nondecreasing_magnification": true
+    },
+    "Uterus": {
+      "observations": 12,
+      "review_nodes": 1,
+      "terminals": 8,
+      "answer_edges": 66,
+      "adaptive_observation_branches": 3,
+      "merge_nodes": 3,
+      "path_observations_min_max": [
+        9,
+        12
+      ],
+      "all_terminals_guard_feasible": true,
+      "all_root_answers_retain_all_terminals": true,
+      "nondecreasing_magnification": true
+    },
+    "Esophagus": {
+      "observations": 12,
+      "review_nodes": 1,
+      "terminals": 6,
+      "answer_edges": 61,
+      "adaptive_observation_branches": 4,
+      "merge_nodes": 4,
+      "path_observations_min_max": [
+        8,
+        12
+      ],
+      "all_terminals_guard_feasible": true,
+      "all_root_answers_retain_all_terminals": true,
+      "nondecreasing_magnification": true
+    }
+  },
+  "scope": "Structural validation only; no WSI or clinical validation."
+}

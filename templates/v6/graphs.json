@@ -1,0 +1,2539 @@
+{
+  "Breast": {
+    "version": "6.0-proposal",
+    "organ": "Breast",
+    "start_node": "BR_ROOT",
+    "review_node": "BR_REVIEW",
+    "nodes": {
+      "BR_ROOT": {
+        "node_id": "BR_ROOT",
+        "role": "observation",
+        "attribute": "ROOT",
+        "magnification": 5,
+        "question": "What broad tissue architecture is observed in the target region?",
+        "answer_options": [
+          "Glandular or nested",
+          "Discohesive or single-file",
+          "Duct-centered",
+          "Solid or syncytial",
+          "Mucin-rich",
+          "Spindle or squamoid",
+          "Mixed or other",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Glandular or nested": "BR_invasion",
+          "Discohesive or single-file": "BR_invasion",
+          "Duct-centered": "BR_invasion",
+          "Solid or syncytial": "BR_invasion",
+          "Mucin-rich": "BR_invasion",
+          "Spindle or squamoid": "BR_invasion",
+          "Mixed or other": "BR_invasion",
+          "Indeterminate": "BR_invasion",
+          "Not assessable": "BR_invasion"
+        }
+      },
+      "BR_invasion": {
+        "node_id": "BR_invasion",
+        "role": "observation",
+        "attribute": "invasion",
+        "magnification": 10,
+        "question": "Is destructive stromal invasion evident?",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Present": "BR_invasive_pattern",
+          "Absent": "BR_duct_proliferation",
+          "Indeterminate": "BR_invasive_pattern",
+          "Not assessable": "BR_duct_proliferation"
+        }
+      },
+      "BR_invasive_pattern": {
+        "node_id": "BR_invasive_pattern",
+        "role": "observation",
+        "attribute": "invasive_pattern",
+        "magnification": 10,
+        "question": "Which invasive architecture is observed?",
+        "answer_options": [
+          "Irregular glands or nests",
+          "Single files or dispersed cells",
+          "Both glandular and single-file components",
+          "Other",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Irregular glands or nests": "BR_duct_proliferation",
+          "Single files or dispersed cells": "BR_duct_proliferation",
+          "Both glandular and single-file components": "BR_duct_proliferation",
+          "Other": "BR_duct_proliferation",
+          "Indeterminate": "BR_duct_proliferation",
+          "Not assessable": "BR_duct_proliferation"
+        },
+        "conditional_on": {
+          "node_id": "BR_invasion",
+          "answers": [
+            "Present",
+            "Indeterminate"
+          ]
+        }
+      },
+      "BR_duct_proliferation": {
+        "node_id": "BR_duct_proliferation",
+        "role": "observation",
+        "attribute": "duct_proliferation",
+        "magnification": 10,
+        "question": "Is atypical intraductal epithelial proliferation visible?",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Present": "BR_duct_architecture",
+          "Absent": "BR_extracellular_mucin",
+          "Indeterminate": "BR_extracellular_mucin",
+          "Not assessable": "BR_extracellular_mucin"
+        }
+      },
+      "BR_duct_architecture": {
+        "node_id": "BR_duct_architecture",
+        "role": "observation",
+        "attribute": "duct_architecture",
+        "magnification": 10,
+        "question": "Which intraductal architecture is observed?",
+        "answer_options": [
+          "Solid",
+          "Cribriform",
+          "Papillary",
+          "Micropapillary",
+          "Mixed",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Solid": "BR_extracellular_mucin",
+          "Cribriform": "BR_extracellular_mucin",
+          "Papillary": "BR_extracellular_mucin",
+          "Micropapillary": "BR_extracellular_mucin",
+          "Mixed": "BR_extracellular_mucin",
+          "Indeterminate": "BR_extracellular_mucin",
+          "Not assessable": "BR_extracellular_mucin"
+        },
+        "conditional_on": {
+          "node_id": "BR_duct_proliferation",
+          "answers": [
+            "Present"
+          ]
+        }
+      },
+      "BR_extracellular_mucin": {
+        "node_id": "BR_extracellular_mucin",
+        "role": "observation",
+        "attribute": "extracellular_mucin",
+        "magnification": 10,
+        "question": "Are malignant epithelial clusters suspended in extracellular mucin pools?",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Present": "BR_mucin_extent",
+          "Absent": "BR_syncytial",
+          "Indeterminate": "BR_syncytial",
+          "Not assessable": "BR_syncytial"
+        }
+      },
+      "BR_mucin_extent": {
+        "node_id": "BR_mucin_extent",
+        "role": "observation",
+        "attribute": "mucin_extent",
+        "magnification": 10,
+        "question": "How extensive is the mucin-rich component?",
+        "answer_options": [
+          "Predominant",
+          "Focal or mixed",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Predominant": "BR_syncytial",
+          "Focal or mixed": "BR_syncytial",
+          "Indeterminate": "BR_syncytial",
+          "Not assessable": "BR_syncytial"
+        },
+        "conditional_on": {
+          "node_id": "BR_extracellular_mucin",
+          "answers": [
+            "Present"
+          ]
+        }
+      },
+      "BR_syncytial": {
+        "node_id": "BR_syncytial",
+        "role": "observation",
+        "attribute": "syncytial",
+        "magnification": 10,
+        "question": "Are broad syncytial sheets with pushing borders observed?",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Present": "BR_lymphoid_background",
+          "Absent": "BR_lymphoid_background",
+          "Indeterminate": "BR_lymphoid_background",
+          "Not assessable": "BR_lymphoid_background"
+        }
+      },
+      "BR_lymphoid_background": {
+        "node_id": "BR_lymphoid_background",
+        "role": "observation",
+        "attribute": "lymphoid_background",
+        "magnification": 10,
+        "question": "Is a prominent lymphocytic infiltrate associated with the lesion?",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Present": "BR_single_file",
+          "Absent": "BR_single_file",
+          "Indeterminate": "BR_single_file",
+          "Not assessable": "BR_single_file"
+        }
+      },
+      "BR_single_file": {
+        "node_id": "BR_single_file",
+        "role": "observation",
+        "attribute": "single_file",
+        "magnification": 20,
+        "question": "Are discohesive malignant cells or single-file infiltration observed?",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Present": "BR_metaplastic",
+          "Absent": "BR_metaplastic",
+          "Indeterminate": "BR_metaplastic",
+          "Not assessable": "BR_metaplastic"
+        }
+      },
+      "BR_metaplastic": {
+        "node_id": "BR_metaplastic",
+        "role": "observation",
+        "attribute": "metaplastic",
+        "magnification": 20,
+        "question": "Is malignant spindle or squamous differentiation morphologically evident?",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Present": "BR_metaplastic_type",
+          "Absent": "BR_duct_monotony",
+          "Indeterminate": "BR_duct_monotony",
+          "Not assessable": "BR_duct_monotony"
+        }
+      },
+      "BR_metaplastic_type": {
+        "node_id": "BR_metaplastic_type",
+        "role": "observation",
+        "attribute": "metaplastic_type",
+        "magnification": 20,
+        "question": "Which metaplastic morphology is observed?",
+        "answer_options": [
+          "Spindle",
+          "Squamous",
+          "Mixed",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Spindle": "BR_duct_monotony",
+          "Squamous": "BR_duct_monotony",
+          "Mixed": "BR_duct_monotony",
+          "Indeterminate": "BR_duct_monotony",
+          "Not assessable": "BR_duct_monotony"
+        },
+        "conditional_on": {
+          "node_id": "BR_metaplastic",
+          "answers": [
+            "Present"
+          ]
+        }
+      },
+      "BR_duct_monotony": {
+        "node_id": "BR_duct_monotony",
+        "role": "observation",
+        "attribute": "duct_monotony",
+        "magnification": 20,
+        "question": "Is a monotonous atypical epithelial population evident within involved ducts?",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Present": "BR_nuclear_atypia",
+          "Absent": "BR_nuclear_atypia",
+          "Indeterminate": "BR_nuclear_atypia",
+          "Not assessable": "BR_nuclear_atypia"
+        }
+      },
+      "BR_nuclear_atypia": {
+        "node_id": "BR_nuclear_atypia",
+        "role": "observation",
+        "attribute": "nuclear_atypia",
+        "magnification": 40,
+        "question": "What is the degree of nuclear atypia in the target lesion?",
+        "answer_options": [
+          "Mild",
+          "Moderate",
+          "Marked",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Mild": "BR_mitotic_activity",
+          "Moderate": "BR_mitotic_activity",
+          "Marked": "BR_mitotic_activity",
+          "Indeterminate": "BR_mitotic_activity",
+          "Not assessable": "BR_mitotic_activity"
+        }
+      },
+      "BR_mitotic_activity": {
+        "node_id": "BR_mitotic_activity",
+        "role": "observation",
+        "attribute": "mitotic_activity",
+        "magnification": 40,
+        "question": "Are mitotic figures observed in representative viable lesional fields?",
+        "answer_options": [
+          "Observed",
+          "Not observed",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Observed": "BR_REVIEW",
+          "Not observed": "BR_REVIEW",
+          "Indeterminate": "BR_REVIEW",
+          "Not assessable": "BR_REVIEW"
+        }
+      },
+      "DX_BR_nst": {
+        "node_id": "DX_BR_nst",
+        "role": "terminal",
+        "label": "Invasive breast carcinoma NST morphology",
+        "provisional": true
+      },
+      "DX_BR_lobular": {
+        "node_id": "DX_BR_lobular",
+        "role": "terminal",
+        "label": "Lobular carcinoma-like morphology",
+        "provisional": true
+      },
+      "DX_BR_dcis": {
+        "node_id": "DX_BR_dcis",
+        "role": "terminal",
+        "label": "DCIS-like morphology",
+        "provisional": true
+      },
+      "DX_BR_mucinous": {
+        "node_id": "DX_BR_mucinous",
+        "role": "terminal",
+        "label": "Mucinous carcinoma-like morphology",
+        "provisional": true
+      },
+      "DX_BR_metaplastic": {
+        "node_id": "DX_BR_metaplastic",
+        "role": "terminal",
+        "label": "Metaplastic carcinoma-like morphology",
+        "provisional": true
+      },
+      "DX_BR_medullary": {
+        "node_id": "DX_BR_medullary",
+        "role": "terminal",
+        "label": "Carcinoma with medullary pattern",
+        "provisional": true
+      },
+      "DX_BR_mixed": {
+        "node_id": "DX_BR_mixed",
+        "role": "terminal",
+        "label": "Mixed ductal and lobular morphology",
+        "provisional": true
+      },
+      "DX_BR_other": {
+        "node_id": "DX_BR_other",
+        "role": "terminal",
+        "label": "Other morphology / additional work-up required",
+        "provisional": true
+      },
+      "DX_BR_indeterminate": {
+        "node_id": "DX_BR_indeterminate",
+        "role": "terminal",
+        "label": "Indeterminate / insufficient evidence",
+        "provisional": true
+      },
+      "BR_REVIEW": {
+        "node_id": "BR_REVIEW",
+        "role": "review",
+        "attribute": "evidence_synthesis",
+        "magnification": null,
+        "question": "Which provisional morphology-based conclusion is supported by the accumulated observations?",
+        "answer_options": [
+          "Invasive breast carcinoma NST morphology",
+          "Lobular carcinoma-like morphology",
+          "DCIS-like morphology",
+          "Mucinous carcinoma-like morphology",
+          "Metaplastic carcinoma-like morphology",
+          "Carcinoma with medullary pattern",
+          "Mixed ductal and lobular morphology",
+          "Other morphology / additional work-up required",
+          "Indeterminate / insufficient evidence"
+        ],
+        "next_question": {
+          "Invasive breast carcinoma NST morphology": "DX_BR_nst",
+          "Lobular carcinoma-like morphology": "DX_BR_lobular",
+          "DCIS-like morphology": "DX_BR_dcis",
+          "Mucinous carcinoma-like morphology": "DX_BR_mucinous",
+          "Metaplastic carcinoma-like morphology": "DX_BR_metaplastic",
+          "Carcinoma with medullary pattern": "DX_BR_medullary",
+          "Mixed ductal and lobular morphology": "DX_BR_mixed",
+          "Other morphology / additional work-up required": "DX_BR_other",
+          "Indeterminate / insufficient evidence": "DX_BR_indeterminate"
+        },
+        "guards": {
+          "Invasive breast carcinoma NST morphology": [
+            {
+              "BR_invasion": [
+                "Present"
+              ],
+              "BR_invasive_pattern": [
+                "Irregular glands or nests",
+                "Both glandular and single-file components"
+              ],
+              "BR_single_file": [
+                "Absent"
+              ],
+              "BR_extracellular_mucin": [
+                "Absent"
+              ],
+              "BR_metaplastic": [
+                "Absent"
+              ],
+              "BR_syncytial": [
+                "Absent"
+              ]
+            }
+          ],
+          "Lobular carcinoma-like morphology": [
+            {
+              "BR_invasion": [
+                "Present"
+              ],
+              "BR_single_file": [
+                "Present"
+              ],
+              "BR_invasive_pattern": [
+                "Single files or dispersed cells"
+              ],
+              "BR_metaplastic": [
+                "Absent"
+              ],
+              "BR_extracellular_mucin": [
+                "Absent"
+              ]
+            }
+          ],
+          "DCIS-like morphology": [
+            {
+              "BR_invasion": [
+                "Absent"
+              ],
+              "BR_duct_proliferation": [
+                "Present"
+              ],
+              "BR_duct_architecture": [
+                "Solid",
+                "Cribriform",
+                "Papillary",
+                "Micropapillary",
+                "Mixed"
+              ],
+              "BR_duct_monotony": [
+                "Present"
+              ],
+              "BR_nuclear_atypia": [
+                "Moderate",
+                "Marked"
+              ]
+            }
+          ],
+          "Mucinous carcinoma-like morphology": [
+            {
+              "BR_invasion": [
+                "Present"
+              ],
+              "BR_extracellular_mucin": [
+                "Present"
+              ],
+              "BR_mucin_extent": [
+                "Predominant"
+              ],
+              "BR_metaplastic": [
+                "Absent"
+              ]
+            }
+          ],
+          "Metaplastic carcinoma-like morphology": [
+            {
+              "BR_invasion": [
+                "Present"
+              ],
+              "BR_metaplastic": [
+                "Present"
+              ],
+              "BR_metaplastic_type": [
+                "Spindle",
+                "Squamous",
+                "Mixed"
+              ]
+            }
+          ],
+          "Carcinoma with medullary pattern": [
+            {
+              "BR_invasion": [
+                "Present"
+              ],
+              "BR_syncytial": [
+                "Present"
+              ],
+              "BR_lymphoid_background": [
+                "Present"
+              ],
+              "BR_nuclear_atypia": [
+                "Marked"
+              ],
+              "BR_metaplastic": [
+                "Absent"
+              ]
+            }
+          ],
+          "Mixed ductal and lobular morphology": [
+            {
+              "BR_invasion": [
+                "Present"
+              ],
+              "BR_invasive_pattern": [
+                "Both glandular and single-file components"
+              ],
+              "BR_single_file": [
+                "Present"
+              ],
+              "BR_metaplastic": [
+                "Absent"
+              ]
+            }
+          ],
+          "Other morphology / additional work-up required": [
+            {}
+          ],
+          "Indeterminate / insufficient evidence": [
+            {}
+          ]
+        }
+      }
+    },
+    "terminal_ids": [
+      "DX_BR_nst",
+      "DX_BR_lobular",
+      "DX_BR_dcis",
+      "DX_BR_mucinous",
+      "DX_BR_metaplastic",
+      "DX_BR_medullary",
+      "DX_BR_mixed",
+      "DX_BR_other",
+      "DX_BR_indeterminate"
+    ],
+    "auxiliary_attributes": [
+      "Nottingham tubule formation, nuclear pleomorphism and calibrated mitotic scores; compute grade only when all are available",
+      "Intraductal lesion extent, necrosis and calcification; separate lesion context",
+      "Lymphovascular invasion"
+    ],
+    "policy": {
+      "input": "Known organ and H&E morphology only; no diagnosis/report as routing input.",
+      "scope": "One target lesion or consistently tracked lesion region; multiple lesions need separate instances.",
+      "unknown": "Indeterminate and Not assessable never imply absence. A coarse root answer is not a diagnosis gate.",
+      "review": "Guards are necessary proposed research screening conditions, not sufficient clinical criteria. Choose other/indeterminate for conflict, inadequate sampling or ancillary testing.",
+      "grading": "Auxiliary attributes not yet encoded as traversal nodes."
+    }
+  },
+  "Lung": {
+    "version": "6.0-proposal",
+    "organ": "Lung",
+    "start_node": "LU_ROOT",
+    "review_node": "LU_REVIEW",
+    "nodes": {
+      "LU_ROOT": {
+        "node_id": "LU_ROOT",
+        "role": "observation",
+        "attribute": "ROOT",
+        "magnification": 5,
+        "question": "What broad tissue architecture is observed in the target region?",
+        "answer_options": [
+          "Glandular or acinar",
+          "Alveolar lining",
+          "Solid or nested",
+          "Papillary or micropapillary",
+          "Mixed or other",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Glandular or acinar": "LU_invasion",
+          "Alveolar lining": "LU_invasion",
+          "Solid or nested": "LU_invasion",
+          "Papillary or micropapillary": "LU_invasion",
+          "Mixed or other": "LU_invasion",
+          "Indeterminate": "LU_invasion",
+          "Not assessable": "LU_invasion"
+        }
+      },
+      "LU_invasion": {
+        "node_id": "LU_invasion",
+        "role": "observation",
+        "attribute": "invasion",
+        "magnification": 10,
+        "question": "Is destructive invasive epithelial growth evident?",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Present": "LU_glandular",
+          "Absent": "LU_glandular",
+          "Indeterminate": "LU_glandular",
+          "Not assessable": "LU_glandular"
+        }
+      },
+      "LU_glandular": {
+        "node_id": "LU_glandular",
+        "role": "observation",
+        "attribute": "glandular",
+        "magnification": 10,
+        "question": "Are unequivocal neoplastic glandular structures present?",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Present": "LU_gland_pattern",
+          "Absent": "LU_lepidic",
+          "Indeterminate": "LU_lepidic",
+          "Not assessable": "LU_lepidic"
+        }
+      },
+      "LU_gland_pattern": {
+        "node_id": "LU_gland_pattern",
+        "role": "observation",
+        "attribute": "gland_pattern",
+        "magnification": 10,
+        "question": "Which glandular architecture is observed?",
+        "answer_options": [
+          "Acinar",
+          "Papillary",
+          "Micropapillary",
+          "Mixed",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Acinar": "LU_lepidic",
+          "Papillary": "LU_lepidic",
+          "Micropapillary": "LU_lepidic",
+          "Mixed": "LU_lepidic",
+          "Indeterminate": "LU_lepidic",
+          "Not assessable": "LU_lepidic"
+        },
+        "conditional_on": {
+          "node_id": "LU_glandular",
+          "answers": [
+            "Present"
+          ]
+        }
+      },
+      "LU_lepidic": {
+        "node_id": "LU_lepidic",
+        "role": "observation",
+        "attribute": "lepidic",
+        "magnification": 10,
+        "question": "Is neoplastic growth along pre-existing alveolar walls observed?",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Present": "LU_solid",
+          "Absent": "LU_solid",
+          "Indeterminate": "LU_solid",
+          "Not assessable": "LU_solid"
+        }
+      },
+      "LU_solid": {
+        "node_id": "LU_solid",
+        "role": "observation",
+        "attribute": "solid",
+        "magnification": 10,
+        "question": "Are solid epithelial nests or sheets observed?",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Present": "LU_necrosis",
+          "Absent": "LU_necrosis",
+          "Indeterminate": "LU_necrosis",
+          "Not assessable": "LU_necrosis"
+        }
+      },
+      "LU_necrosis": {
+        "node_id": "LU_necrosis",
+        "role": "observation",
+        "attribute": "necrosis",
+        "magnification": 10,
+        "question": "Is lesional necrosis observed?",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Present": "LU_necrosis_pattern",
+          "Absent": "LU_mucin",
+          "Indeterminate": "LU_mucin",
+          "Not assessable": "LU_mucin"
+        }
+      },
+      "LU_necrosis_pattern": {
+        "node_id": "LU_necrosis_pattern",
+        "role": "observation",
+        "attribute": "necrosis_pattern",
+        "magnification": 10,
+        "question": "What is the necrosis pattern?",
+        "answer_options": [
+          "Geographic",
+          "Focal",
+          "Mixed",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Geographic": "LU_mucin",
+          "Focal": "LU_mucin",
+          "Mixed": "LU_mucin",
+          "Indeterminate": "LU_mucin",
+          "Not assessable": "LU_mucin"
+        },
+        "conditional_on": {
+          "node_id": "LU_necrosis",
+          "answers": [
+            "Present"
+          ]
+        }
+      },
+      "LU_mucin": {
+        "node_id": "LU_mucin",
+        "role": "observation",
+        "attribute": "mucin",
+        "magnification": 20,
+        "question": "Is convincing intracellular mucin visible in malignant epithelial cells?",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Present": "LU_keratin",
+          "Absent": "LU_keratin",
+          "Indeterminate": "LU_keratin",
+          "Not assessable": "LU_keratin"
+        }
+      },
+      "LU_keratin": {
+        "node_id": "LU_keratin",
+        "role": "observation",
+        "attribute": "keratin",
+        "magnification": 20,
+        "question": "Is keratinization visible in malignant cells?",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Present": "LU_keratin_pattern",
+          "Absent": "LU_neuroendocrine",
+          "Indeterminate": "LU_neuroendocrine",
+          "Not assessable": "LU_neuroendocrine"
+        }
+      },
+      "LU_keratin_pattern": {
+        "node_id": "LU_keratin_pattern",
+        "role": "observation",
+        "attribute": "keratin_pattern",
+        "magnification": 20,
+        "question": "What keratinization pattern is present?",
+        "answer_options": [
+          "Keratin pearls",
+          "Individual cell keratinization",
+          "Both",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Keratin pearls": "LU_neuroendocrine",
+          "Individual cell keratinization": "LU_neuroendocrine",
+          "Both": "LU_neuroendocrine",
+          "Indeterminate": "LU_neuroendocrine",
+          "Not assessable": "LU_neuroendocrine"
+        },
+        "conditional_on": {
+          "node_id": "LU_keratin",
+          "answers": [
+            "Present"
+          ]
+        }
+      },
+      "LU_neuroendocrine": {
+        "node_id": "LU_neuroendocrine",
+        "role": "observation",
+        "attribute": "neuroendocrine",
+        "magnification": 20,
+        "question": "Are organoid nesting, rosettes or palisading suggestive of neuroendocrine differentiation?",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Present": "LU_bridges",
+          "Absent": "LU_bridges",
+          "Indeterminate": "LU_bridges",
+          "Not assessable": "LU_bridges"
+        }
+      },
+      "LU_bridges": {
+        "node_id": "LU_bridges",
+        "role": "observation",
+        "attribute": "bridges",
+        "magnification": 40,
+        "question": "Are intercellular bridges between malignant cells visible?",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Present": "LU_atypia",
+          "Absent": "LU_atypia",
+          "Indeterminate": "LU_atypia",
+          "Not assessable": "LU_atypia"
+        }
+      },
+      "LU_atypia": {
+        "node_id": "LU_atypia",
+        "role": "observation",
+        "attribute": "atypia",
+        "magnification": 40,
+        "question": "What is the degree of nuclear atypia?",
+        "answer_options": [
+          "Mild",
+          "Moderate",
+          "Marked",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Mild": "LU_mitoses",
+          "Moderate": "LU_mitoses",
+          "Marked": "LU_mitoses",
+          "Indeterminate": "LU_mitoses",
+          "Not assessable": "LU_mitoses"
+        }
+      },
+      "LU_mitoses": {
+        "node_id": "LU_mitoses",
+        "role": "observation",
+        "attribute": "mitoses",
+        "magnification": 40,
+        "question": "Are mitotic figures observed?",
+        "answer_options": [
+          "Observed",
+          "Not observed",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Observed": "LU_REVIEW",
+          "Not observed": "LU_REVIEW",
+          "Indeterminate": "LU_REVIEW",
+          "Not assessable": "LU_REVIEW"
+        }
+      },
+      "DX_LU_adeno": {
+        "node_id": "DX_LU_adeno",
+        "role": "terminal",
+        "label": "Adenocarcinoma-like morphology",
+        "provisional": true
+      },
+      "DX_LU_squamous": {
+        "node_id": "DX_LU_squamous",
+        "role": "terminal",
+        "label": "Squamous cell carcinoma-like morphology",
+        "provisional": true
+      },
+      "DX_LU_mixed": {
+        "node_id": "DX_LU_mixed",
+        "role": "terminal",
+        "label": "Mixed glandular and squamous morphology",
+        "provisional": true
+      },
+      "DX_LU_nsclc": {
+        "node_id": "DX_LU_nsclc",
+        "role": "terminal",
+        "label": "Poorly differentiated carcinoma, lineage unresolved",
+        "provisional": true
+      },
+      "DX_LU_other": {
+        "node_id": "DX_LU_other",
+        "role": "terminal",
+        "label": "Other morphology / additional work-up required",
+        "provisional": true
+      },
+      "DX_LU_indeterminate": {
+        "node_id": "DX_LU_indeterminate",
+        "role": "terminal",
+        "label": "Indeterminate / insufficient evidence",
+        "provisional": true
+      },
+      "LU_REVIEW": {
+        "node_id": "LU_REVIEW",
+        "role": "review",
+        "attribute": "evidence_synthesis",
+        "magnification": null,
+        "question": "Which provisional morphology-based conclusion is supported by the accumulated observations?",
+        "answer_options": [
+          "Adenocarcinoma-like morphology",
+          "Squamous cell carcinoma-like morphology",
+          "Mixed glandular and squamous morphology",
+          "Poorly differentiated carcinoma, lineage unresolved",
+          "Other morphology / additional work-up required",
+          "Indeterminate / insufficient evidence"
+        ],
+        "next_question": {
+          "Adenocarcinoma-like morphology": "DX_LU_adeno",
+          "Squamous cell carcinoma-like morphology": "DX_LU_squamous",
+          "Mixed glandular and squamous morphology": "DX_LU_mixed",
+          "Poorly differentiated carcinoma, lineage unresolved": "DX_LU_nsclc",
+          "Other morphology / additional work-up required": "DX_LU_other",
+          "Indeterminate / insufficient evidence": "DX_LU_indeterminate"
+        },
+        "guards": {
+          "Adenocarcinoma-like morphology": [
+            {
+              "LU_invasion": [
+                "Present"
+              ],
+              "LU_glandular": [
+                "Present"
+              ],
+              "LU_keratin": [
+                "Absent"
+              ],
+              "LU_bridges": [
+                "Absent"
+              ],
+              "LU_neuroendocrine": [
+                "Absent"
+              ]
+            },
+            {
+              "LU_invasion": [
+                "Present"
+              ],
+              "LU_mucin": [
+                "Present"
+              ],
+              "LU_keratin": [
+                "Absent"
+              ],
+              "LU_bridges": [
+                "Absent"
+              ],
+              "LU_neuroendocrine": [
+                "Absent"
+              ]
+            },
+            {
+              "LU_invasion": [
+                "Present"
+              ],
+              "LU_lepidic": [
+                "Present"
+              ],
+              "LU_keratin": [
+                "Absent"
+              ],
+              "LU_bridges": [
+                "Absent"
+              ],
+              "LU_neuroendocrine": [
+                "Absent"
+              ]
+            }
+          ],
+          "Squamous cell carcinoma-like morphology": [
+            {
+              "LU_invasion": [
+                "Present"
+              ],
+              "LU_keratin": [
+                "Present"
+              ],
+              "LU_glandular": [
+                "Absent"
+              ],
+              "LU_mucin": [
+                "Absent"
+              ],
+              "LU_neuroendocrine": [
+                "Absent"
+              ]
+            },
+            {
+              "LU_invasion": [
+                "Present"
+              ],
+              "LU_bridges": [
+                "Present"
+              ],
+              "LU_glandular": [
+                "Absent"
+              ],
+              "LU_mucin": [
+                "Absent"
+              ],
+              "LU_neuroendocrine": [
+                "Absent"
+              ]
+            }
+          ],
+          "Mixed glandular and squamous morphology": [
+            {
+              "LU_invasion": [
+                "Present"
+              ],
+              "LU_glandular": [
+                "Present"
+              ],
+              "LU_keratin": [
+                "Present"
+              ]
+            },
+            {
+              "LU_invasion": [
+                "Present"
+              ],
+              "LU_glandular": [
+                "Present"
+              ],
+              "LU_bridges": [
+                "Present"
+              ]
+            },
+            {
+              "LU_invasion": [
+                "Present"
+              ],
+              "LU_mucin": [
+                "Present"
+              ],
+              "LU_keratin": [
+                "Present"
+              ]
+            }
+          ],
+          "Poorly differentiated carcinoma, lineage unresolved": [
+            {
+              "LU_invasion": [
+                "Present"
+              ],
+              "LU_solid": [
+                "Present"
+              ],
+              "LU_glandular": [
+                "Absent"
+              ],
+              "LU_mucin": [
+                "Absent"
+              ],
+              "LU_keratin": [
+                "Absent"
+              ],
+              "LU_bridges": [
+                "Absent"
+              ],
+              "LU_neuroendocrine": [
+                "Absent"
+              ],
+              "LU_atypia": [
+                "Marked"
+              ]
+            }
+          ],
+          "Other morphology / additional work-up required": [
+            {}
+          ],
+          "Indeterminate / insufficient evidence": [
+            {}
+          ]
+        }
+      }
+    },
+    "terminal_ids": [
+      "DX_LU_adeno",
+      "DX_LU_squamous",
+      "DX_LU_mixed",
+      "DX_LU_nsclc",
+      "DX_LU_other",
+      "DX_LU_indeterminate"
+    ],
+    "auxiliary_attributes": [
+      "Pleural and vascular invasion, with sampling and ancillary-stain caveats",
+      "Adenocarcinoma component proportions and subtype; mixed morphology does not establish adenosquamous carcinoma"
+    ],
+    "policy": {
+      "input": "Known organ and H&E morphology only; no diagnosis/report as routing input.",
+      "scope": "One target lesion or consistently tracked lesion region; multiple lesions need separate instances.",
+      "unknown": "Indeterminate and Not assessable never imply absence. A coarse root answer is not a diagnosis gate.",
+      "review": "Guards are necessary proposed research screening conditions, not sufficient clinical criteria. Choose other/indeterminate for conflict, inadequate sampling or ancillary testing.",
+      "grading": "Auxiliary attributes not yet encoded as traversal nodes."
+    }
+  },
+  "Brain": {
+    "version": "6.0-proposal",
+    "organ": "Brain",
+    "start_node": "BN_ROOT",
+    "review_node": "BN_REVIEW",
+    "nodes": {
+      "BN_ROOT": {
+        "node_id": "BN_ROOT",
+        "role": "observation",
+        "attribute": "ROOT",
+        "magnification": 5,
+        "question": "What broad tissue architecture is observed in the target region?",
+        "answer_options": [
+          "Fibrillary or diffuse",
+          "Round-cell rich",
+          "Dense cellular sheets",
+          "Necrosis-rich",
+          "Mixed or other",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Fibrillary or diffuse": "BN_infiltration",
+          "Round-cell rich": "BN_infiltration",
+          "Dense cellular sheets": "BN_infiltration",
+          "Necrosis-rich": "BN_infiltration",
+          "Mixed or other": "BN_infiltration",
+          "Indeterminate": "BN_infiltration",
+          "Not assessable": "BN_infiltration"
+        }
+      },
+      "BN_infiltration": {
+        "node_id": "BN_infiltration",
+        "role": "observation",
+        "attribute": "infiltration",
+        "magnification": 10,
+        "question": "Is infiltration of native brain parenchyma morphologically evident?",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Present": "BN_necrosis",
+          "Absent": "BN_necrosis",
+          "Indeterminate": "BN_necrosis",
+          "Not assessable": "BN_necrosis"
+        }
+      },
+      "BN_necrosis": {
+        "node_id": "BN_necrosis",
+        "role": "observation",
+        "attribute": "necrosis",
+        "magnification": 10,
+        "question": "Is tumor-associated necrosis visible?",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Present": "BN_pseudopalisading",
+          "Absent": "BN_fibrillary",
+          "Indeterminate": "BN_fibrillary",
+          "Not assessable": "BN_fibrillary"
+        }
+      },
+      "BN_pseudopalisading": {
+        "node_id": "BN_pseudopalisading",
+        "role": "observation",
+        "attribute": "pseudopalisading",
+        "magnification": 10,
+        "question": "Is pseudopalisading of tumor cells around necrosis evident?",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Present": "BN_fibrillary",
+          "Absent": "BN_fibrillary",
+          "Indeterminate": "BN_fibrillary",
+          "Not assessable": "BN_fibrillary"
+        },
+        "conditional_on": {
+          "node_id": "BN_necrosis",
+          "answers": [
+            "Present"
+          ]
+        }
+      },
+      "BN_fibrillary": {
+        "node_id": "BN_fibrillary",
+        "role": "observation",
+        "attribute": "fibrillary",
+        "magnification": 10,
+        "question": "Is a fibrillary glial background with astrocytic-like cellular processes visible?",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Present": "BN_cellularity",
+          "Absent": "BN_cellularity",
+          "Indeterminate": "BN_cellularity",
+          "Not assessable": "BN_cellularity"
+        }
+      },
+      "BN_cellularity": {
+        "node_id": "BN_cellularity",
+        "role": "observation",
+        "attribute": "cellularity",
+        "magnification": 20,
+        "question": "Is lesional hypercellularity evident?",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Present": "BN_round_nuclei",
+          "Absent": "BN_round_nuclei",
+          "Indeterminate": "BN_round_nuclei",
+          "Not assessable": "BN_round_nuclei"
+        }
+      },
+      "BN_round_nuclei": {
+        "node_id": "BN_round_nuclei",
+        "role": "observation",
+        "attribute": "round_nuclei",
+        "magnification": 20,
+        "question": "Are relatively uniform round nuclei with perinuclear clearing visible?",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Present": "BN_capillaries",
+          "Absent": "BN_capillaries",
+          "Indeterminate": "BN_capillaries",
+          "Not assessable": "BN_capillaries"
+        }
+      },
+      "BN_capillaries": {
+        "node_id": "BN_capillaries",
+        "role": "observation",
+        "attribute": "capillaries",
+        "magnification": 20,
+        "question": "Is a delicate branching capillary network associated with the lesional cells?",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Present": "BN_mvp",
+          "Absent": "BN_mvp",
+          "Indeterminate": "BN_mvp",
+          "Not assessable": "BN_mvp"
+        }
+      },
+      "BN_mvp": {
+        "node_id": "BN_mvp",
+        "role": "observation",
+        "attribute": "mvp",
+        "magnification": 20,
+        "question": "Is microvascular proliferation visible?",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Present": "BN_vascular_pattern",
+          "Absent": "BN_atypia",
+          "Indeterminate": "BN_atypia",
+          "Not assessable": "BN_atypia"
+        }
+      },
+      "BN_vascular_pattern": {
+        "node_id": "BN_vascular_pattern",
+        "role": "observation",
+        "attribute": "vascular_pattern",
+        "magnification": 20,
+        "question": "Which microvascular proliferation pattern is seen?",
+        "answer_options": [
+          "Glomeruloid",
+          "Multilayered",
+          "Mixed",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Glomeruloid": "BN_atypia",
+          "Multilayered": "BN_atypia",
+          "Mixed": "BN_atypia",
+          "Indeterminate": "BN_atypia",
+          "Not assessable": "BN_atypia"
+        },
+        "conditional_on": {
+          "node_id": "BN_mvp",
+          "answers": [
+            "Present"
+          ]
+        }
+      },
+      "BN_atypia": {
+        "node_id": "BN_atypia",
+        "role": "observation",
+        "attribute": "atypia",
+        "magnification": 40,
+        "question": "What is the degree of nuclear atypia?",
+        "answer_options": [
+          "Mild",
+          "Moderate",
+          "Marked",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Mild": "BN_mitoses",
+          "Moderate": "BN_mitoses",
+          "Marked": "BN_mitoses",
+          "Indeterminate": "BN_mitoses",
+          "Not assessable": "BN_mitoses"
+        }
+      },
+      "BN_mitoses": {
+        "node_id": "BN_mitoses",
+        "role": "observation",
+        "attribute": "mitoses",
+        "magnification": 40,
+        "question": "Are lesional mitotic figures observed?",
+        "answer_options": [
+          "Observed",
+          "Not observed",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Observed": "BN_REVIEW",
+          "Not observed": "BN_REVIEW",
+          "Indeterminate": "BN_REVIEW",
+          "Not assessable": "BN_REVIEW"
+        }
+      },
+      "DX_BN_astro": {
+        "node_id": "DX_BN_astro",
+        "role": "terminal",
+        "label": "Diffuse glioma with astrocytic-like morphology",
+        "provisional": true
+      },
+      "DX_BN_anaplastic": {
+        "node_id": "DX_BN_anaplastic",
+        "role": "terminal",
+        "label": "Diffuse glioma with high-grade morphology",
+        "provisional": true
+      },
+      "DX_BN_gbm": {
+        "node_id": "DX_BN_gbm",
+        "role": "terminal",
+        "label": "Glioblastoma-like morphology, not integrated WHO diagnosis",
+        "provisional": true
+      },
+      "DX_BN_glioma": {
+        "node_id": "DX_BN_glioma",
+        "role": "terminal",
+        "label": "Diffuse glioma, morphology subtype unresolved",
+        "provisional": true
+      },
+      "DX_BN_oligo": {
+        "node_id": "DX_BN_oligo",
+        "role": "terminal",
+        "label": "Diffuse glioma with oligodendroglial-like morphology",
+        "provisional": true
+      },
+      "DX_BN_mixed": {
+        "node_id": "DX_BN_mixed",
+        "role": "terminal",
+        "label": "Diffuse glioma with mixed morphology (historical label only)",
+        "provisional": true
+      },
+      "DX_BN_other": {
+        "node_id": "DX_BN_other",
+        "role": "terminal",
+        "label": "Other morphology / additional work-up required",
+        "provisional": true
+      },
+      "DX_BN_indeterminate": {
+        "node_id": "DX_BN_indeterminate",
+        "role": "terminal",
+        "label": "Indeterminate / insufficient evidence",
+        "provisional": true
+      },
+      "BN_REVIEW": {
+        "node_id": "BN_REVIEW",
+        "role": "review",
+        "attribute": "evidence_synthesis",
+        "magnification": null,
+        "question": "Which provisional morphology-based conclusion is supported by the accumulated observations?",
+        "answer_options": [
+          "Diffuse glioma with astrocytic-like morphology",
+          "Diffuse glioma with high-grade morphology",
+          "Glioblastoma-like morphology, not integrated WHO diagnosis",
+          "Diffuse glioma, morphology subtype unresolved",
+          "Diffuse glioma with oligodendroglial-like morphology",
+          "Diffuse glioma with mixed morphology (historical label only)",
+          "Other morphology / additional work-up required",
+          "Indeterminate / insufficient evidence"
+        ],
+        "next_question": {
+          "Diffuse glioma with astrocytic-like morphology": "DX_BN_astro",
+          "Diffuse glioma with high-grade morphology": "DX_BN_anaplastic",
+          "Glioblastoma-like morphology, not integrated WHO diagnosis": "DX_BN_gbm",
+          "Diffuse glioma, morphology subtype unresolved": "DX_BN_glioma",
+          "Diffuse glioma with oligodendroglial-like morphology": "DX_BN_oligo",
+          "Diffuse glioma with mixed morphology (historical label only)": "DX_BN_mixed",
+          "Other morphology / additional work-up required": "DX_BN_other",
+          "Indeterminate / insufficient evidence": "DX_BN_indeterminate"
+        },
+        "guards": {
+          "Diffuse glioma with astrocytic-like morphology": [
+            {
+              "BN_infiltration": [
+                "Present"
+              ],
+              "BN_fibrillary": [
+                "Present"
+              ],
+              "BN_round_nuclei": [
+                "Absent"
+              ],
+              "BN_necrosis": [
+                "Absent"
+              ],
+              "BN_mvp": [
+                "Absent"
+              ],
+              "BN_atypia": [
+                "Mild",
+                "Moderate"
+              ],
+              "BN_mitoses": [
+                "Not observed"
+              ]
+            }
+          ],
+          "Diffuse glioma with high-grade morphology": [
+            {
+              "BN_infiltration": [
+                "Present"
+              ],
+              "BN_cellularity": [
+                "Present"
+              ],
+              "BN_atypia": [
+                "Marked"
+              ],
+              "BN_mitoses": [
+                "Observed"
+              ],
+              "BN_necrosis": [
+                "Absent"
+              ],
+              "BN_mvp": [
+                "Absent"
+              ]
+            }
+          ],
+          "Glioblastoma-like morphology, not integrated WHO diagnosis": [
+            {
+              "BN_infiltration": [
+                "Present"
+              ],
+              "BN_necrosis": [
+                "Present"
+              ]
+            },
+            {
+              "BN_infiltration": [
+                "Present"
+              ],
+              "BN_mvp": [
+                "Present"
+              ]
+            }
+          ],
+          "Diffuse glioma, morphology subtype unresolved": [
+            {
+              "BN_infiltration": [
+                "Present"
+              ]
+            }
+          ],
+          "Diffuse glioma with oligodendroglial-like morphology": [
+            {
+              "BN_infiltration": [
+                "Present"
+              ],
+              "BN_round_nuclei": [
+                "Present"
+              ],
+              "BN_capillaries": [
+                "Present"
+              ],
+              "BN_fibrillary": [
+                "Absent"
+              ]
+            }
+          ],
+          "Diffuse glioma with mixed morphology (historical label only)": [
+            {
+              "BN_infiltration": [
+                "Present"
+              ],
+              "BN_round_nuclei": [
+                "Present"
+              ],
+              "BN_capillaries": [
+                "Present"
+              ],
+              "BN_fibrillary": [
+                "Present"
+              ]
+            }
+          ],
+          "Other morphology / additional work-up required": [
+            {}
+          ],
+          "Indeterminate / insufficient evidence": [
+            {}
+          ]
+        }
+      }
+    },
+    "terminal_ids": [
+      "DX_BN_astro",
+      "DX_BN_anaplastic",
+      "DX_BN_gbm",
+      "DX_BN_glioma",
+      "DX_BN_oligo",
+      "DX_BN_mixed",
+      "DX_BN_other",
+      "DX_BN_indeterminate"
+    ],
+    "auxiliary_attributes": [
+      "IDH status, 1p/19q codeletion and other molecular features: metadata only, not H&E questions",
+      "Historical TCGA diagnoses are not modern integrated WHO entities"
+    ],
+    "policy": {
+      "input": "Known organ and H&E morphology only; no diagnosis/report as routing input.",
+      "scope": "One target lesion or consistently tracked lesion region; multiple lesions need separate instances.",
+      "unknown": "Indeterminate and Not assessable never imply absence. A coarse root answer is not a diagnosis gate.",
+      "review": "Guards are necessary proposed research screening conditions, not sufficient clinical criteria. Choose other/indeterminate for conflict, inadequate sampling or ancillary testing.",
+      "grading": "Auxiliary attributes not yet encoded as traversal nodes."
+    }
+  },
+  "Uterus": {
+    "version": "6.0-proposal",
+    "organ": "Uterus",
+    "start_node": "UT_ROOT",
+    "review_node": "UT_REVIEW",
+    "nodes": {
+      "UT_ROOT": {
+        "node_id": "UT_ROOT",
+        "role": "observation",
+        "attribute": "ROOT",
+        "magnification": 5,
+        "question": "What broad tissue architecture is observed in the target region?",
+        "answer_options": [
+          "Glandular",
+          "Papillary",
+          "Tubulocystic",
+          "Solid",
+          "Spindle-rich or biphasic",
+          "Mixed or other",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Glandular": "UT_glandular",
+          "Papillary": "UT_glandular",
+          "Tubulocystic": "UT_glandular",
+          "Solid": "UT_glandular",
+          "Spindle-rich or biphasic": "UT_glandular",
+          "Mixed or other": "UT_glandular",
+          "Indeterminate": "UT_glandular",
+          "Not assessable": "UT_glandular"
+        }
+      },
+      "UT_glandular": {
+        "node_id": "UT_glandular",
+        "role": "observation",
+        "attribute": "glandular",
+        "magnification": 10,
+        "question": "Are crowded or confluent neoplastic glands visible?",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Present": "UT_gland_pattern",
+          "Absent": "UT_papillary",
+          "Indeterminate": "UT_papillary",
+          "Not assessable": "UT_papillary"
+        }
+      },
+      "UT_gland_pattern": {
+        "node_id": "UT_gland_pattern",
+        "role": "observation",
+        "attribute": "gland_pattern",
+        "magnification": 10,
+        "question": "Which glandular pattern is observed?",
+        "answer_options": [
+          "Back-to-back",
+          "Cribriform or confluent",
+          "Mixed glandular and solid",
+          "Other",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Back-to-back": "UT_papillary",
+          "Cribriform or confluent": "UT_papillary",
+          "Mixed glandular and solid": "UT_papillary",
+          "Other": "UT_papillary",
+          "Indeterminate": "UT_papillary",
+          "Not assessable": "UT_papillary"
+        },
+        "conditional_on": {
+          "node_id": "UT_glandular",
+          "answers": [
+            "Present"
+          ]
+        }
+      },
+      "UT_papillary": {
+        "node_id": "UT_papillary",
+        "role": "observation",
+        "attribute": "papillary",
+        "magnification": 10,
+        "question": "Are complex papillary or micropapillary structures visible?",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Present": "UT_solid",
+          "Absent": "UT_solid",
+          "Indeterminate": "UT_solid",
+          "Not assessable": "UT_solid"
+        }
+      },
+      "UT_solid": {
+        "node_id": "UT_solid",
+        "role": "observation",
+        "attribute": "solid",
+        "magnification": 10,
+        "question": "Is a solid epithelial tumor component visible?",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Present": "UT_biphasic",
+          "Absent": "UT_biphasic",
+          "Indeterminate": "UT_biphasic",
+          "Not assessable": "UT_biphasic"
+        }
+      },
+      "UT_biphasic": {
+        "node_id": "UT_biphasic",
+        "role": "observation",
+        "attribute": "biphasic",
+        "magnification": 10,
+        "question": "Are distinct epithelial and malignant mesenchymal-appearing components visible?",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Present": "UT_spindle_pattern",
+          "Absent": "UT_clear_cell",
+          "Indeterminate": "UT_clear_cell",
+          "Not assessable": "UT_clear_cell"
+        }
+      },
+      "UT_spindle_pattern": {
+        "node_id": "UT_spindle_pattern",
+        "role": "observation",
+        "attribute": "spindle_pattern",
+        "magnification": 10,
+        "question": "What is the mesenchymal-appearing architecture?",
+        "answer_options": [
+          "Spindle-cell",
+          "Pleomorphic",
+          "Mixed or other",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Spindle-cell": "UT_clear_cell",
+          "Pleomorphic": "UT_clear_cell",
+          "Mixed or other": "UT_clear_cell",
+          "Indeterminate": "UT_clear_cell",
+          "Not assessable": "UT_clear_cell"
+        },
+        "conditional_on": {
+          "node_id": "UT_biphasic",
+          "answers": [
+            "Present"
+          ]
+        }
+      },
+      "UT_clear_cell": {
+        "node_id": "UT_clear_cell",
+        "role": "observation",
+        "attribute": "clear_cell",
+        "magnification": 20,
+        "question": "Are clear or eosinophilic tumor cells with hobnail morphology visible?",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Present": "UT_clear_pattern",
+          "Absent": "UT_squamous",
+          "Indeterminate": "UT_squamous",
+          "Not assessable": "UT_squamous"
+        }
+      },
+      "UT_clear_pattern": {
+        "node_id": "UT_clear_pattern",
+        "role": "observation",
+        "attribute": "clear_pattern",
+        "magnification": 20,
+        "question": "Which clear-cell-associated architecture is observed?",
+        "answer_options": [
+          "Tubulocystic",
+          "Papillary",
+          "Solid",
+          "Mixed",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Tubulocystic": "UT_squamous",
+          "Papillary": "UT_squamous",
+          "Solid": "UT_squamous",
+          "Mixed": "UT_squamous",
+          "Indeterminate": "UT_squamous",
+          "Not assessable": "UT_squamous"
+        },
+        "conditional_on": {
+          "node_id": "UT_clear_cell",
+          "answers": [
+            "Present"
+          ]
+        }
+      },
+      "UT_squamous": {
+        "node_id": "UT_squamous",
+        "role": "observation",
+        "attribute": "squamous",
+        "magnification": 20,
+        "question": "Is squamous or morular differentiation visible?",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Present": "UT_atypia",
+          "Absent": "UT_atypia",
+          "Indeterminate": "UT_atypia",
+          "Not assessable": "UT_atypia"
+        }
+      },
+      "UT_atypia": {
+        "node_id": "UT_atypia",
+        "role": "observation",
+        "attribute": "atypia",
+        "magnification": 40,
+        "question": "What is the degree of nuclear atypia?",
+        "answer_options": [
+          "Mild",
+          "Moderate",
+          "Marked",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Mild": "UT_mitoses",
+          "Moderate": "UT_mitoses",
+          "Marked": "UT_mitoses",
+          "Indeterminate": "UT_mitoses",
+          "Not assessable": "UT_mitoses"
+        }
+      },
+      "UT_mitoses": {
+        "node_id": "UT_mitoses",
+        "role": "observation",
+        "attribute": "mitoses",
+        "magnification": 40,
+        "question": "Are lesional mitotic figures observed?",
+        "answer_options": [
+          "Observed",
+          "Not observed",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Observed": "UT_REVIEW",
+          "Not observed": "UT_REVIEW",
+          "Indeterminate": "UT_REVIEW",
+          "Not assessable": "UT_REVIEW"
+        }
+      },
+      "DX_UT_endometrioid": {
+        "node_id": "DX_UT_endometrioid",
+        "role": "terminal",
+        "label": "Endometrioid carcinoma-like morphology",
+        "provisional": true
+      },
+      "DX_UT_serous": {
+        "node_id": "DX_UT_serous",
+        "role": "terminal",
+        "label": "Serous carcinoma-like morphology",
+        "provisional": true
+      },
+      "DX_UT_clear": {
+        "node_id": "DX_UT_clear",
+        "role": "terminal",
+        "label": "Clear cell carcinoma-like morphology",
+        "provisional": true
+      },
+      "DX_UT_carcinosarcoma": {
+        "node_id": "DX_UT_carcinosarcoma",
+        "role": "terminal",
+        "label": "Carcinosarcoma-like morphology",
+        "provisional": true
+      },
+      "DX_UT_adeno_nos": {
+        "node_id": "DX_UT_adeno_nos",
+        "role": "terminal",
+        "label": "Gland-forming epithelial malignancy, subtype unresolved",
+        "provisional": true
+      },
+      "DX_UT_poorly": {
+        "node_id": "DX_UT_poorly",
+        "role": "terminal",
+        "label": "Poorly differentiated epithelial malignancy-like morphology",
+        "provisional": true
+      },
+      "DX_UT_other": {
+        "node_id": "DX_UT_other",
+        "role": "terminal",
+        "label": "Other morphology / additional work-up required",
+        "provisional": true
+      },
+      "DX_UT_indeterminate": {
+        "node_id": "DX_UT_indeterminate",
+        "role": "terminal",
+        "label": "Indeterminate / insufficient evidence",
+        "provisional": true
+      },
+      "UT_REVIEW": {
+        "node_id": "UT_REVIEW",
+        "role": "review",
+        "attribute": "evidence_synthesis",
+        "magnification": null,
+        "question": "Which provisional morphology-based conclusion is supported by the accumulated observations?",
+        "answer_options": [
+          "Endometrioid carcinoma-like morphology",
+          "Serous carcinoma-like morphology",
+          "Clear cell carcinoma-like morphology",
+          "Carcinosarcoma-like morphology",
+          "Gland-forming epithelial malignancy, subtype unresolved",
+          "Poorly differentiated epithelial malignancy-like morphology",
+          "Other morphology / additional work-up required",
+          "Indeterminate / insufficient evidence"
+        ],
+        "next_question": {
+          "Endometrioid carcinoma-like morphology": "DX_UT_endometrioid",
+          "Serous carcinoma-like morphology": "DX_UT_serous",
+          "Clear cell carcinoma-like morphology": "DX_UT_clear",
+          "Carcinosarcoma-like morphology": "DX_UT_carcinosarcoma",
+          "Gland-forming epithelial malignancy, subtype unresolved": "DX_UT_adeno_nos",
+          "Poorly differentiated epithelial malignancy-like morphology": "DX_UT_poorly",
+          "Other morphology / additional work-up required": "DX_UT_other",
+          "Indeterminate / insufficient evidence": "DX_UT_indeterminate"
+        },
+        "guards": {
+          "Endometrioid carcinoma-like morphology": [
+            {
+              "UT_glandular": [
+                "Present"
+              ],
+              "UT_gland_pattern": [
+                "Back-to-back",
+                "Cribriform or confluent",
+                "Mixed glandular and solid"
+              ],
+              "UT_clear_cell": [
+                "Absent"
+              ],
+              "UT_biphasic": [
+                "Absent"
+              ],
+              "UT_papillary": [
+                "Absent"
+              ]
+            }
+          ],
+          "Serous carcinoma-like morphology": [
+            {
+              "UT_papillary": [
+                "Present"
+              ],
+              "UT_atypia": [
+                "Marked"
+              ],
+              "UT_clear_cell": [
+                "Absent"
+              ],
+              "UT_biphasic": [
+                "Absent"
+              ]
+            }
+          ],
+          "Clear cell carcinoma-like morphology": [
+            {
+              "UT_clear_cell": [
+                "Present"
+              ],
+              "UT_clear_pattern": [
+                "Tubulocystic",
+                "Papillary",
+                "Solid",
+                "Mixed"
+              ],
+              "UT_atypia": [
+                "Moderate",
+                "Marked"
+              ],
+              "UT_biphasic": [
+                "Absent"
+              ]
+            }
+          ],
+          "Carcinosarcoma-like morphology": [
+            {
+              "UT_biphasic": [
+                "Present"
+              ],
+              "UT_spindle_pattern": [
+                "Spindle-cell",
+                "Pleomorphic",
+                "Mixed or other"
+              ]
+            }
+          ],
+          "Gland-forming epithelial malignancy, subtype unresolved": [
+            {
+              "UT_glandular": [
+                "Present"
+              ],
+              "UT_atypia": [
+                "Moderate",
+                "Marked"
+              ]
+            }
+          ],
+          "Poorly differentiated epithelial malignancy-like morphology": [
+            {
+              "UT_solid": [
+                "Present"
+              ],
+              "UT_glandular": [
+                "Absent"
+              ],
+              "UT_papillary": [
+                "Absent"
+              ],
+              "UT_clear_cell": [
+                "Absent"
+              ],
+              "UT_biphasic": [
+                "Absent"
+              ],
+              "UT_atypia": [
+                "Marked"
+              ]
+            }
+          ],
+          "Other morphology / additional work-up required": [
+            {}
+          ],
+          "Indeterminate / insufficient evidence": [
+            {}
+          ]
+        }
+      }
+    },
+    "terminal_ids": [
+      "DX_UT_endometrioid",
+      "DX_UT_serous",
+      "DX_UT_clear",
+      "DX_UT_carcinosarcoma",
+      "DX_UT_adeno_nos",
+      "DX_UT_poorly",
+      "DX_UT_other",
+      "DX_UT_indeterminate"
+    ],
+    "auxiliary_attributes": [
+      "Myometrial invasion and depth, LVSI, grade and component proportions; sampling-dependent",
+      "p53, MMR and POLE-based molecular classification: ancillary metadata only"
+    ],
+    "policy": {
+      "input": "Known organ and H&E morphology only; no diagnosis/report as routing input.",
+      "scope": "One target lesion or consistently tracked lesion region; multiple lesions need separate instances.",
+      "unknown": "Indeterminate and Not assessable never imply absence. A coarse root answer is not a diagnosis gate.",
+      "review": "Guards are necessary proposed research screening conditions, not sufficient clinical criteria. Choose other/indeterminate for conflict, inadequate sampling or ancillary testing.",
+      "grading": "Auxiliary attributes not yet encoded as traversal nodes."
+    }
+  },
+  "Esophagus": {
+    "version": "6.0-proposal",
+    "organ": "Esophagus",
+    "start_node": "ES_ROOT",
+    "review_node": "ES_REVIEW",
+    "nodes": {
+      "ES_ROOT": {
+        "node_id": "ES_ROOT",
+        "role": "observation",
+        "attribute": "ROOT",
+        "magnification": 5,
+        "question": "What broad tissue architecture is observed in the target region?",
+        "answer_options": [
+          "Glandular",
+          "Solid or nested",
+          "Surface epithelial",
+          "Mixed or other",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Glandular": "ES_invasion",
+          "Solid or nested": "ES_invasion",
+          "Surface epithelial": "ES_invasion",
+          "Mixed or other": "ES_invasion",
+          "Indeterminate": "ES_invasion",
+          "Not assessable": "ES_invasion"
+        }
+      },
+      "ES_invasion": {
+        "node_id": "ES_invasion",
+        "role": "observation",
+        "attribute": "invasion",
+        "magnification": 10,
+        "question": "Is destructive invasion beyond the surface epithelium evident?",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Present": "ES_invasion_layer",
+          "Absent": "ES_glandular",
+          "Indeterminate": "ES_glandular",
+          "Not assessable": "ES_glandular"
+        }
+      },
+      "ES_invasion_layer": {
+        "node_id": "ES_invasion_layer",
+        "role": "observation",
+        "attribute": "invasion_layer",
+        "magnification": 10,
+        "question": "What is the deepest unequivocally sampled invasive layer?",
+        "answer_options": [
+          "Lamina propria or muscularis mucosae",
+          "Submucosa",
+          "Muscularis propria",
+          "Adventitia",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Lamina propria or muscularis mucosae": "ES_glandular",
+          "Submucosa": "ES_glandular",
+          "Muscularis propria": "ES_glandular",
+          "Adventitia": "ES_glandular",
+          "Indeterminate": "ES_glandular",
+          "Not assessable": "ES_glandular"
+        },
+        "conditional_on": {
+          "node_id": "ES_invasion",
+          "answers": [
+            "Present"
+          ]
+        }
+      },
+      "ES_glandular": {
+        "node_id": "ES_glandular",
+        "role": "observation",
+        "attribute": "glandular",
+        "magnification": 10,
+        "question": "Are malignant glandular structures visible?",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Present": "ES_surface_atypia",
+          "Absent": "ES_surface_atypia",
+          "Indeterminate": "ES_surface_atypia",
+          "Not assessable": "ES_surface_atypia"
+        }
+      },
+      "ES_surface_atypia": {
+        "node_id": "ES_surface_atypia",
+        "role": "observation",
+        "attribute": "surface_atypia",
+        "magnification": 10,
+        "question": "Is atypical proliferation confined to surface epithelium observed?",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Present": "ES_epithelial_pattern",
+          "Absent": "ES_columnar",
+          "Indeterminate": "ES_columnar",
+          "Not assessable": "ES_columnar"
+        }
+      },
+      "ES_epithelial_pattern": {
+        "node_id": "ES_epithelial_pattern",
+        "role": "observation",
+        "attribute": "epithelial_pattern",
+        "magnification": 10,
+        "question": "Which epithelial pattern is observed?",
+        "answer_options": [
+          "Squamous",
+          "Glandular",
+          "Mixed",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Squamous": "ES_columnar",
+          "Glandular": "ES_columnar",
+          "Mixed": "ES_columnar",
+          "Indeterminate": "ES_columnar",
+          "Not assessable": "ES_columnar"
+        },
+        "conditional_on": {
+          "node_id": "ES_surface_atypia",
+          "answers": [
+            "Present"
+          ]
+        }
+      },
+      "ES_columnar": {
+        "node_id": "ES_columnar",
+        "role": "observation",
+        "attribute": "columnar",
+        "magnification": 10,
+        "question": "Is columnar mucosa present?",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Present": "ES_goblet",
+          "Absent": "ES_keratin",
+          "Indeterminate": "ES_keratin",
+          "Not assessable": "ES_keratin"
+        }
+      },
+      "ES_goblet": {
+        "node_id": "ES_goblet",
+        "role": "observation",
+        "attribute": "goblet",
+        "magnification": 20,
+        "question": "Are goblet cells visible in the columnar mucosa?",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Present": "ES_keratin",
+          "Absent": "ES_keratin",
+          "Indeterminate": "ES_keratin",
+          "Not assessable": "ES_keratin"
+        },
+        "conditional_on": {
+          "node_id": "ES_columnar",
+          "answers": [
+            "Present"
+          ]
+        }
+      },
+      "ES_keratin": {
+        "node_id": "ES_keratin",
+        "role": "observation",
+        "attribute": "keratin",
+        "magnification": 20,
+        "question": "Is keratinization evident in lesional cells?",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Present": "ES_keratin_pattern",
+          "Absent": "ES_bridges",
+          "Indeterminate": "ES_bridges",
+          "Not assessable": "ES_bridges"
+        }
+      },
+      "ES_keratin_pattern": {
+        "node_id": "ES_keratin_pattern",
+        "role": "observation",
+        "attribute": "keratin_pattern",
+        "magnification": 20,
+        "question": "Which keratinization pattern is present?",
+        "answer_options": [
+          "Keratin pearls",
+          "Individual cell keratinization",
+          "Both",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Keratin pearls": "ES_bridges",
+          "Individual cell keratinization": "ES_bridges",
+          "Both": "ES_bridges",
+          "Indeterminate": "ES_bridges",
+          "Not assessable": "ES_bridges"
+        },
+        "conditional_on": {
+          "node_id": "ES_keratin",
+          "answers": [
+            "Present"
+          ]
+        }
+      },
+      "ES_bridges": {
+        "node_id": "ES_bridges",
+        "role": "observation",
+        "attribute": "bridges",
+        "magnification": 40,
+        "question": "Are intercellular bridges between malignant cells visible?",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Present": "ES_atypia",
+          "Absent": "ES_atypia",
+          "Indeterminate": "ES_atypia",
+          "Not assessable": "ES_atypia"
+        }
+      },
+      "ES_atypia": {
+        "node_id": "ES_atypia",
+        "role": "observation",
+        "attribute": "atypia",
+        "magnification": 40,
+        "question": "What is the degree of nuclear atypia?",
+        "answer_options": [
+          "Mild",
+          "Moderate",
+          "Marked",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "Mild": "ES_REVIEW",
+          "Moderate": "ES_REVIEW",
+          "Marked": "ES_REVIEW",
+          "Indeterminate": "ES_REVIEW",
+          "Not assessable": "ES_REVIEW"
+        }
+      },
+      "DX_ES_adeno": {
+        "node_id": "DX_ES_adeno",
+        "role": "terminal",
+        "label": "Adenocarcinoma-like morphology",
+        "provisional": true
+      },
+      "DX_ES_squamous": {
+        "node_id": "DX_ES_squamous",
+        "role": "terminal",
+        "label": "Squamous cell carcinoma-like morphology",
+        "provisional": true
+      },
+      "DX_ES_in_situ": {
+        "node_id": "DX_ES_in_situ",
+        "role": "terminal",
+        "label": "Intraepithelial neoplasia-like morphology",
+        "provisional": true
+      },
+      "DX_ES_poorly": {
+        "node_id": "DX_ES_poorly",
+        "role": "terminal",
+        "label": "Poorly differentiated carcinoma, lineage unresolved",
+        "provisional": true
+      },
+      "DX_ES_other": {
+        "node_id": "DX_ES_other",
+        "role": "terminal",
+        "label": "Other morphology / additional work-up required",
+        "provisional": true
+      },
+      "DX_ES_indeterminate": {
+        "node_id": "DX_ES_indeterminate",
+        "role": "terminal",
+        "label": "Indeterminate / insufficient evidence",
+        "provisional": true
+      },
+      "ES_REVIEW": {
+        "node_id": "ES_REVIEW",
+        "role": "review",
+        "attribute": "evidence_synthesis",
+        "magnification": null,
+        "question": "Which provisional morphology-based conclusion is supported by the accumulated observations?",
+        "answer_options": [
+          "Adenocarcinoma-like morphology",
+          "Squamous cell carcinoma-like morphology",
+          "Intraepithelial neoplasia-like morphology",
+          "Poorly differentiated carcinoma, lineage unresolved",
+          "Other morphology / additional work-up required",
+          "Indeterminate / insufficient evidence"
+        ],
+        "next_question": {
+          "Adenocarcinoma-like morphology": "DX_ES_adeno",
+          "Squamous cell carcinoma-like morphology": "DX_ES_squamous",
+          "Intraepithelial neoplasia-like morphology": "DX_ES_in_situ",
+          "Poorly differentiated carcinoma, lineage unresolved": "DX_ES_poorly",
+          "Other morphology / additional work-up required": "DX_ES_other",
+          "Indeterminate / insufficient evidence": "DX_ES_indeterminate"
+        },
+        "guards": {
+          "Adenocarcinoma-like morphology": [
+            {
+              "ES_invasion": [
+                "Present"
+              ],
+              "ES_glandular": [
+                "Present"
+              ],
+              "ES_keratin": [
+                "Absent"
+              ],
+              "ES_bridges": [
+                "Absent"
+              ]
+            }
+          ],
+          "Squamous cell carcinoma-like morphology": [
+            {
+              "ES_invasion": [
+                "Present"
+              ],
+              "ES_keratin": [
+                "Present"
+              ],
+              "ES_glandular": [
+                "Absent"
+              ]
+            },
+            {
+              "ES_invasion": [
+                "Present"
+              ],
+              "ES_bridges": [
+                "Present"
+              ],
+              "ES_glandular": [
+                "Absent"
+              ]
+            }
+          ],
+          "Intraepithelial neoplasia-like morphology": [
+            {
+              "ES_invasion": [
+                "Absent"
+              ],
+              "ES_surface_atypia": [
+                "Present"
+              ],
+              "ES_epithelial_pattern": [
+                "Squamous",
+                "Glandular",
+                "Mixed"
+              ],
+              "ES_atypia": [
+                "Moderate",
+                "Marked"
+              ]
+            }
+          ],
+          "Poorly differentiated carcinoma, lineage unresolved": [
+            {
+              "ES_invasion": [
+                "Present"
+              ],
+              "ES_glandular": [
+                "Absent"
+              ],
+              "ES_keratin": [
+                "Absent"
+              ],
+              "ES_bridges": [
+                "Absent"
+              ],
+              "ES_atypia": [
+                "Marked"
+              ]
+            }
+          ],
+          "Other morphology / additional work-up required": [
+            {}
+          ],
+          "Indeterminate / insufficient evidence": [
+            {}
+          ]
+        }
+      }
+    },
+    "terminal_ids": [
+      "DX_ES_adeno",
+      "DX_ES_squamous",
+      "DX_ES_in_situ",
+      "DX_ES_poorly",
+      "DX_ES_other",
+      "DX_ES_indeterminate"
+    ],
+    "auxiliary_attributes": [
+      "Invasion depth, lymphovascular/perineural invasion, differentiation and Barrett-associated changes; separate characterization from type"
+    ],
+    "policy": {
+      "input": "Known organ and H&E morphology only; no diagnosis/report as routing input.",
+      "scope": "One target lesion or consistently tracked lesion region; multiple lesions need separate instances.",
+      "unknown": "Indeterminate and Not assessable never imply absence. A coarse root answer is not a diagnosis gate.",
+      "review": "Guards are necessary proposed research screening conditions, not sufficient clinical criteria. Choose other/indeterminate for conflict, inadequate sampling or ancillary testing.",
+      "grading": "Auxiliary attributes not yet encoded as traversal nodes."
+    }
+  }
+}

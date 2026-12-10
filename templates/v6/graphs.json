@@ -293,7 +293,7 @@
           "Not assessable"
         ],
         "next_question": {
-          "Present": "BR_nuclear_atypia",
+          "Present": "BR_duct_extent",
           "Absent": "BR_nuclear_atypia",
           "Indeterminate": "BR_nuclear_atypia",
           "Not assessable": "BR_nuclear_atypia"
@@ -428,8 +428,7 @@
                 "Present"
               ],
               "BR_invasive_pattern": [
-                "Irregular glands or nests",
-                "Both glandular and single-file components"
+                "Irregular glands or nests"
               ],
               "BR_single_file": [
                 "Absent"
@@ -485,6 +484,30 @@
               "BR_nuclear_atypia": [
                 "Moderate",
                 "Marked"
+              ]
+            },
+            {
+              "BR_invasion": [
+                "Absent"
+              ],
+              "BR_duct_proliferation": [
+                "Present"
+              ],
+              "BR_duct_architecture": [
+                "Solid",
+                "Cribriform",
+                "Papillary",
+                "Micropapillary",
+                "Mixed"
+              ],
+              "BR_duct_monotony": [
+                "Present"
+              ],
+              "BR_nuclear_atypia": [
+                "Mild"
+              ],
+              "BR_duct_extent": [
+                "More than 2 mm contiguous extent"
               ]
             }
           ],
@@ -559,6 +582,31 @@
           ],
           "Indeterminate / insufficient evidence": [
             {}
+          ]
+        }
+      },
+      "BR_duct_extent": {
+        "node_id": "BR_duct_extent",
+        "role": "observation",
+        "attribute": "duct_extent",
+        "magnification": 20,
+        "question": "What is the calibrated contiguous extent of the monotonous atypical intraductal proliferation across the sampled lesion?",
+        "answer_options": [
+          "More than 2 mm contiguous extent",
+          "2 mm or less",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "next_question": {
+          "More than 2 mm contiguous extent": "BR_nuclear_atypia",
+          "2 mm or less": "BR_nuclear_atypia",
+          "Indeterminate": "BR_nuclear_atypia",
+          "Not assessable": "BR_nuclear_atypia"
+        },
+        "conditional_on": {
+          "node_id": "BR_duct_monotony",
+          "answers": [
+            "Present"
           ]
         }
       }

@@ -2,15 +2,15 @@
   "version": "6.0-proposal",
   "organs": {
     "Breast": {
-      "observations": 15,
+      "observations": 16,
       "review_nodes": 1,
       "terminals": 9,
-      "answer_edges": 81,
-      "adaptive_observation_branches": 4,
-      "merge_nodes": 4,
+      "answer_edges": 85,
+      "adaptive_observation_branches": 5,
+      "merge_nodes": 5,
       "path_observations_min_max": [
         11,
-        15
+        16
       ],
       "all_terminals_guard_feasible": true,
       "all_root_answers_retain_all_terminals": true,

@@ -33,8 +33,7 @@
         "test": 168,
         "val": 90
       },
-      "report_matched": 855,
-      "cot_matched": 855
+      "report_matched": 855
     },
     "Lung": {
       "total": 807,
@@ -47,8 +46,7 @@
         "test": 152,
         "val": 85
       },
-      "report_matched": 807,
-      "cot_matched": 807
+      "report_matched": 807
     },
     "Brain": {
       "total": 460,
@@ -61,8 +59,7 @@
         "test": 83,
         "val": 42
       },
-      "report_matched": 460,
-      "cot_matched": 460
+      "report_matched": 460
     },
     "Uterus": {
       "total": 437,
@@ -75,8 +72,7 @@
         "test": 102,
         "val": 45
       },
-      "report_matched": 437,
-      "cot_matched": 437
+      "report_matched": 437
     },
     "Esophagus": {
       "total": 112,
@@ -88,18 +84,25 @@
         "test": 18,
         "val": 9
       },
-      "report_matched": 112,
-      "cot_matched": 112
+      "report_matched": 112
     }
   },
   "organ_project_conflicts": 0,
   "unknown_project_rows": 0,
   "report_matched": 2671,
-  "cot_matched": 2671,
-  "cot_project_conflicts": 0,
-  "cot_organ_conflicts": 0,
   "report_duplicate_wsi_keys": 0,
-  "cot_duplicate_wsi_keys": 0,
-  "manual_review_rows": 0,
-  "note": "TCGA project codes are taken from the curated manifest. A TCGA barcode alone does not identify the project. Project-to-organ mapping is explicit and auditable. Exact WSI-level matching is used for report/CoT joins."
+  "note": "TCGA project codes are taken from the curated manifest; barcode alone does not identify the project. Source WSI/report matching is distinct from candidate diagnosis routing and independent slide-level CoT verification.",
+  "version": "4.0",
+  "annotation_status": {
+    "routed_report_candidates": 2181,
+    "unresolved_or_conflicting": 490,
+    "report_candidate_training_records": {
+      "train": 746,
+      "val": 83,
+      "test": 201
+    },
+    "visual_verification": "not performed in this revision",
+    "unique_patient_barcodes": 2671,
+    "patient_barcodes_across_splits": 0
+  }
 }

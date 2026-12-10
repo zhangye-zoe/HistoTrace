@@ -34,3 +34,31 @@ const T=Object.fromEntries(['Breast','Lung','Brain','Uterus','Esophagus'].map(o=
 const {F,totals}=build(raw,T);
 for(const [p,c] of Object.entries(F)){const f=path.join(root,p);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,c)}
 console.log(JSON.stringify(totals,null,2));
+
+/* Refresh derived Explorer snapshot and cohort annotation summary on rebuild. */
+const examples={};
+for(const o of Object.keys(T)){
+  examples[o]={};
+  for(const row of JSON.parse(F['data/attributes/'+o.toLowerCase()+'.json'])){
+    if(row.split!=='train'||row.diagnosis_routing.status!=='report_candidate')continue;
+    const list=examples[o][row.diagnosis_routing.route_id]??=[];
+    if(list.length<2)list.push(row.id);
+  }
+}
+fs.writeFileSync(path.join(root,'explorer/examples.json'),JSON.stringify(examples,null,2)+'\n');
+const ep=path.join(root,'explorer/index.html');
+const oldHTML=fs.readFileSync(ep,'utf8');
+const start=oldHTML.indexOf('const data='),end=oldHTML.indexOf(';\nconst $=',start);
+if(start<0||end<0)throw Error('Explorer data marker missing');
+const snapshot='const data='+JSON.stringify(T).replace(/</g,'\\u003c')+',examples='+JSON.stringify(examples);
+fs.writeFileSync(ep,oldHTML.slice(0,start)+snapshot+oldHTML.slice(end));
+const sumPath=path.join(root,'data/summary.json'),sum=JSON.parse(fs.readFileSync(sumPath,'utf8'));
+const gs=JSON.parse(F['statistics/graph_summary.json']),patientMap=new Map();
+for(const [split,rows] of Object.entries(raw))for(const row of rows){
+  const patient=row.id.split('-').slice(0,3).join('-');
+  if(!patientMap.has(patient))patientMap.set(patient,new Set());
+  patientMap.get(patient).add(split);
+}
+const routed=Object.values(gs.organs).reduce((a,v)=>a+(v.routing_status.report_candidate||0),0);
+sum.annotation_status={routed_report_candidates:routed,unresolved_or_conflicting:totals.cases-routed,report_candidate_training_records:totals.candidate_training_records,visual_verification:'not performed in this revision',unique_patient_barcodes:patientMap.size,patient_barcodes_across_splits:[...patientMap.values()].filter(v=>v.size>1).length};
+fs.writeFileSync(sumPath,JSON.stringify(sum,null,2)+'\n');

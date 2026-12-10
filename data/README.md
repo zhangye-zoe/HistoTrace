@@ -19,7 +19,7 @@ The original annotation is immutable. Diagnosis routing prioritizes explicit his
 | Path | Purpose |
 |---|---|
 | `original_anotation.json` | Original 2,671 source reports and WSI IDs, unchanged |
-| `summary.json` | Original cohort metadata |
+| `summary.json` | Cohort metadata and v4 annotation status; old CoT-match counts removed |
 | `attributes/{organ}.json` | Case-level diagnosis candidates and extracted answers with exact report character spans (zero-based, end-exclusive UTF-16 indices) |
 | `candidate_paths/{organ}.json` | Every case, ordered template steps, applicability and visual review queue |
 | `training/{train,val,test}.jsonl` | Routed report candidates with at least one supported observation; split is inherited from the source |
@@ -32,7 +32,7 @@ Training JSONL contains only report-supported observations in template order. Th
 
 ## Rebuild
 
-Run `node build_dataset.mjs` from the repository root (Node.js 18+). It regenerates candidate attributes, paths, report-candidate split files, statistics and SVG diagrams from canonical templates. Automated checks verify source count, ID uniqueness, organ/project compatibility, answer vocabulary, condition order and exact source evidence offsets. They do not establish clinical correctness or visual validity.
+Run `node build_dataset.mjs` from the repository root (Node.js 18+). It regenerates candidate attributes, paths, report-candidate split files, statistics and SVG diagrams from canonical templates. Automated checks verify source count, ID uniqueness, organ/project compatibility, answer vocabulary, condition order and exact source evidence offsets. The current source has 2,671 unique patient barcodes and zero across-split patient barcode overlaps. The rebuild also refreshes the Explorer embedded templates and candidate examples. Automated checks do not establish clinical correctness or visual validity.
 
 ## Acknowledgments
 

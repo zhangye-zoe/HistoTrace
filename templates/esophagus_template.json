@@ -1,5 +1,5 @@
 {
-  "version": "4.0",
+  "version": "5.0",
   "organ": "Esophagus",
   "tcga_projects": [
     "ESCA"
@@ -662,5 +662,1166 @@
     "scope": "Case-level candidate evidence; independent slide/ROI verification required.",
     "missing": "Omit unsupported answers. Conditional steps require supported prerequisites.",
     "terminal": "Never copy the selected route into the morphology conclusion."
+  },
+  "graph": {
+    "version": "5.0",
+    "organ": "Esophagus",
+    "start_node": "ES_ROOT",
+    "nodes": {
+      "ES_ROOT": {
+        "node_id": "ES_ROOT",
+        "attribute": "tumor_architecture",
+        "question": "What is the dominant observable tissue growth pattern?",
+        "magnification": "5x",
+        "answer_options": [
+          "Infiltrative glandular structures",
+          "Keratinizing nests",
+          "Nonkeratinizing solid nests",
+          "Surface-confined epithelial atypia",
+          "Mixed or poorly differentiated growth",
+          "Other assessable architecture",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Select dominant viable target-tissue morphology at low power; never use report diagnosis. Mixed or uncertain morphology must not be forced into a diagnosis.",
+        "role": "observation",
+        "next_question": {
+          "Infiltrative glandular structures": "ES01_02",
+          "Keratinizing nests": "ES02_02",
+          "Nonkeratinizing solid nests": "ES02_02",
+          "Surface-confined epithelial atypia": "ES03_02",
+          "Mixed or poorly differentiated growth": "ES04_02",
+          "Other assessable architecture": "ES04_02",
+          "Indeterminate": "ES04_02",
+          "Not assessable": "ES04_02"
+        }
+      },
+      "ES01_02": {
+        "node_id": "ES01_02",
+        "attribute": "glandular_formation",
+        "question": "Are malignant glandular lumina visible?",
+        "magnification": "10x–20x",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant target tissue and adequate sampling required.",
+        "role": "observation",
+        "next_question": {
+          "Present": "ES01_03",
+          "Absent": "ES01_03",
+          "Indeterminate": "ES01_03",
+          "Not assessable": "ES01_03"
+        }
+      },
+      "ES01_03": {
+        "node_id": "ES01_03",
+        "attribute": "columnar_mucosa",
+        "question": "Is adjacent columnar-lined mucosa visible?",
+        "magnification": "10x–20x",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant target tissue and adequate sampling required.",
+        "role": "observation",
+        "next_question": {
+          "Present": "ES01_04",
+          "Absent": "ES01_05",
+          "Indeterminate": "ES01_05",
+          "Not assessable": "ES01_05"
+        }
+      },
+      "ES01_04": {
+        "node_id": "ES01_04",
+        "attribute": "goblet_cells",
+        "question": "Are goblet cells visible in adjacent columnar mucosa?",
+        "magnification": "20x",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant target tissue and adequate sampling required.",
+        "when": {
+          "node_id": "ES01_03",
+          "answer": "Present"
+        },
+        "role": "observation",
+        "next_question": {
+          "Present": "ES01_05",
+          "Absent": "ES01_05",
+          "Indeterminate": "ES01_05",
+          "Not assessable": "ES01_05"
+        }
+      },
+      "ES01_05": {
+        "node_id": "ES01_05",
+        "attribute": "invasion_layer",
+        "question": "What is the deepest involved wall layer visible on this slide?",
+        "magnification": "5x–10x",
+        "answer_options": [
+          "Epithelium only",
+          "Lamina propria or muscularis mucosae",
+          "Submucosa",
+          "Muscularis propria",
+          "Adventitia",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant anatomic interface must be represented; otherwise Not assessable.",
+        "role": "observation",
+        "next_question": {
+          "Epithelium only": "ES01_08",
+          "Lamina propria or muscularis mucosae": "ES01_08",
+          "Submucosa": "ES01_06",
+          "Muscularis propria": "ES01_07",
+          "Adventitia": "ES01_08",
+          "Indeterminate": "ES01_08",
+          "Not assessable": "ES01_08"
+        }
+      },
+      "ES01_06": {
+        "node_id": "ES01_06",
+        "attribute": "submucosal_interface",
+        "question": "Is the involved submucosal interface clearly represented?",
+        "magnification": "5x–10x",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant anatomic interface must be represented; otherwise Not assessable.",
+        "when": {
+          "node_id": "ES01_05",
+          "answer": "Submucosa"
+        },
+        "role": "observation",
+        "next_question": {
+          "Present": "ES01_08",
+          "Absent": "ES01_08",
+          "Indeterminate": "ES01_08",
+          "Not assessable": "ES01_08"
+        }
+      },
+      "ES01_07": {
+        "node_id": "ES01_07",
+        "attribute": "muscle_infiltration",
+        "question": "Are tumor cells interspersed between muscularis propria bundles?",
+        "magnification": "10x",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant anatomic interface must be represented; otherwise Not assessable.",
+        "when": {
+          "node_id": "ES01_05",
+          "answer": "Muscularis propria"
+        },
+        "role": "observation",
+        "next_question": {
+          "Present": "ES01_08",
+          "Absent": "ES01_08",
+          "Indeterminate": "ES01_08",
+          "Not assessable": "ES01_08"
+        }
+      },
+      "ES01_08": {
+        "node_id": "ES01_08",
+        "attribute": "perineural_invasion",
+        "question": "Is perineural invasion visible?",
+        "magnification": "20x–40x",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant vessels or nerves and viable tumor must be assessable; equivocal spaces are Indeterminate.",
+        "role": "observation",
+        "next_question": {
+          "Present": "ES01_09",
+          "Absent": "ES01_09",
+          "Indeterminate": "ES01_09",
+          "Not assessable": "ES01_09"
+        }
+      },
+      "ES01_09": {
+        "node_id": "ES01_09",
+        "attribute": "lymphovascular_invasion",
+        "question": "Is lymphovascular invasion visible?",
+        "magnification": "20x–40x",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant vessels or nerves and viable tumor must be assessable; equivocal spaces are Indeterminate.",
+        "role": "observation",
+        "next_question": {
+          "Present": "ES01_10",
+          "Absent": "ES01_10",
+          "Indeterminate": "ES01_10",
+          "Not assessable": "ES01_10"
+        }
+      },
+      "ES01_10": {
+        "node_id": "ES01_10",
+        "attribute": "differentiation",
+        "question": "What is the morphology-based differentiation category, if applicable?",
+        "magnification": "multi-scale",
+        "answer_options": [
+          "Well differentiated",
+          "Moderately differentiated",
+          "Poorly differentiated",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant target tissue and adequate sampling required.",
+        "role": "observation",
+        "next_question": {
+          "Well differentiated": "ES_REVIEW_ADENO",
+          "Moderately differentiated": "ES_REVIEW_ADENO",
+          "Poorly differentiated": "ES_REVIEW_ADENO",
+          "Indeterminate": "ES_REVIEW_ADENO",
+          "Not assessable": "ES_REVIEW_ADENO"
+        }
+      },
+      "ES_REVIEW_ADENO": {
+        "node_id": "ES_REVIEW_ADENO",
+        "role": "review",
+        "attribute": "evidence_synthesis",
+        "question": "Which provisional morphology-based conclusion is supported by the recorded H&E observations?",
+        "magnification": "multi-scale",
+        "answer_options": [
+          "Adenocarcinoma morphology",
+          "Other morphology / additional work-up required",
+          "Indeterminate / insufficient morphological evidence"
+        ],
+        "next_question": {
+          "Adenocarcinoma morphology": "DX_ES_adeno",
+          "Other morphology / additional work-up required": "DX_ES_other",
+          "Indeterminate / insufficient morphological evidence": "DX_ES_indeterminate"
+        },
+        "answer_guards": {
+          "Adenocarcinoma morphology": {
+            "all": [
+              {
+                "node_id": "ES_ROOT",
+                "answers": [
+                  "Infiltrative glandular structures"
+                ]
+              },
+              {
+                "node_id": "ES01_02",
+                "answers": [
+                  "Present"
+                ]
+              },
+              {
+                "node_id": "ES01_05",
+                "answers": [
+                  "Lamina propria or muscularis mucosae",
+                  "Submucosa",
+                  "Muscularis propria",
+                  "Adventitia"
+                ]
+              }
+            ]
+          }
+        },
+        "applicability": "Minimum observation guards are conservative research constraints, not sufficient clinical diagnostic criteria. Review all evidence and sampling; choose other or indeterminate if inconsistent or insufficient. Ancillary testing may be required."
+      },
+      "ES02_02": {
+        "node_id": "ES02_02",
+        "attribute": "keratinization",
+        "question": "Is keratinization visible?",
+        "magnification": "20x–40x",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant target tissue and adequate sampling required.",
+        "role": "observation",
+        "next_question": {
+          "Present": "ES02_03",
+          "Absent": "ES02_04",
+          "Indeterminate": "ES02_04",
+          "Not assessable": "ES02_04"
+        }
+      },
+      "ES02_03": {
+        "node_id": "ES02_03",
+        "attribute": "keratin_pattern",
+        "question": "Which keratinization pattern is visible?",
+        "magnification": "20x–40x",
+        "answer_options": [
+          "Keratin pearls",
+          "Individual cell keratinization",
+          "Both",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant target tissue and adequate sampling required.",
+        "when": {
+          "node_id": "ES02_02",
+          "answer": "Present"
+        },
+        "role": "observation",
+        "next_question": {
+          "Keratin pearls": "ES02_04",
+          "Individual cell keratinization": "ES02_04",
+          "Both": "ES02_04",
+          "Indeterminate": "ES02_04",
+          "Not assessable": "ES02_04"
+        }
+      },
+      "ES02_04": {
+        "node_id": "ES02_04",
+        "attribute": "intercellular_bridges",
+        "question": "Are intercellular bridges visible?",
+        "magnification": "40x",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant target tissue and adequate sampling required.",
+        "role": "observation",
+        "next_question": {
+          "Present": "ES02_05",
+          "Absent": "ES02_05",
+          "Indeterminate": "ES02_05",
+          "Not assessable": "ES02_05"
+        }
+      },
+      "ES02_05": {
+        "node_id": "ES02_05",
+        "attribute": "nuclear_atypia",
+        "question": "What is the degree of nuclear atypia?",
+        "magnification": "40x",
+        "answer_options": [
+          "Mild",
+          "Moderate",
+          "Marked",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant target tissue and adequate sampling required.",
+        "role": "observation",
+        "next_question": {
+          "Mild": "ES02_06",
+          "Moderate": "ES02_06",
+          "Marked": "ES02_06",
+          "Indeterminate": "ES02_06",
+          "Not assessable": "ES02_06"
+        }
+      },
+      "ES02_06": {
+        "node_id": "ES02_06",
+        "attribute": "invasion_layer",
+        "question": "What is the deepest involved wall layer visible on this slide?",
+        "magnification": "5x–10x",
+        "answer_options": [
+          "Epithelium only",
+          "Lamina propria or muscularis mucosae",
+          "Submucosa",
+          "Muscularis propria",
+          "Adventitia",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant anatomic interface must be represented; otherwise Not assessable.",
+        "role": "observation",
+        "next_question": {
+          "Epithelium only": "ES02_09",
+          "Lamina propria or muscularis mucosae": "ES02_09",
+          "Submucosa": "ES02_07",
+          "Muscularis propria": "ES02_08",
+          "Adventitia": "ES02_09",
+          "Indeterminate": "ES02_09",
+          "Not assessable": "ES02_09"
+        }
+      },
+      "ES02_07": {
+        "node_id": "ES02_07",
+        "attribute": "submucosal_interface",
+        "question": "Is the involved submucosal interface clearly represented?",
+        "magnification": "5x–10x",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant anatomic interface must be represented; otherwise Not assessable.",
+        "when": {
+          "node_id": "ES02_06",
+          "answer": "Submucosa"
+        },
+        "role": "observation",
+        "next_question": {
+          "Present": "ES02_09",
+          "Absent": "ES02_09",
+          "Indeterminate": "ES02_09",
+          "Not assessable": "ES02_09"
+        }
+      },
+      "ES02_08": {
+        "node_id": "ES02_08",
+        "attribute": "muscle_infiltration",
+        "question": "Are tumor cells interspersed between muscularis propria bundles?",
+        "magnification": "10x",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant anatomic interface must be represented; otherwise Not assessable.",
+        "when": {
+          "node_id": "ES02_06",
+          "answer": "Muscularis propria"
+        },
+        "role": "observation",
+        "next_question": {
+          "Present": "ES02_09",
+          "Absent": "ES02_09",
+          "Indeterminate": "ES02_09",
+          "Not assessable": "ES02_09"
+        }
+      },
+      "ES02_09": {
+        "node_id": "ES02_09",
+        "attribute": "perineural_invasion",
+        "question": "Is perineural invasion visible?",
+        "magnification": "20x–40x",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant vessels or nerves and viable tumor must be assessable; equivocal spaces are Indeterminate.",
+        "role": "observation",
+        "next_question": {
+          "Present": "ES02_10",
+          "Absent": "ES02_10",
+          "Indeterminate": "ES02_10",
+          "Not assessable": "ES02_10"
+        }
+      },
+      "ES02_10": {
+        "node_id": "ES02_10",
+        "attribute": "lymphovascular_invasion",
+        "question": "Is lymphovascular invasion visible?",
+        "magnification": "20x–40x",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant vessels or nerves and viable tumor must be assessable; equivocal spaces are Indeterminate.",
+        "role": "observation",
+        "next_question": {
+          "Present": "ES02_11",
+          "Absent": "ES02_11",
+          "Indeterminate": "ES02_11",
+          "Not assessable": "ES02_11"
+        }
+      },
+      "ES02_11": {
+        "node_id": "ES02_11",
+        "attribute": "differentiation",
+        "question": "What is the morphology-based differentiation category, if applicable?",
+        "magnification": "multi-scale",
+        "answer_options": [
+          "Well differentiated",
+          "Moderately differentiated",
+          "Poorly differentiated",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant target tissue and adequate sampling required.",
+        "role": "observation",
+        "next_question": {
+          "Well differentiated": "ES_REVIEW_SQUAMOUS",
+          "Moderately differentiated": "ES_REVIEW_SQUAMOUS",
+          "Poorly differentiated": "ES_REVIEW_SQUAMOUS",
+          "Indeterminate": "ES_REVIEW_SQUAMOUS",
+          "Not assessable": "ES_REVIEW_SQUAMOUS"
+        }
+      },
+      "ES_REVIEW_SQUAMOUS": {
+        "node_id": "ES_REVIEW_SQUAMOUS",
+        "role": "review",
+        "attribute": "evidence_synthesis",
+        "question": "Which provisional morphology-based conclusion is supported by the recorded H&E observations?",
+        "magnification": "multi-scale",
+        "answer_options": [
+          "Squamous cell carcinoma morphology",
+          "Other morphology / additional work-up required",
+          "Indeterminate / insufficient morphological evidence"
+        ],
+        "next_question": {
+          "Squamous cell carcinoma morphology": "DX_ES_squamous",
+          "Other morphology / additional work-up required": "DX_ES_other",
+          "Indeterminate / insufficient morphological evidence": "DX_ES_indeterminate"
+        },
+        "answer_guards": {
+          "Squamous cell carcinoma morphology": {
+            "all": [
+              {
+                "node_id": "ES_ROOT",
+                "answers": [
+                  "Keratinizing nests",
+                  "Nonkeratinizing solid nests"
+                ]
+              },
+              {
+                "any": [
+                  {
+                    "node_id": "ES02_02",
+                    "answers": [
+                      "Present"
+                    ]
+                  },
+                  {
+                    "node_id": "ES02_04",
+                    "answers": [
+                      "Present"
+                    ]
+                  }
+                ]
+              },
+              {
+                "node_id": "ES02_06",
+                "answers": [
+                  "Lamina propria or muscularis mucosae",
+                  "Submucosa",
+                  "Muscularis propria",
+                  "Adventitia"
+                ]
+              }
+            ]
+          }
+        },
+        "applicability": "Minimum observation guards are conservative research constraints, not sufficient clinical diagnostic criteria. Review all evidence and sampling; choose other or indeterminate if inconsistent or insufficient. Ancillary testing may be required."
+      },
+      "ES03_02": {
+        "node_id": "ES03_02",
+        "attribute": "epithelial_pattern",
+        "question": "Which epithelial morphology is present?",
+        "magnification": "10x–20x",
+        "answer_options": [
+          "Squamous",
+          "Glandular",
+          "Mixed",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant target tissue and adequate sampling required.",
+        "role": "observation",
+        "next_question": {
+          "Squamous": "ES03_03",
+          "Glandular": "ES03_03",
+          "Mixed": "ES03_03",
+          "Indeterminate": "ES03_03",
+          "Not assessable": "ES03_03"
+        }
+      },
+      "ES03_03": {
+        "node_id": "ES03_03",
+        "attribute": "invasion",
+        "question": "Is stromal invasion visible?",
+        "magnification": "10x–20x",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant target tissue and adequate sampling required.",
+        "role": "observation",
+        "next_question": {
+          "Present": "ES03_04",
+          "Absent": "ES03_04",
+          "Indeterminate": "ES03_04",
+          "Not assessable": "ES03_04"
+        }
+      },
+      "ES03_04": {
+        "node_id": "ES03_04",
+        "attribute": "nuclear_atypia",
+        "question": "What is the degree of nuclear atypia?",
+        "magnification": "40x",
+        "answer_options": [
+          "Mild",
+          "Moderate",
+          "Marked",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant target tissue and adequate sampling required.",
+        "role": "observation",
+        "next_question": {
+          "Mild": "ES03_05",
+          "Moderate": "ES03_05",
+          "Marked": "ES03_05",
+          "Indeterminate": "ES03_05",
+          "Not assessable": "ES03_05"
+        }
+      },
+      "ES03_05": {
+        "node_id": "ES03_05",
+        "attribute": "invasion_layer",
+        "question": "What is the deepest involved wall layer visible on this slide?",
+        "magnification": "5x–10x",
+        "answer_options": [
+          "Epithelium only",
+          "Lamina propria or muscularis mucosae",
+          "Submucosa",
+          "Muscularis propria",
+          "Adventitia",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant anatomic interface must be represented; otherwise Not assessable.",
+        "role": "observation",
+        "next_question": {
+          "Epithelium only": "ES_REVIEW_IN_SITU",
+          "Lamina propria or muscularis mucosae": "ES_REVIEW_IN_SITU",
+          "Submucosa": "ES_REVIEW_IN_SITU",
+          "Muscularis propria": "ES_REVIEW_IN_SITU",
+          "Adventitia": "ES_REVIEW_IN_SITU",
+          "Indeterminate": "ES_REVIEW_IN_SITU",
+          "Not assessable": "ES_REVIEW_IN_SITU"
+        }
+      },
+      "ES_REVIEW_IN_SITU": {
+        "node_id": "ES_REVIEW_IN_SITU",
+        "role": "review",
+        "attribute": "evidence_synthesis",
+        "question": "Which provisional morphology-based conclusion is supported by the recorded H&E observations?",
+        "magnification": "multi-scale",
+        "answer_options": [
+          "Intraepithelial neoplasia morphology",
+          "Other morphology / additional work-up required",
+          "Indeterminate / insufficient morphological evidence"
+        ],
+        "next_question": {
+          "Intraepithelial neoplasia morphology": "DX_ES_in_situ",
+          "Other morphology / additional work-up required": "DX_ES_other",
+          "Indeterminate / insufficient morphological evidence": "DX_ES_indeterminate"
+        },
+        "answer_guards": {
+          "Intraepithelial neoplasia morphology": {
+            "all": [
+              {
+                "node_id": "ES_ROOT",
+                "answers": [
+                  "Surface-confined epithelial atypia"
+                ]
+              },
+              {
+                "node_id": "ES03_03",
+                "answers": [
+                  "Absent"
+                ]
+              },
+              {
+                "node_id": "ES03_05",
+                "answers": [
+                  "Epithelium only"
+                ]
+              },
+              {
+                "node_id": "ES03_02",
+                "answers": [
+                  "Squamous",
+                  "Glandular",
+                  "Mixed"
+                ]
+              },
+              {
+                "node_id": "ES03_04",
+                "answers": [
+                  "Mild",
+                  "Moderate",
+                  "Marked"
+                ]
+              }
+            ]
+          }
+        },
+        "applicability": "Minimum observation guards are conservative research constraints, not sufficient clinical diagnostic criteria. Review all evidence and sampling; choose other or indeterminate if inconsistent or insufficient. Ancillary testing may be required."
+      },
+      "ES04_02": {
+        "node_id": "ES04_02",
+        "attribute": "glandular_formation",
+        "question": "Are malignant glandular lumina visible?",
+        "magnification": "20x",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant target tissue and adequate sampling required.",
+        "role": "observation",
+        "next_question": {
+          "Present": "ES04_03",
+          "Absent": "ES04_03",
+          "Indeterminate": "ES04_03",
+          "Not assessable": "ES04_03"
+        }
+      },
+      "ES04_03": {
+        "node_id": "ES04_03",
+        "attribute": "keratinization",
+        "question": "Is keratinization visible?",
+        "magnification": "20x–40x",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant target tissue and adequate sampling required.",
+        "role": "observation",
+        "next_question": {
+          "Present": "ES04_04",
+          "Absent": "ES04_04",
+          "Indeterminate": "ES04_04",
+          "Not assessable": "ES04_04"
+        }
+      },
+      "ES04_04": {
+        "node_id": "ES04_04",
+        "attribute": "nuclear_atypia",
+        "question": "What is the degree of nuclear atypia?",
+        "magnification": "40x",
+        "answer_options": [
+          "Mild",
+          "Moderate",
+          "Marked",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant target tissue and adequate sampling required.",
+        "role": "observation",
+        "next_question": {
+          "Mild": "ES04_05",
+          "Moderate": "ES04_05",
+          "Marked": "ES04_05",
+          "Indeterminate": "ES04_05",
+          "Not assessable": "ES04_05"
+        }
+      },
+      "ES04_05": {
+        "node_id": "ES04_05",
+        "attribute": "invasion_layer",
+        "question": "What is the deepest involved wall layer visible on this slide?",
+        "magnification": "5x–10x",
+        "answer_options": [
+          "Epithelium only",
+          "Lamina propria or muscularis mucosae",
+          "Submucosa",
+          "Muscularis propria",
+          "Adventitia",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant anatomic interface must be represented; otherwise Not assessable.",
+        "role": "observation",
+        "next_question": {
+          "Epithelium only": "ES04_08",
+          "Lamina propria or muscularis mucosae": "ES04_08",
+          "Submucosa": "ES04_06",
+          "Muscularis propria": "ES04_07",
+          "Adventitia": "ES04_08",
+          "Indeterminate": "ES04_08",
+          "Not assessable": "ES04_08"
+        }
+      },
+      "ES04_06": {
+        "node_id": "ES04_06",
+        "attribute": "submucosal_interface",
+        "question": "Is the involved submucosal interface clearly represented?",
+        "magnification": "5x–10x",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant anatomic interface must be represented; otherwise Not assessable.",
+        "when": {
+          "node_id": "ES04_05",
+          "answer": "Submucosa"
+        },
+        "role": "observation",
+        "next_question": {
+          "Present": "ES04_08",
+          "Absent": "ES04_08",
+          "Indeterminate": "ES04_08",
+          "Not assessable": "ES04_08"
+        }
+      },
+      "ES04_07": {
+        "node_id": "ES04_07",
+        "attribute": "muscle_infiltration",
+        "question": "Are tumor cells interspersed between muscularis propria bundles?",
+        "magnification": "10x",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant anatomic interface must be represented; otherwise Not assessable.",
+        "when": {
+          "node_id": "ES04_05",
+          "answer": "Muscularis propria"
+        },
+        "role": "observation",
+        "next_question": {
+          "Present": "ES04_08",
+          "Absent": "ES04_08",
+          "Indeterminate": "ES04_08",
+          "Not assessable": "ES04_08"
+        }
+      },
+      "ES04_08": {
+        "node_id": "ES04_08",
+        "attribute": "perineural_invasion",
+        "question": "Is perineural invasion visible?",
+        "magnification": "20x–40x",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant vessels or nerves and viable tumor must be assessable; equivocal spaces are Indeterminate.",
+        "role": "observation",
+        "next_question": {
+          "Present": "ES04_09",
+          "Absent": "ES04_09",
+          "Indeterminate": "ES04_09",
+          "Not assessable": "ES04_09"
+        }
+      },
+      "ES04_09": {
+        "node_id": "ES04_09",
+        "attribute": "lymphovascular_invasion",
+        "question": "Is lymphovascular invasion visible?",
+        "magnification": "20x–40x",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant vessels or nerves and viable tumor must be assessable; equivocal spaces are Indeterminate.",
+        "role": "observation",
+        "next_question": {
+          "Present": "ES04_10",
+          "Absent": "ES04_10",
+          "Indeterminate": "ES04_10",
+          "Not assessable": "ES04_10"
+        }
+      },
+      "ES04_10": {
+        "node_id": "ES04_10",
+        "attribute": "differentiation",
+        "question": "What is the morphology-based differentiation category, if applicable?",
+        "magnification": "multi-scale",
+        "answer_options": [
+          "Well differentiated",
+          "Moderately differentiated",
+          "Poorly differentiated",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant target tissue and adequate sampling required.",
+        "role": "observation",
+        "next_question": {
+          "Well differentiated": "ES_REVIEW_UNRESOLVED",
+          "Moderately differentiated": "ES_REVIEW_UNRESOLVED",
+          "Poorly differentiated": "ES_REVIEW_UNRESOLVED",
+          "Indeterminate": "ES_REVIEW_UNRESOLVED",
+          "Not assessable": "ES_REVIEW_UNRESOLVED"
+        }
+      },
+      "ES_REVIEW_UNRESOLVED": {
+        "node_id": "ES_REVIEW_UNRESOLVED",
+        "role": "review",
+        "attribute": "evidence_synthesis",
+        "question": "Which provisional morphology-based conclusion is supported by the recorded H&E observations?",
+        "magnification": "multi-scale",
+        "answer_options": [
+          "Poorly differentiated carcinoma, lineage unresolved",
+          "Other morphology / additional work-up required",
+          "Indeterminate / insufficient morphological evidence"
+        ],
+        "next_question": {
+          "Poorly differentiated carcinoma, lineage unresolved": "DX_ES_poorly",
+          "Other morphology / additional work-up required": "DX_ES_other",
+          "Indeterminate / insufficient morphological evidence": "DX_ES_indeterminate"
+        },
+        "answer_guards": {
+          "Poorly differentiated carcinoma, lineage unresolved": {
+            "all": [
+              {
+                "node_id": "ES_ROOT",
+                "answers": [
+                  "Mixed or poorly differentiated growth"
+                ]
+              },
+              {
+                "node_id": "ES04_02",
+                "answers": [
+                  "Absent"
+                ]
+              },
+              {
+                "node_id": "ES04_03",
+                "answers": [
+                  "Absent"
+                ]
+              },
+              {
+                "node_id": "ES04_04",
+                "answers": [
+                  "Marked"
+                ]
+              },
+              {
+                "node_id": "ES04_05",
+                "answers": [
+                  "Lamina propria or muscularis mucosae",
+                  "Submucosa",
+                  "Muscularis propria",
+                  "Adventitia"
+                ]
+              }
+            ]
+          }
+        },
+        "applicability": "Minimum observation guards are conservative research constraints, not sufficient clinical diagnostic criteria. Review all evidence and sampling; choose other or indeterminate if inconsistent or insufficient. Ancillary testing may be required."
+      },
+      "DX_ES_adeno": {
+        "node_id": "DX_ES_adeno",
+        "role": "terminal",
+        "diagnosis_id": "ES_adeno",
+        "label": "Adenocarcinoma morphology",
+        "provisional": true
+      },
+      "DX_ES_other": {
+        "node_id": "DX_ES_other",
+        "role": "terminal",
+        "diagnosis_id": "ES_other",
+        "label": "Other morphology / additional work-up required",
+        "provisional": true
+      },
+      "DX_ES_indeterminate": {
+        "node_id": "DX_ES_indeterminate",
+        "role": "terminal",
+        "diagnosis_id": "ES_indeterminate",
+        "label": "Indeterminate / insufficient morphological evidence",
+        "provisional": true
+      },
+      "DX_ES_squamous": {
+        "node_id": "DX_ES_squamous",
+        "role": "terminal",
+        "diagnosis_id": "ES_squamous",
+        "label": "Squamous cell carcinoma morphology",
+        "provisional": true
+      },
+      "DX_ES_in_situ": {
+        "node_id": "DX_ES_in_situ",
+        "role": "terminal",
+        "diagnosis_id": "ES_in_situ",
+        "label": "Intraepithelial neoplasia morphology",
+        "provisional": true
+      },
+      "DX_ES_poorly": {
+        "node_id": "DX_ES_poorly",
+        "role": "terminal",
+        "diagnosis_id": "ES_poorly",
+        "label": "Poorly differentiated carcinoma, lineage unresolved",
+        "provisional": true
+      }
+    },
+    "groups": [
+      {
+        "id": "ES_adeno",
+        "label": "Adenocarcinoma",
+        "label_zh": "食管腺癌",
+        "nodes": [
+          "ES01_02",
+          "ES01_03",
+          "ES01_04",
+          "ES01_05",
+          "ES01_06",
+          "ES01_07",
+          "ES01_08",
+          "ES01_09",
+          "ES01_10",
+          "ES_REVIEW_ADENO"
+        ],
+        "review_node": "ES_REVIEW_ADENO",
+        "entry": "ES01_02",
+        "root_answers": [
+          "Infiltrative glandular structures"
+        ]
+      },
+      {
+        "id": "ES_squamous",
+        "label": "Squamous cell carcinoma",
+        "label_zh": "食管鳞状细胞癌",
+        "nodes": [
+          "ES02_02",
+          "ES02_03",
+          "ES02_04",
+          "ES02_05",
+          "ES02_06",
+          "ES02_07",
+          "ES02_08",
+          "ES02_09",
+          "ES02_10",
+          "ES02_11",
+          "ES_REVIEW_SQUAMOUS"
+        ],
+        "review_node": "ES_REVIEW_SQUAMOUS",
+        "entry": "ES02_02",
+        "root_answers": [
+          "Keratinizing nests",
+          "Nonkeratinizing solid nests"
+        ]
+      },
+      {
+        "id": "ES_in_situ",
+        "label": "Intraepithelial neoplasia / in situ carcinoma",
+        "label_zh": "上皮内瘤变/原位癌",
+        "nodes": [
+          "ES03_02",
+          "ES03_03",
+          "ES03_04",
+          "ES03_05",
+          "ES_REVIEW_IN_SITU"
+        ],
+        "review_node": "ES_REVIEW_IN_SITU",
+        "entry": "ES03_02",
+        "root_answers": [
+          "Surface-confined epithelial atypia"
+        ]
+      },
+      {
+        "id": "ES_unresolved",
+        "label": "Unresolved / other esophageal diagnosis",
+        "label_zh": "其他或未确定食管诊断",
+        "nodes": [
+          "ES04_02",
+          "ES04_03",
+          "ES04_04",
+          "ES04_05",
+          "ES04_06",
+          "ES04_07",
+          "ES04_08",
+          "ES04_09",
+          "ES04_10",
+          "ES_REVIEW_UNRESOLVED"
+        ],
+        "review_node": "ES_REVIEW_UNRESOLVED",
+        "entry": "ES04_02",
+        "root_answers": [
+          "Mixed or poorly differentiated growth",
+          "Other assessable architecture",
+          "Indeterminate",
+          "Not assessable"
+        ]
+      }
+    ],
+    "source_node_map": {
+      "ES01_01": "ES_ROOT",
+      "ES01_02": "ES01_02",
+      "ES01_03": "ES01_03",
+      "ES01_04": "ES01_04",
+      "ES01_05": "ES01_05",
+      "ES01_06": "ES01_06",
+      "ES01_07": "ES01_07",
+      "ES01_08": "ES01_08",
+      "ES01_09": "ES01_09",
+      "ES01_10": "ES01_10",
+      "ES02_01": "ES_ROOT",
+      "ES02_02": "ES02_02",
+      "ES02_03": "ES02_03",
+      "ES02_04": "ES02_04",
+      "ES02_05": "ES02_05",
+      "ES02_06": "ES02_06",
+      "ES02_07": "ES02_07",
+      "ES02_08": "ES02_08",
+      "ES02_09": "ES02_09",
+      "ES02_10": "ES02_10",
+      "ES02_11": "ES02_11",
+      "ES03_01": "ES_ROOT",
+      "ES03_02": "ES03_02",
+      "ES03_03": "ES03_03",
+      "ES03_04": "ES03_04",
+      "ES03_05": "ES03_05",
+      "ES04_01": "ES_ROOT",
+      "ES04_02": "ES04_02",
+      "ES04_03": "ES04_03",
+      "ES04_04": "ES04_04",
+      "ES04_05": "ES04_05",
+      "ES04_06": "ES04_06",
+      "ES04_07": "ES04_07",
+      "ES04_08": "ES04_08",
+      "ES04_09": "ES04_09",
+      "ES04_10": "ES04_10"
+    },
+    "report_route_targets": {
+      "ES_adeno": [
+        "DX_ES_adeno"
+      ],
+      "ES_squamous": [
+        "DX_ES_squamous"
+      ],
+      "ES_in_situ": [
+        "DX_ES_in_situ"
+      ],
+      "ES_unresolved": [
+        "DX_ES_poorly"
+      ]
+    },
+    "terminal_ids": [
+      "DX_ES_adeno",
+      "DX_ES_other",
+      "DX_ES_indeterminate",
+      "DX_ES_squamous",
+      "DX_ES_in_situ",
+      "DX_ES_poorly"
+    ],
+    "policy": {
+      "input": "Known organ and H&E observations only. No report or diagnosis input.",
+      "unknown": "Unknown never equals absent; unavailable prerequisite bypasses a dependent question without asserting absence.",
+      "review": "Proposed minimum evidence guards are not expert-validated; other and indeterminate remain available.",
+      "output": "Provisional morphology only; brain endpoints are not molecular WHO diagnoses."
+    }
   }
 }

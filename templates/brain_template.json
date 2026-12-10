@@ -1,5 +1,5 @@
 {
-  "version": "4.0",
+  "version": "5.0",
   "organ": "Brain",
   "tcga_projects": [
     "LGG",
@@ -1197,5 +1197,1564 @@
     "WHO molecular grade",
     "IDH",
     "1p/19q"
-  ]
+  ],
+  "graph": {
+    "version": "5.0",
+    "organ": "Brain",
+    "start_node": "BN_ROOT",
+    "nodes": {
+      "BN_ROOT": {
+        "node_id": "BN_ROOT",
+        "attribute": "tumor_architecture",
+        "question": "What is the dominant observable tissue growth pattern?",
+        "magnification": "5x",
+        "answer_options": [
+          "Diffuse infiltrative fibrillary growth",
+          "Round nuclei with perinuclear clearing",
+          "Dense pleomorphic cellular sheets",
+          "Necrosis-dominant tumor region",
+          "Mixed fibrillary and round-cell morphology",
+          "Other assessable architecture",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Select dominant viable target-tissue morphology at low power; never use report diagnosis. Mixed or uncertain morphology must not be forced into a diagnosis.",
+        "role": "observation",
+        "next_question": {
+          "Diffuse infiltrative fibrillary growth": "BN01_02",
+          "Round nuclei with perinuclear clearing": "BN03_02",
+          "Dense pleomorphic cellular sheets": "BN01_02",
+          "Necrosis-dominant tumor region": "BN01_02",
+          "Mixed fibrillary and round-cell morphology": "BN04_02",
+          "Other assessable architecture": "BN07_02",
+          "Indeterminate": "BN07_02",
+          "Not assessable": "BN07_02"
+        }
+      },
+      "BN01_02": {
+        "node_id": "BN01_02",
+        "attribute": "infiltrative_growth",
+        "question": "Is infiltration of native brain visible?",
+        "magnification": "10x",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant target tissue and adequate sampling required.",
+        "role": "observation",
+        "next_question": {
+          "Present": "BN01_03",
+          "Absent": "BN01_03",
+          "Indeterminate": "BN01_03",
+          "Not assessable": "BN01_03"
+        }
+      },
+      "BN01_03": {
+        "node_id": "BN01_03",
+        "attribute": "nuclear_atypia",
+        "question": "What is the degree of nuclear atypia?",
+        "magnification": "40x",
+        "answer_options": [
+          "Mild",
+          "Moderate",
+          "Marked",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant target tissue and adequate sampling required.",
+        "role": "observation",
+        "next_question": {
+          "Mild": "BN01_04",
+          "Moderate": "BN01_04",
+          "Marked": "BN01_04",
+          "Indeterminate": "BN01_04",
+          "Not assessable": "BN01_04"
+        }
+      },
+      "BN01_04": {
+        "node_id": "BN01_04",
+        "attribute": "hypercellularity",
+        "question": "Is cellularity increased relative to native tissue?",
+        "magnification": "20x",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant target tissue and adequate sampling required.",
+        "role": "observation",
+        "next_question": {
+          "Present": "BN01_05",
+          "Absent": "BN01_05",
+          "Indeterminate": "BN01_05",
+          "Not assessable": "BN01_05"
+        }
+      },
+      "BN01_05": {
+        "node_id": "BN01_05",
+        "attribute": "mitotic_activity",
+        "question": "Are mitotic figures observed?",
+        "magnification": "40x",
+        "answer_options": [
+          "Not observed",
+          "Observed",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant target tissue and adequate sampling required.",
+        "role": "observation",
+        "next_question": {
+          "Not observed": "BN01_06",
+          "Observed": "BN01_06",
+          "Indeterminate": "BN01_06",
+          "Not assessable": "BN01_06"
+        }
+      },
+      "BN01_06": {
+        "node_id": "BN01_06",
+        "attribute": "necrosis",
+        "question": "Is tumor necrosis visible?",
+        "magnification": "10x",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant target tissue and adequate sampling required.",
+        "role": "observation",
+        "next_question": {
+          "Present": "BN01_07",
+          "Absent": "BN01_08",
+          "Indeterminate": "BN01_08",
+          "Not assessable": "BN01_08"
+        }
+      },
+      "BN01_07": {
+        "node_id": "BN01_07",
+        "attribute": "pseudopalisading",
+        "question": "Is pseudopalisading around necrosis visible?",
+        "magnification": "10x–20x",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant target tissue and adequate sampling required.",
+        "when": {
+          "node_id": "BN01_06",
+          "answer": "Present"
+        },
+        "role": "observation",
+        "next_question": {
+          "Present": "BN01_08",
+          "Absent": "BN01_08",
+          "Indeterminate": "BN01_08",
+          "Not assessable": "BN01_08"
+        }
+      },
+      "BN01_08": {
+        "node_id": "BN01_08",
+        "attribute": "microvascular_proliferation",
+        "question": "Is microvascular proliferation visible?",
+        "magnification": "20x–40x",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant target tissue and adequate sampling required.",
+        "role": "observation",
+        "next_question": {
+          "Present": "BN01_09",
+          "Absent": "BN_REVIEW_ASTRO",
+          "Indeterminate": "BN_REVIEW_ASTRO",
+          "Not assessable": "BN_REVIEW_ASTRO"
+        }
+      },
+      "BN01_09": {
+        "node_id": "BN01_09",
+        "attribute": "vascular_pattern",
+        "question": "Which vascular proliferation pattern is visible?",
+        "magnification": "20x",
+        "answer_options": [
+          "Glomeruloid",
+          "Multilayered",
+          "Mixed",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant target tissue and adequate sampling required.",
+        "when": {
+          "node_id": "BN01_08",
+          "answer": "Present"
+        },
+        "role": "observation",
+        "next_question": {
+          "Glomeruloid": "BN_REVIEW_ASTRO",
+          "Multilayered": "BN_REVIEW_ASTRO",
+          "Mixed": "BN_REVIEW_ASTRO",
+          "Indeterminate": "BN_REVIEW_ASTRO",
+          "Not assessable": "BN_REVIEW_ASTRO"
+        }
+      },
+      "BN_REVIEW_ASTRO": {
+        "node_id": "BN_REVIEW_ASTRO",
+        "role": "review",
+        "attribute": "evidence_synthesis",
+        "question": "Which provisional morphology-based conclusion is supported by the recorded H&E observations?",
+        "magnification": "multi-scale",
+        "answer_options": [
+          "Diffuse glioma with astrocytic morphology",
+          "Diffuse glioma with high-grade morphology",
+          "Glioblastoma-like morphology (not integrated WHO diagnosis)",
+          "Diffuse glioma, morphology subtype unresolved",
+          "Other morphology / additional work-up required",
+          "Indeterminate / insufficient morphological evidence"
+        ],
+        "next_question": {
+          "Diffuse glioma with astrocytic morphology": "DX_BN_astro",
+          "Diffuse glioma with high-grade morphology": "DX_BN_anaplastic",
+          "Glioblastoma-like morphology (not integrated WHO diagnosis)": "DX_BN_gbm",
+          "Diffuse glioma, morphology subtype unresolved": "DX_BN_glioma",
+          "Other morphology / additional work-up required": "DX_BN_other",
+          "Indeterminate / insufficient morphological evidence": "DX_BN_indeterminate"
+        },
+        "answer_guards": {
+          "Diffuse glioma with astrocytic morphology": {
+            "all": [
+              {
+                "node_id": "BN_ROOT",
+                "answers": [
+                  "Diffuse infiltrative fibrillary growth"
+                ]
+              },
+              {
+                "node_id": "BN01_02",
+                "answers": [
+                  "Present"
+                ]
+              },
+              {
+                "node_id": "BN01_06",
+                "answers": [
+                  "Absent"
+                ]
+              },
+              {
+                "node_id": "BN01_08",
+                "answers": [
+                  "Absent"
+                ]
+              },
+              {
+                "node_id": "BN01_05",
+                "answers": [
+                  "Not observed"
+                ]
+              },
+              {
+                "node_id": "BN01_03",
+                "answers": [
+                  "Mild",
+                  "Moderate"
+                ]
+              }
+            ]
+          },
+          "Diffuse glioma with high-grade morphology": {
+            "all": [
+              {
+                "node_id": "BN01_02",
+                "answers": [
+                  "Present"
+                ]
+              },
+              {
+                "node_id": "BN01_03",
+                "answers": [
+                  "Marked"
+                ]
+              },
+              {
+                "node_id": "BN01_04",
+                "answers": [
+                  "Present"
+                ]
+              },
+              {
+                "node_id": "BN01_05",
+                "answers": [
+                  "Observed"
+                ]
+              },
+              {
+                "node_id": "BN01_06",
+                "answers": [
+                  "Absent"
+                ]
+              },
+              {
+                "node_id": "BN01_08",
+                "answers": [
+                  "Absent"
+                ]
+              }
+            ]
+          },
+          "Glioblastoma-like morphology (not integrated WHO diagnosis)": {
+            "all": [
+              {
+                "node_id": "BN01_02",
+                "answers": [
+                  "Present"
+                ]
+              },
+              {
+                "any": [
+                  {
+                    "node_id": "BN01_06",
+                    "answers": [
+                      "Present"
+                    ]
+                  },
+                  {
+                    "node_id": "BN01_08",
+                    "answers": [
+                      "Present"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "Diffuse glioma, morphology subtype unresolved": {
+            "node_id": "BN01_02",
+            "answers": [
+              "Present"
+            ]
+          }
+        },
+        "applicability": "Minimum observation guards are conservative research constraints, not sufficient clinical diagnostic criteria. Review all evidence and sampling; choose other or indeterminate if inconsistent or insufficient. Ancillary testing may be required."
+      },
+      "BN03_02": {
+        "node_id": "BN03_02",
+        "attribute": "perinuclear_halo",
+        "question": "Are perinuclear halos prominent?",
+        "magnification": "20x",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant target tissue and adequate sampling required.",
+        "role": "observation",
+        "next_question": {
+          "Present": "BN03_03",
+          "Absent": "BN03_03",
+          "Indeterminate": "BN03_03",
+          "Not assessable": "BN03_03"
+        }
+      },
+      "BN03_03": {
+        "node_id": "BN03_03",
+        "attribute": "branching_capillaries",
+        "question": "Are delicate branching capillaries visible?",
+        "magnification": "20x",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant target tissue and adequate sampling required.",
+        "role": "observation",
+        "next_question": {
+          "Present": "BN03_04",
+          "Absent": "BN03_04",
+          "Indeterminate": "BN03_04",
+          "Not assessable": "BN03_04"
+        }
+      },
+      "BN03_04": {
+        "node_id": "BN03_04",
+        "attribute": "infiltrative_growth",
+        "question": "Is infiltration of native brain visible?",
+        "magnification": "10x",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant target tissue and adequate sampling required.",
+        "role": "observation",
+        "next_question": {
+          "Present": "BN03_05",
+          "Absent": "BN03_05",
+          "Indeterminate": "BN03_05",
+          "Not assessable": "BN03_05"
+        }
+      },
+      "BN03_05": {
+        "node_id": "BN03_05",
+        "attribute": "nuclear_atypia",
+        "question": "What is the degree of nuclear atypia?",
+        "magnification": "40x",
+        "answer_options": [
+          "Mild",
+          "Moderate",
+          "Marked",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant target tissue and adequate sampling required.",
+        "role": "observation",
+        "next_question": {
+          "Mild": "BN03_06",
+          "Moderate": "BN03_06",
+          "Marked": "BN03_06",
+          "Indeterminate": "BN03_06",
+          "Not assessable": "BN03_06"
+        }
+      },
+      "BN03_06": {
+        "node_id": "BN03_06",
+        "attribute": "hypercellularity",
+        "question": "Is cellularity increased relative to native tissue?",
+        "magnification": "20x",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant target tissue and adequate sampling required.",
+        "role": "observation",
+        "next_question": {
+          "Present": "BN03_07",
+          "Absent": "BN03_07",
+          "Indeterminate": "BN03_07",
+          "Not assessable": "BN03_07"
+        }
+      },
+      "BN03_07": {
+        "node_id": "BN03_07",
+        "attribute": "mitotic_activity",
+        "question": "Are mitotic figures observed?",
+        "magnification": "40x",
+        "answer_options": [
+          "Not observed",
+          "Observed",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant target tissue and adequate sampling required.",
+        "role": "observation",
+        "next_question": {
+          "Not observed": "BN03_08",
+          "Observed": "BN03_08",
+          "Indeterminate": "BN03_08",
+          "Not assessable": "BN03_08"
+        }
+      },
+      "BN03_08": {
+        "node_id": "BN03_08",
+        "attribute": "necrosis",
+        "question": "Is tumor necrosis visible?",
+        "magnification": "10x",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant target tissue and adequate sampling required.",
+        "role": "observation",
+        "next_question": {
+          "Present": "BN03_09",
+          "Absent": "BN03_10",
+          "Indeterminate": "BN03_10",
+          "Not assessable": "BN03_10"
+        }
+      },
+      "BN03_09": {
+        "node_id": "BN03_09",
+        "attribute": "pseudopalisading",
+        "question": "Is pseudopalisading around necrosis visible?",
+        "magnification": "10x–20x",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant target tissue and adequate sampling required.",
+        "when": {
+          "node_id": "BN03_08",
+          "answer": "Present"
+        },
+        "role": "observation",
+        "next_question": {
+          "Present": "BN03_10",
+          "Absent": "BN03_10",
+          "Indeterminate": "BN03_10",
+          "Not assessable": "BN03_10"
+        }
+      },
+      "BN03_10": {
+        "node_id": "BN03_10",
+        "attribute": "microvascular_proliferation",
+        "question": "Is microvascular proliferation visible?",
+        "magnification": "20x–40x",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant target tissue and adequate sampling required.",
+        "role": "observation",
+        "next_question": {
+          "Present": "BN03_11",
+          "Absent": "BN_REVIEW_OLIGO",
+          "Indeterminate": "BN_REVIEW_OLIGO",
+          "Not assessable": "BN_REVIEW_OLIGO"
+        }
+      },
+      "BN03_11": {
+        "node_id": "BN03_11",
+        "attribute": "vascular_pattern",
+        "question": "Which vascular proliferation pattern is visible?",
+        "magnification": "20x",
+        "answer_options": [
+          "Glomeruloid",
+          "Multilayered",
+          "Mixed",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant target tissue and adequate sampling required.",
+        "when": {
+          "node_id": "BN03_10",
+          "answer": "Present"
+        },
+        "role": "observation",
+        "next_question": {
+          "Glomeruloid": "BN_REVIEW_OLIGO",
+          "Multilayered": "BN_REVIEW_OLIGO",
+          "Mixed": "BN_REVIEW_OLIGO",
+          "Indeterminate": "BN_REVIEW_OLIGO",
+          "Not assessable": "BN_REVIEW_OLIGO"
+        }
+      },
+      "BN_REVIEW_OLIGO": {
+        "node_id": "BN_REVIEW_OLIGO",
+        "role": "review",
+        "attribute": "evidence_synthesis",
+        "question": "Which provisional morphology-based conclusion is supported by the recorded H&E observations?",
+        "magnification": "multi-scale",
+        "answer_options": [
+          "Diffuse glioma with oligodendroglial morphology",
+          "Diffuse glioma with high-grade morphology",
+          "Glioblastoma-like morphology (not integrated WHO diagnosis)",
+          "Diffuse glioma, morphology subtype unresolved",
+          "Other morphology / additional work-up required",
+          "Indeterminate / insufficient morphological evidence"
+        ],
+        "next_question": {
+          "Diffuse glioma with oligodendroglial morphology": "DX_BN_oligo",
+          "Diffuse glioma with high-grade morphology": "DX_BN_anaplastic",
+          "Glioblastoma-like morphology (not integrated WHO diagnosis)": "DX_BN_gbm",
+          "Diffuse glioma, morphology subtype unresolved": "DX_BN_glioma",
+          "Other morphology / additional work-up required": "DX_BN_other",
+          "Indeterminate / insufficient morphological evidence": "DX_BN_indeterminate"
+        },
+        "answer_guards": {
+          "Diffuse glioma with oligodendroglial morphology": {
+            "all": [
+              {
+                "node_id": "BN_ROOT",
+                "answers": [
+                  "Round nuclei with perinuclear clearing"
+                ]
+              },
+              {
+                "node_id": "BN03_04",
+                "answers": [
+                  "Present"
+                ]
+              },
+              {
+                "node_id": "BN03_02",
+                "answers": [
+                  "Present"
+                ]
+              },
+              {
+                "node_id": "BN03_03",
+                "answers": [
+                  "Present"
+                ]
+              }
+            ]
+          },
+          "Diffuse glioma with high-grade morphology": {
+            "all": [
+              {
+                "node_id": "BN03_04",
+                "answers": [
+                  "Present"
+                ]
+              },
+              {
+                "node_id": "BN03_05",
+                "answers": [
+                  "Marked"
+                ]
+              },
+              {
+                "node_id": "BN03_06",
+                "answers": [
+                  "Present"
+                ]
+              },
+              {
+                "node_id": "BN03_07",
+                "answers": [
+                  "Observed"
+                ]
+              },
+              {
+                "node_id": "BN03_08",
+                "answers": [
+                  "Absent"
+                ]
+              },
+              {
+                "node_id": "BN03_10",
+                "answers": [
+                  "Absent"
+                ]
+              }
+            ]
+          },
+          "Glioblastoma-like morphology (not integrated WHO diagnosis)": {
+            "all": [
+              {
+                "node_id": "BN03_04",
+                "answers": [
+                  "Present"
+                ]
+              },
+              {
+                "any": [
+                  {
+                    "node_id": "BN03_08",
+                    "answers": [
+                      "Present"
+                    ]
+                  },
+                  {
+                    "node_id": "BN03_10",
+                    "answers": [
+                      "Present"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "Diffuse glioma, morphology subtype unresolved": {
+            "node_id": "BN03_04",
+            "answers": [
+              "Present"
+            ]
+          }
+        },
+        "applicability": "Minimum observation guards are conservative research constraints, not sufficient clinical diagnostic criteria. Review all evidence and sampling; choose other or indeterminate if inconsistent or insufficient. Ancillary testing may be required."
+      },
+      "BN04_02": {
+        "node_id": "BN04_02",
+        "attribute": "infiltrative_growth",
+        "question": "Is infiltration of native brain visible?",
+        "magnification": "10x",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant target tissue and adequate sampling required.",
+        "role": "observation",
+        "next_question": {
+          "Present": "BN04_03",
+          "Absent": "BN04_03",
+          "Indeterminate": "BN04_03",
+          "Not assessable": "BN04_03"
+        }
+      },
+      "BN04_03": {
+        "node_id": "BN04_03",
+        "attribute": "perinuclear_halo",
+        "question": "Are perinuclear halos prominent?",
+        "magnification": "20x",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant target tissue and adequate sampling required.",
+        "role": "observation",
+        "next_question": {
+          "Present": "BN04_04",
+          "Absent": "BN04_04",
+          "Indeterminate": "BN04_04",
+          "Not assessable": "BN04_04"
+        }
+      },
+      "BN04_04": {
+        "node_id": "BN04_04",
+        "attribute": "branching_capillaries",
+        "question": "Are delicate branching capillaries visible?",
+        "magnification": "20x",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant target tissue and adequate sampling required.",
+        "role": "observation",
+        "next_question": {
+          "Present": "BN04_05",
+          "Absent": "BN04_05",
+          "Indeterminate": "BN04_05",
+          "Not assessable": "BN04_05"
+        }
+      },
+      "BN04_05": {
+        "node_id": "BN04_05",
+        "attribute": "nuclear_atypia",
+        "question": "What is the degree of nuclear atypia?",
+        "magnification": "40x",
+        "answer_options": [
+          "Mild",
+          "Moderate",
+          "Marked",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant target tissue and adequate sampling required.",
+        "role": "observation",
+        "next_question": {
+          "Mild": "BN04_06",
+          "Moderate": "BN04_06",
+          "Marked": "BN04_06",
+          "Indeterminate": "BN04_06",
+          "Not assessable": "BN04_06"
+        }
+      },
+      "BN04_06": {
+        "node_id": "BN04_06",
+        "attribute": "hypercellularity",
+        "question": "Is cellularity increased relative to native tissue?",
+        "magnification": "20x",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant target tissue and adequate sampling required.",
+        "role": "observation",
+        "next_question": {
+          "Present": "BN04_07",
+          "Absent": "BN04_07",
+          "Indeterminate": "BN04_07",
+          "Not assessable": "BN04_07"
+        }
+      },
+      "BN04_07": {
+        "node_id": "BN04_07",
+        "attribute": "mitotic_activity",
+        "question": "Are mitotic figures observed?",
+        "magnification": "40x",
+        "answer_options": [
+          "Not observed",
+          "Observed",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant target tissue and adequate sampling required.",
+        "role": "observation",
+        "next_question": {
+          "Not observed": "BN04_08",
+          "Observed": "BN04_08",
+          "Indeterminate": "BN04_08",
+          "Not assessable": "BN04_08"
+        }
+      },
+      "BN04_08": {
+        "node_id": "BN04_08",
+        "attribute": "necrosis",
+        "question": "Is tumor necrosis visible?",
+        "magnification": "10x",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant target tissue and adequate sampling required.",
+        "role": "observation",
+        "next_question": {
+          "Present": "BN04_09",
+          "Absent": "BN04_10",
+          "Indeterminate": "BN04_10",
+          "Not assessable": "BN04_10"
+        }
+      },
+      "BN04_09": {
+        "node_id": "BN04_09",
+        "attribute": "pseudopalisading",
+        "question": "Is pseudopalisading around necrosis visible?",
+        "magnification": "10x–20x",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant target tissue and adequate sampling required.",
+        "when": {
+          "node_id": "BN04_08",
+          "answer": "Present"
+        },
+        "role": "observation",
+        "next_question": {
+          "Present": "BN04_10",
+          "Absent": "BN04_10",
+          "Indeterminate": "BN04_10",
+          "Not assessable": "BN04_10"
+        }
+      },
+      "BN04_10": {
+        "node_id": "BN04_10",
+        "attribute": "microvascular_proliferation",
+        "question": "Is microvascular proliferation visible?",
+        "magnification": "20x–40x",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant target tissue and adequate sampling required.",
+        "role": "observation",
+        "next_question": {
+          "Present": "BN04_11",
+          "Absent": "BN_REVIEW_MIXED",
+          "Indeterminate": "BN_REVIEW_MIXED",
+          "Not assessable": "BN_REVIEW_MIXED"
+        }
+      },
+      "BN04_11": {
+        "node_id": "BN04_11",
+        "attribute": "vascular_pattern",
+        "question": "Which vascular proliferation pattern is visible?",
+        "magnification": "20x",
+        "answer_options": [
+          "Glomeruloid",
+          "Multilayered",
+          "Mixed",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant target tissue and adequate sampling required.",
+        "when": {
+          "node_id": "BN04_10",
+          "answer": "Present"
+        },
+        "role": "observation",
+        "next_question": {
+          "Glomeruloid": "BN_REVIEW_MIXED",
+          "Multilayered": "BN_REVIEW_MIXED",
+          "Mixed": "BN_REVIEW_MIXED",
+          "Indeterminate": "BN_REVIEW_MIXED",
+          "Not assessable": "BN_REVIEW_MIXED"
+        }
+      },
+      "BN_REVIEW_MIXED": {
+        "node_id": "BN_REVIEW_MIXED",
+        "role": "review",
+        "attribute": "evidence_synthesis",
+        "question": "Which provisional morphology-based conclusion is supported by the recorded H&E observations?",
+        "magnification": "multi-scale",
+        "answer_options": [
+          "Diffuse glioma with mixed morphology",
+          "Diffuse glioma with high-grade morphology",
+          "Glioblastoma-like morphology (not integrated WHO diagnosis)",
+          "Diffuse glioma, morphology subtype unresolved",
+          "Other morphology / additional work-up required",
+          "Indeterminate / insufficient morphological evidence"
+        ],
+        "next_question": {
+          "Diffuse glioma with mixed morphology": "DX_BN_mixed",
+          "Diffuse glioma with high-grade morphology": "DX_BN_anaplastic",
+          "Glioblastoma-like morphology (not integrated WHO diagnosis)": "DX_BN_gbm",
+          "Diffuse glioma, morphology subtype unresolved": "DX_BN_glioma",
+          "Other morphology / additional work-up required": "DX_BN_other",
+          "Indeterminate / insufficient morphological evidence": "DX_BN_indeterminate"
+        },
+        "answer_guards": {
+          "Diffuse glioma with mixed morphology": {
+            "all": [
+              {
+                "node_id": "BN_ROOT",
+                "answers": [
+                  "Mixed fibrillary and round-cell morphology"
+                ]
+              },
+              {
+                "node_id": "BN04_02",
+                "answers": [
+                  "Present"
+                ]
+              },
+              {
+                "node_id": "BN04_03",
+                "answers": [
+                  "Present"
+                ]
+              },
+              {
+                "node_id": "BN04_04",
+                "answers": [
+                  "Present"
+                ]
+              }
+            ]
+          },
+          "Diffuse glioma with high-grade morphology": {
+            "all": [
+              {
+                "node_id": "BN04_02",
+                "answers": [
+                  "Present"
+                ]
+              },
+              {
+                "node_id": "BN04_05",
+                "answers": [
+                  "Marked"
+                ]
+              },
+              {
+                "node_id": "BN04_06",
+                "answers": [
+                  "Present"
+                ]
+              },
+              {
+                "node_id": "BN04_07",
+                "answers": [
+                  "Observed"
+                ]
+              },
+              {
+                "node_id": "BN04_08",
+                "answers": [
+                  "Absent"
+                ]
+              },
+              {
+                "node_id": "BN04_10",
+                "answers": [
+                  "Absent"
+                ]
+              }
+            ]
+          },
+          "Glioblastoma-like morphology (not integrated WHO diagnosis)": {
+            "all": [
+              {
+                "node_id": "BN04_02",
+                "answers": [
+                  "Present"
+                ]
+              },
+              {
+                "any": [
+                  {
+                    "node_id": "BN04_08",
+                    "answers": [
+                      "Present"
+                    ]
+                  },
+                  {
+                    "node_id": "BN04_10",
+                    "answers": [
+                      "Present"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "Diffuse glioma, morphology subtype unresolved": {
+            "node_id": "BN04_02",
+            "answers": [
+              "Present"
+            ]
+          }
+        },
+        "applicability": "Minimum observation guards are conservative research constraints, not sufficient clinical diagnostic criteria. Review all evidence and sampling; choose other or indeterminate if inconsistent or insufficient. Ancillary testing may be required."
+      },
+      "BN07_02": {
+        "node_id": "BN07_02",
+        "attribute": "infiltrative_growth",
+        "question": "Is infiltration of native brain visible?",
+        "magnification": "10x",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant target tissue and adequate sampling required.",
+        "role": "observation",
+        "next_question": {
+          "Present": "BN07_03",
+          "Absent": "BN07_03",
+          "Indeterminate": "BN07_03",
+          "Not assessable": "BN07_03"
+        }
+      },
+      "BN07_03": {
+        "node_id": "BN07_03",
+        "attribute": "nuclear_atypia",
+        "question": "What is the degree of nuclear atypia?",
+        "magnification": "40x",
+        "answer_options": [
+          "Mild",
+          "Moderate",
+          "Marked",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant target tissue and adequate sampling required.",
+        "role": "observation",
+        "next_question": {
+          "Mild": "BN07_04",
+          "Moderate": "BN07_04",
+          "Marked": "BN07_04",
+          "Indeterminate": "BN07_04",
+          "Not assessable": "BN07_04"
+        }
+      },
+      "BN07_04": {
+        "node_id": "BN07_04",
+        "attribute": "hypercellularity",
+        "question": "Is cellularity increased relative to native tissue?",
+        "magnification": "20x",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant target tissue and adequate sampling required.",
+        "role": "observation",
+        "next_question": {
+          "Present": "BN07_05",
+          "Absent": "BN07_05",
+          "Indeterminate": "BN07_05",
+          "Not assessable": "BN07_05"
+        }
+      },
+      "BN07_05": {
+        "node_id": "BN07_05",
+        "attribute": "mitotic_activity",
+        "question": "Are mitotic figures observed?",
+        "magnification": "40x",
+        "answer_options": [
+          "Not observed",
+          "Observed",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant target tissue and adequate sampling required.",
+        "role": "observation",
+        "next_question": {
+          "Not observed": "BN07_06",
+          "Observed": "BN07_06",
+          "Indeterminate": "BN07_06",
+          "Not assessable": "BN07_06"
+        }
+      },
+      "BN07_06": {
+        "node_id": "BN07_06",
+        "attribute": "necrosis",
+        "question": "Is tumor necrosis visible?",
+        "magnification": "10x",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant target tissue and adequate sampling required.",
+        "role": "observation",
+        "next_question": {
+          "Present": "BN07_07",
+          "Absent": "BN07_08",
+          "Indeterminate": "BN07_08",
+          "Not assessable": "BN07_08"
+        }
+      },
+      "BN07_07": {
+        "node_id": "BN07_07",
+        "attribute": "pseudopalisading",
+        "question": "Is pseudopalisading around necrosis visible?",
+        "magnification": "10x–20x",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant target tissue and adequate sampling required.",
+        "when": {
+          "node_id": "BN07_06",
+          "answer": "Present"
+        },
+        "role": "observation",
+        "next_question": {
+          "Present": "BN07_08",
+          "Absent": "BN07_08",
+          "Indeterminate": "BN07_08",
+          "Not assessable": "BN07_08"
+        }
+      },
+      "BN07_08": {
+        "node_id": "BN07_08",
+        "attribute": "microvascular_proliferation",
+        "question": "Is microvascular proliferation visible?",
+        "magnification": "20x–40x",
+        "answer_options": [
+          "Present",
+          "Absent",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant target tissue and adequate sampling required.",
+        "role": "observation",
+        "next_question": {
+          "Present": "BN07_09",
+          "Absent": "BN_REVIEW_UNRESOLVED",
+          "Indeterminate": "BN_REVIEW_UNRESOLVED",
+          "Not assessable": "BN_REVIEW_UNRESOLVED"
+        }
+      },
+      "BN07_09": {
+        "node_id": "BN07_09",
+        "attribute": "vascular_pattern",
+        "question": "Which vascular proliferation pattern is visible?",
+        "magnification": "20x",
+        "answer_options": [
+          "Glomeruloid",
+          "Multilayered",
+          "Mixed",
+          "Indeterminate",
+          "Not assessable"
+        ],
+        "applicability": "Relevant target tissue and adequate sampling required.",
+        "when": {
+          "node_id": "BN07_08",
+          "answer": "Present"
+        },
+        "role": "observation",
+        "next_question": {
+          "Glomeruloid": "BN_REVIEW_UNRESOLVED",
+          "Multilayered": "BN_REVIEW_UNRESOLVED",
+          "Mixed": "BN_REVIEW_UNRESOLVED",
+          "Indeterminate": "BN_REVIEW_UNRESOLVED",
+          "Not assessable": "BN_REVIEW_UNRESOLVED"
+        }
+      },
+      "BN_REVIEW_UNRESOLVED": {
+        "node_id": "BN_REVIEW_UNRESOLVED",
+        "role": "review",
+        "attribute": "evidence_synthesis",
+        "question": "Which provisional morphology-based conclusion is supported by the recorded H&E observations?",
+        "magnification": "multi-scale",
+        "answer_options": [
+          "Diffuse glioma with high-grade morphology",
+          "Glioblastoma-like morphology (not integrated WHO diagnosis)",
+          "Diffuse glioma, morphology subtype unresolved",
+          "Other morphology / additional work-up required",
+          "Indeterminate / insufficient morphological evidence"
+        ],
+        "next_question": {
+          "Diffuse glioma with high-grade morphology": "DX_BN_anaplastic",
+          "Glioblastoma-like morphology (not integrated WHO diagnosis)": "DX_BN_gbm",
+          "Diffuse glioma, morphology subtype unresolved": "DX_BN_glioma",
+          "Other morphology / additional work-up required": "DX_BN_other",
+          "Indeterminate / insufficient morphological evidence": "DX_BN_indeterminate"
+        },
+        "answer_guards": {
+          "Diffuse glioma with high-grade morphology": {
+            "all": [
+              {
+                "node_id": "BN07_02",
+                "answers": [
+                  "Present"
+                ]
+              },
+              {
+                "node_id": "BN07_03",
+                "answers": [
+                  "Marked"
+                ]
+              },
+              {
+                "node_id": "BN07_04",
+                "answers": [
+                  "Present"
+                ]
+              },
+              {
+                "node_id": "BN07_05",
+                "answers": [
+                  "Observed"
+                ]
+              },
+              {
+                "node_id": "BN07_06",
+                "answers": [
+                  "Absent"
+                ]
+              },
+              {
+                "node_id": "BN07_08",
+                "answers": [
+                  "Absent"
+                ]
+              }
+            ]
+          },
+          "Glioblastoma-like morphology (not integrated WHO diagnosis)": {
+            "all": [
+              {
+                "node_id": "BN07_02",
+                "answers": [
+                  "Present"
+                ]
+              },
+              {
+                "any": [
+                  {
+                    "node_id": "BN07_06",
+                    "answers": [
+                      "Present"
+                    ]
+                  },
+                  {
+                    "node_id": "BN07_08",
+                    "answers": [
+                      "Present"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "Diffuse glioma, morphology subtype unresolved": {
+            "node_id": "BN07_02",
+            "answers": [
+              "Present"
+            ]
+          }
+        },
+        "applicability": "Minimum observation guards are conservative research constraints, not sufficient clinical diagnostic criteria. Review all evidence and sampling; choose other or indeterminate if inconsistent or insufficient. Ancillary testing may be required."
+      },
+      "DX_BN_astro": {
+        "node_id": "DX_BN_astro",
+        "role": "terminal",
+        "diagnosis_id": "BN_astro",
+        "label": "Diffuse glioma with astrocytic morphology",
+        "provisional": true
+      },
+      "DX_BN_anaplastic": {
+        "node_id": "DX_BN_anaplastic",
+        "role": "terminal",
+        "diagnosis_id": "BN_anaplastic",
+        "label": "Diffuse glioma with high-grade morphology",
+        "provisional": true
+      },
+      "DX_BN_gbm": {
+        "node_id": "DX_BN_gbm",
+        "role": "terminal",
+        "diagnosis_id": "BN_gbm",
+        "label": "Glioblastoma-like morphology (not integrated WHO diagnosis)",
+        "provisional": true
+      },
+      "DX_BN_glioma": {
+        "node_id": "DX_BN_glioma",
+        "role": "terminal",
+        "diagnosis_id": "BN_glioma",
+        "label": "Diffuse glioma, morphology subtype unresolved",
+        "provisional": true
+      },
+      "DX_BN_other": {
+        "node_id": "DX_BN_other",
+        "role": "terminal",
+        "diagnosis_id": "BN_other",
+        "label": "Other morphology / additional work-up required",
+        "provisional": true
+      },
+      "DX_BN_indeterminate": {
+        "node_id": "DX_BN_indeterminate",
+        "role": "terminal",
+        "diagnosis_id": "BN_indeterminate",
+        "label": "Indeterminate / insufficient morphological evidence",
+        "provisional": true
+      },
+      "DX_BN_oligo": {
+        "node_id": "DX_BN_oligo",
+        "role": "terminal",
+        "diagnosis_id": "BN_oligo",
+        "label": "Diffuse glioma with oligodendroglial morphology",
+        "provisional": true
+      },
+      "DX_BN_mixed": {
+        "node_id": "DX_BN_mixed",
+        "role": "terminal",
+        "diagnosis_id": "BN_mixed",
+        "label": "Diffuse glioma with mixed morphology",
+        "provisional": true
+      }
+    },
+    "groups": [
+      {
+        "id": "BN_astro",
+        "label": "Astrocytic morphology / historical astrocytoma",
+        "label_zh": "星形细胞形态/历史星形细胞瘤",
+        "nodes": [
+          "BN01_02",
+          "BN01_03",
+          "BN01_04",
+          "BN01_05",
+          "BN01_06",
+          "BN01_07",
+          "BN01_08",
+          "BN01_09",
+          "BN_REVIEW_ASTRO"
+        ],
+        "review_node": "BN_REVIEW_ASTRO",
+        "entry": "BN01_02",
+        "root_answers": [
+          "Diffuse infiltrative fibrillary growth",
+          "Dense pleomorphic cellular sheets",
+          "Necrosis-dominant tumor region"
+        ]
+      },
+      {
+        "id": "BN_oligo",
+        "label": "Oligodendroglial morphology / historical oligodendroglioma",
+        "label_zh": "少突胶质细胞形态/历史少突胶质细胞瘤",
+        "nodes": [
+          "BN03_02",
+          "BN03_03",
+          "BN03_04",
+          "BN03_05",
+          "BN03_06",
+          "BN03_07",
+          "BN03_08",
+          "BN03_09",
+          "BN03_10",
+          "BN03_11",
+          "BN_REVIEW_OLIGO"
+        ],
+        "review_node": "BN_REVIEW_OLIGO",
+        "entry": "BN03_02",
+        "root_answers": [
+          "Round nuclei with perinuclear clearing"
+        ]
+      },
+      {
+        "id": "BN_mixed",
+        "label": "Historical oligoastrocytoma / mixed glioma",
+        "label_zh": "历史少突星形细胞瘤/混合胶质瘤",
+        "nodes": [
+          "BN04_02",
+          "BN04_03",
+          "BN04_04",
+          "BN04_05",
+          "BN04_06",
+          "BN04_07",
+          "BN04_08",
+          "BN04_09",
+          "BN04_10",
+          "BN04_11",
+          "BN_REVIEW_MIXED"
+        ],
+        "review_node": "BN_REVIEW_MIXED",
+        "entry": "BN04_02",
+        "root_answers": [
+          "Mixed fibrillary and round-cell morphology"
+        ]
+      },
+      {
+        "id": "BN_unresolved",
+        "label": "Unresolved / other brain diagnosis",
+        "label_zh": "其他或未确定脑肿瘤诊断",
+        "nodes": [
+          "BN07_02",
+          "BN07_03",
+          "BN07_04",
+          "BN07_05",
+          "BN07_06",
+          "BN07_07",
+          "BN07_08",
+          "BN07_09",
+          "BN_REVIEW_UNRESOLVED"
+        ],
+        "review_node": "BN_REVIEW_UNRESOLVED",
+        "entry": "BN07_02",
+        "root_answers": [
+          "Other assessable architecture",
+          "Indeterminate",
+          "Not assessable"
+        ]
+      }
+    ],
+    "source_node_map": {
+      "BN01_01": "BN_ROOT",
+      "BN01_02": "BN01_02",
+      "BN01_03": "BN01_03",
+      "BN01_04": "BN01_04",
+      "BN01_05": "BN01_05",
+      "BN01_06": "BN01_06",
+      "BN01_07": "BN01_07",
+      "BN01_08": "BN01_08",
+      "BN01_09": "BN01_09",
+      "BN02_01": "BN_ROOT",
+      "BN03_01": "BN_ROOT",
+      "BN03_02": "BN03_02",
+      "BN03_03": "BN03_03",
+      "BN03_04": "BN03_04",
+      "BN03_05": "BN03_05",
+      "BN03_06": "BN03_06",
+      "BN03_07": "BN03_07",
+      "BN03_08": "BN03_08",
+      "BN03_09": "BN03_09",
+      "BN03_10": "BN03_10",
+      "BN03_11": "BN03_11",
+      "BN04_01": "BN_ROOT",
+      "BN04_02": "BN04_02",
+      "BN04_03": "BN04_03",
+      "BN04_04": "BN04_04",
+      "BN04_05": "BN04_05",
+      "BN04_06": "BN04_06",
+      "BN04_07": "BN04_07",
+      "BN04_08": "BN04_08",
+      "BN04_09": "BN04_09",
+      "BN04_10": "BN04_10",
+      "BN04_11": "BN04_11",
+      "BN05_01": "BN_ROOT",
+      "BN06_01": "BN_ROOT",
+      "BN07_01": "BN_ROOT",
+      "BN07_02": "BN07_02",
+      "BN07_03": "BN07_03",
+      "BN07_04": "BN07_04",
+      "BN07_05": "BN07_05",
+      "BN07_06": "BN07_06",
+      "BN07_07": "BN07_07",
+      "BN07_08": "BN07_08",
+      "BN07_09": "BN07_09",
+      "BN02_02": "BN01_02",
+      "BN02_03": "BN01_03",
+      "BN02_04": "BN01_04",
+      "BN02_05": "BN01_05",
+      "BN02_06": "BN01_06",
+      "BN02_07": "BN01_07",
+      "BN02_08": "BN01_08",
+      "BN02_09": "BN01_09",
+      "BN05_02": "BN01_02",
+      "BN05_03": "BN01_03",
+      "BN05_04": "BN01_04",
+      "BN05_05": "BN01_05",
+      "BN05_06": "BN01_06",
+      "BN05_07": "BN01_07",
+      "BN05_08": "BN01_08",
+      "BN05_09": "BN01_09",
+      "BN06_02": "BN01_02",
+      "BN06_03": "BN01_03",
+      "BN06_04": "BN01_04",
+      "BN06_05": "BN01_05",
+      "BN06_06": "BN01_06",
+      "BN06_07": "BN01_07",
+      "BN06_08": "BN01_08",
+      "BN06_09": "BN01_09"
+    },
+    "report_route_targets": {
+      "BN_astro": [
+        "DX_BN_astro",
+        "DX_BN_anaplastic",
+        "DX_BN_gbm",
+        "DX_BN_glioma"
+      ],
+      "BN_oligo": [
+        "DX_BN_oligo",
+        "DX_BN_anaplastic",
+        "DX_BN_gbm",
+        "DX_BN_glioma"
+      ],
+      "BN_mixed": [
+        "DX_BN_mixed",
+        "DX_BN_anaplastic",
+        "DX_BN_gbm",
+        "DX_BN_glioma"
+      ],
+      "BN_unresolved": [
+        "DX_BN_anaplastic",
+        "DX_BN_gbm",
+        "DX_BN_glioma"
+      ],
+      "BN_anaplastic": [
+        "DX_BN_anaplastic"
+      ],
+      "BN_gbm": [
+        "DX_BN_gbm"
+      ],
+      "BN_glioma": [
+        "DX_BN_glioma"
+      ]
+    },
+    "terminal_ids": [
+      "DX_BN_astro",
+      "DX_BN_anaplastic",
+      "DX_BN_gbm",
+      "DX_BN_glioma",
+      "DX_BN_other",
+      "DX_BN_indeterminate",
+      "DX_BN_oligo",
+      "DX_BN_mixed"
+    ],
+    "policy": {
+      "input": "Known organ and H&E observations only. No report or diagnosis input.",
+      "unknown": "Unknown never equals absent; unavailable prerequisite bypasses a dependent question without asserting absence.",
+      "review": "Proposed minimum evidence guards are not expert-validated; other and indeterminate remain available.",
+      "output": "Provisional morphology only; brain endpoints are not molecular WHO diagnoses."
+    }
+  }
 }

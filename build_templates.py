@@ -1,4 +1,4 @@
-"""Rebuild derived HistoTrace v4 data, statistics and diagrams from canonical templates."""
+"""Rebuild HistoTrace v5 graph-derived data, statistics, diagrams and Explorer."""
 from pathlib import Path
 import subprocess
 if __name__ == "__main__":

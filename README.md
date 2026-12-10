@@ -1,31 +1,32 @@
 # HistoTrace
 
-**Diagnosis-specific, evidence-grounded pathology reasoning**
+**Image-first, answer-labelled diagnostic reasoning for H&E whole-slide images**
 
-HistoTrace is a research dataset and construction framework for multi-scale diagnostic reasoning in H&E whole-slide images. Version 4.0 introduces diagnosis-specific annotation routes with independently supported morphological observations.
+HistoTrace is a research dataset and construction framework for multi-scale morphological reasoning. Version 5.0 unifies diagnosis-specific observation templates into one directed acyclic decision graph (DAG) per organ. A known organ and image observations are sufficient to navigate the graph: a report diagnosis is never needed to choose a next question.
 
-[Interactive Explorer](https://zhangye-zoe.com/HistoTrace/explorer/) · [Dataset guide](data/README.md) · [Templates](templates/) · [Statistics](statistics/graph_summary.json) · [Diagrams](diagrams/)
+[Interactive Explorer](https://zhangye-zoe.com/HistoTrace/explorer/) · [Dataset guide](data/README.md) · [Canonical templates](templates/) · [Statistics](statistics/graph_summary.json) · [SVG graphs](diagrams/)
 
-## Dataset and current status
+## Graph structure and cohort
 
-| Organ | Cases | Diagnosis routes | Observation nodes | Routed report candidates | Records with supported observations |
+| Organ | WSI–report pairs | Graph questions | Answer edges | Morphology endpoints (incl. fallbacks) | Legacy observation nodes mapped |
 |---|---:|---:|---:|---:|---:|
-| Breast | 855 | 8 | 56 | 705 | 325 |
-| Lung | 807 | 5 | 51 | 624 | 390 |
-| Brain | 460 | 7 | 67 | 388 | 136 |
-| Uterus | 437 | 6 | 48 | 394 | 143 |
-| Esophagus | 112 | 4 | 36 | 70 | 36 |
+| Breast | 855 | 57 | 242 | 9 | 56 |
+| Lung | 807 | 52 | 220 | 6 | 51 |
+| Brain | 460 | 41 | 183 | 8 | 67 |
+| Uterus | 437 | 49 | 205 | 8 | 48 |
+| Esophagus | 112 | 37 | 168 | 6 | 36 |
+| **Total** | **2,671** | **236** | **1,018** | **37** | **258** |
 
-The original 2,671 WSI–report pairs span eight TCGA projects. Source splits are 1,877 train, 271 validation and 523 test. Generated report-candidate training counts: {"train":746,"val":83,"test":201}. These are not visually verified CoTs. Conflicting or unclassified reports remain in the unresolved route. No TCGA project label is used to select a diagnosis.
+Questions include the common entry and evidence-review nodes. Every question answer has exactly one explicit destination; terminals have no outgoing edges. Other morphology and indeterminate are available endpoints. Review guards are conservative, proposed minimum evidence constraints, not sufficient or expert-validated clinical diagnostic criteria. Brain endpoints are historical H&E morphology categories, not integrated molecular WHO diagnoses. See [validation notes](statistics/validation.md).
 
 ## Construction and inference
 
-1. Route each report to a diagnosis-specific annotation template, or the unresolved route.
-2. Extract explicitly supported report attributes with exact source spans. Keep conflicting evidence separately.
-3. Traverse ordered observations; activate conditional nodes only when their prerequisite is supported. Send unsupported nodes for visual review.
-4. Verify H&E observations and RoIs before promoting them to final CoT supervision. Do not infer morphology from a diagnostic label.
+1. Start at the organ graph's shared low-power morphology question. Follow `next_question[answer]` using only observations made on the WSI and ROIs.
+2. Record question, answer, next question, magnification and independently verified visual evidence; use explicit unknown options where relevant. Conditional branches are encoded as answer transitions, not diagnosis shortcuts.
+3. The final review selects a provisional morphology endpoint compatible with accumulated observations. A report diagnosis may be used as an annotation target for review, not as an inference input or a forced path.
+4. Report evidence extraction produces sparse candidate supervision and the contiguous graph prefix (which stops at the first missing or conflicting answer). Do not concatenate unsupported sparse observations into CoTs. Verify slide/ROI correspondence before promoting any path to final training supervision.
 
-The report diagnosis is a **construction-only target**. In WSI inference, the ground-truth route must not be provided to the model. The explorer demonstrates route-conditioned annotation, not automatic diagnosis. Brain routes are historical morphology categories rather than modern integrated WHO diagnoses.
+The source contains 2,671 WSI–report pairs across eight TCGA projects (1,877 train / 271 val / 523 test). The current report-only rebuild has 7 cases with a nonempty contiguous graph prefix (14 transitions), zero complete expert-verified paths, and 1,034 auxiliary report-candidate records (749/83/202). These numbers are not visual annotation completion rates. The other cases require image review beginning at the shared root.
 
 ## Quick start
 
@@ -35,7 +36,8 @@ cd HistoTrace
 node build_dataset.mjs
 python -m http.server 8000
 ```
-Open http://localhost:8000/explorer/. See [data/README.md](data/README.md) for the data layout and limitations.
+
+Open http://localhost:8000/explorer/. Select an organ and optionally highlight an endpoint. Highlighting does not influence the simulator. The Explorer, generated diagrams and data builder use the same canonical graph. See [data/README.md](data/README.md) for schema changes and limitations.
 
 ## Acknowledgments
 

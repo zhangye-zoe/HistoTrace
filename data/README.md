@@ -1,39 +1,38 @@
-# HistoTrace · Dataset construction (v4.0)
+# HistoTrace · Dataset construction (v5.0)
 
-[Project overview](../README.md)
+[Project overview](../README.md) · [Canonical templates](../templates/) · [Graph validation](../statistics/validation.md)
 
-## Cohort and routing
+## Canonical graph
 
-| Organ | Cases | Diagnosis routes | Observation nodes | Routed report candidates | Records with supported observations |
-|---|---:|---:|---:|---:|---:|
-| Breast | 855 | 8 | 56 | 705 | 325 |
-| Lung | 807 | 5 | 51 | 624 | 390 |
-| Brain | 460 | 7 | 67 | 388 | 136 |
-| Uterus | 437 | 6 | 48 | 394 | 143 |
-| Esophagus | 112 | 4 | 36 | 70 | 36 |
-
-The original annotation is immutable. Diagnosis routing prioritizes explicit histology fields, diagnosis sections, then microscopic sections; ambiguous, missing or conflicting matches are unresolved. Rules are deliberately conservative and are **not expert-validated**. Historical brain labels are annotation categories only; molecular status and integrated WHO entities cannot be derived from H&E alone.
+Each organ template contains a `graph` object with a shared `start_node`, `nodes`, `groups`, `terminal_ids` and a `source_node_map` covering all v4 observations. For every question, `answer_options` defines the vocabulary and `next_question[answer]` defines the exact next node. Review nodes also have `answer_guards`: these encode minimum evidence conditions for selecting a provisional endpoint. Other and indeterminate are unguarded. Graphs are acyclic. The retained `routes` and source `nodes` are legacy **report-extraction plans** only; they cannot select a route during image inference. Graph version 5.0 has 236 questions, 1,018 answer transitions and 37 terminal IDs across five organs.
 
 ## Data layout
 
 | Path | Purpose |
 |---|---|
-| `original_anotation.json` | Original 2,671 source reports and WSI IDs, unchanged |
-| `summary.json` | Cohort metadata and v4 annotation status; old CoT-match counts removed |
-| `attributes/{organ}.json` | Case-level diagnosis candidates and extracted answers with exact report character spans (zero-based, end-exclusive UTF-16 indices) |
-| `candidate_paths/{organ}.json` | Every case, ordered template steps, applicability and visual review queue |
-| `training/{train,val,test}.jsonl` | Routed report candidates with at least one supported observation; split is inherited from the source |
+| `original_anotation.json` | Original 2,671 source records; immutable. |
+| `summary.json` | Source cohort and v5 graph annotation status. |
+| `attributes/{organ}.json` | Legacy report extraction and graph-node evidence candidates; explicit source offsets. |
+| `candidate_paths/{organ}.json` | One image-first candidate per source WSI, shared entry, contiguous prefix and next unresolved question. |
+| `training/{train,val,test}.jsonl` | Auxiliary report-candidate records; NOT final verified CoT data. |
+| `../statistics/{organ}_paths.json` | Complete graph answer maps and separate report route counts. |
 
-## Evidence and applicability
+## Candidate schema and safeguards
 
-A supported answer must match the node vocabulary and have explicit textual evidence or a narrowly defined report entailment. Report support does not establish that the feature appears in the indexed WSI. No missing answer is imputed from diagnosis; absent means an explicit negative report finding, not missing evidence. Each candidate path has one of five step statuses: supported, pending_visual, conditional_pending, not_applicable, conflict. Conditional steps are never treated as supported without a supported prerequisite. Unsupported answers are omitted rather than stored as null. Extracted evidence is retained separately even when a condition is pending. Every diagnosis conclusion remains unverified.
+- `steps` in candidate_paths and `observations` in training JSONL represent only a contiguous prefix from the shared root. Each step contains node ID, question, selected answer, next question ID, magnification and supervision provenance. A missing or conflicting report answer stops traversal. `next_question` gives the next question requiring visual review. `terminal_id` remains null in this report-only build.
+- `report_annotation_plan` and `report_candidate_observations` retain the prior diagnosis-conditioned report supervision separately; these are sparse candidate observations, not an actual graph trace. Their legacy IDs are mapped to canonical graph nodes. The report route/target is annotation metadata, never a model input. Do not treat successive sparse observations as direct edges.
+- `graph_evidence` contains explicit report evidence for graph questions independently of the report diagnosis route. Evidence spans are exact UTF-16 character offsets. Report support does not establish WSI-level presence; visually verify each slide and ROI. No unobserved answer is filled in from diagnosis, no missing answer is interpreted as absence, and no report-only review node chooses a terminal.
+- Source splits remain immutable; the image_path spelling is retained. Reports, report target IDs and source TCGA project labels are not inference inputs. Only the known organ and observed morphology may determine graph traversal. Actual WSI/ROI inspection, expert review, and feature availability audit are required before publication/training on completed paths.
 
-Training JSONL contains only report-supported observations in template order. These are sparse observation supervision, not contiguous verified reasoning chains; do not treat adjacent retained observations as direct template transitions. target_route_id is a target label, not a model input. Never use reports or ground-truth routing labels as test-time inputs. Unresolved routes and records with no supported observations are excluded from the report-candidate training subset but remain in full case files. The source image_path spelling is preserved for compatibility; resolve it against actual image storage. Review report extraction, slide/ROI correspondence, patient-level split integrity and feature availability before training or publication.
+## Report-only rebuild
 
-## Rebuild
+| Split | Auxiliary records |
+|---|---:|
+| Train | 749 |
+| Val | 83 |
+| Test | 202 |
+| Total | 1,034 |
 
-Run `node build_dataset.mjs` from the repository root (Node.js 18+). It regenerates candidate attributes, paths, report-candidate split files, statistics and SVG diagrams from canonical templates. Automated checks verify source count, ID uniqueness, organ/project compatibility, answer vocabulary, condition order and exact source evidence offsets. The current source has 2,671 unique patient barcodes and zero across-split patient barcode overlaps. The rebuild also refreshes the Explorer embedded templates and candidate examples. Automated checks do not establish clinical correctness or visual validity.
+Only 7 cases (14 steps) currently have a nonempty contiguous report-supported graph prefix. No complete paths are generated without visual verification. This is a limitation of the available report evidence and extraction rules, not a claim that other cases lack morphology. The templates and guards are proposed research design, not clinically validated rules.
 
-## Acknowledgments
-
-See [project overview](../README.md#acknowledgments).
+Run `node build_dataset.mjs` (Node 18+) to validate all canonical graphs, regenerate data/statistics/SVGs and bundle the Explorer from its layout and app sources. `python build_templates.py` is a wrapper. Automated tests do not establish clinical validity.

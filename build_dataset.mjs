@@ -1,6 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {compileGraph,validateGraph,traverse} from './graph_model.mjs';
+import {graphSVG} from './graph_view.mjs';
 const root=path.dirname(fileURLToPath(import.meta.url));
 function build(raw,T){
 const F={},stats={},tr={train:[],val:[],test:[]},seen=new Set(),all=Object.entries(raw).flatMap(([s,a])=>a.map(r=>({...r,s:s==="valid"?"val":s}))),J=x=>JSON.stringify(x,null,2)+"\n";
@@ -21,44 +23,52 @@ if(a==="growth_pattern"&&n.answer_options.includes("Acinar"))scan("\\b(?:predomi
 if(a==="growth_pattern"&&n.answer_options.includes("Present"))scan("\\blepidic (?:growth|pattern)\\s*(?:is\\s+|:\\s*)?(present|identified|observed|absent|not identified)\\b",m=>/absent|not/i.test(m[1])?"Absent":"Present");
 if(a==="dcis_architecture")scan("\\b(?:dcis|ductal carcinoma in situ)\\s*[,;:]?\\s*(?:architecture\\s*:\\s*)?(solid|cribriform|papillary|micropapillary)\\s*(?:type|pattern|architecture)\\b",m=>m[1][0].toUpperCase()+m[1].slice(1).toLowerCase());
 if(a==="keratin_pattern")scan("\\bkeratin pearls\\s*(?:are\\s+|:\\s*)?(?:present|identified|seen|observed)\\b","Keratin pearls");
+if(a==="tumor_architecture"&&n.node_id.endsWith("_ROOT")){
+ for(const option of n.answer_options.filter(x=>!["Indeterminate","Not assessable","Other assessable architecture"].includes(x))){
+  const lit=option.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/\s+/g,"\\s+");
+  scan("\\b(?:dominant|predominant)(?:ly)?\\s+(?:(?:observable|tissue|tumou?r|growth|architectural|architecture|pattern|morphology)\\s+){0,5}(?:[:=]\\s*)?"+lit+"\\b",option);
+  scan("\\b(?:dominant|predominant)\\s+(?:growth|architectural)\\s+pattern\\s*:\\s*"+lit+"\\b",option);
+ }
+ if(n.node_id==="LU_ROOT"){
+  scan("\\b(?:predominant(?:ly)?|growth pattern\\s*:)\\s*(?:acinar)\\b","Glandular or acinar structures","logical_report_entailment");
+  scan("\\b(?:predominant(?:ly)?|growth pattern\\s*:)\\s*(?:lepidic)\\b","Alveolar lining growth","logical_report_entailment");
+ }
+}
 const v=[...new Set(h.map(x=>x.answer))];if(v.length)ans[id]=v.length===1?{status:"report_supported",answer:v[0],evidence:h.slice(0,4)}:{status:"conflicting_report",candidates:v,evidence:h.slice(0,8)}
 }return ans}
 const global=new Set();for(const t of Object.values(T)){for(const p of t.routes){for(const [i,id] of p.steps.entries()){if(global.has(id)||!t.nodes[id]||!id.startsWith(t.node_prefix))throw Error("node ID");global.add(id);const n=t.nodes[id];if(n.when&&(!p.steps.slice(0,i).includes(n.when.node_id)||!t.nodes[n.when.node_id].answer_options.includes(n.when.answer)))throw Error("invalid conditional")}}}
-for(const [o,t] of Object.entries(T)){const slug=o.toLowerCase(),rows=all.filter(r=>r.organ===o),A=[],P=[],rc={},rs={},sc={};let eligible=0;for(const r of rows){if(seen.has(r.id)||!t.tcga_projects.includes(r.project)||!tr[r.s])throw Error("source mismatch "+r.id);seen.add(r.id);const dx=route(r,t),p=t.routes.find(x=>x.route_id===dx.route_id),a=extract(r,t,p),steps=[],supported=[],pending=[];rc[p.route_id]=(rc[p.route_id]||0)+1;rs[dx.status]=(rs[dx.status]||0)+1;for(const id of p.steps){const n=t.nodes[id],e=a[id];let status,answer;if(n.when){const par=steps.find(x=>x.node_id===n.when.node_id);if(!par)throw Error("condition order");if(par.status==="not_applicable"||(par.status==="supported"&&par.answer!==n.when.answer))status="not_applicable";else if(par.status!=="supported")status="conditional_pending"}if(!status){if(e?.status==="report_supported"){status="supported";answer=e.answer}else status=e?.status==="conflicting_report"?"conflict":"pending_visual"}steps.push({node_id:id,status,...(answer!==undefined?{answer}:{})});sc[status]=(sc[status]||0)+1;if(status==="supported")supported.push({node_id:id,question:n.question,answer,magnification:n.magnification,supervision:"report_candidate"});else if(status!=="not_applicable")pending.push(id)}
-for(const q of [...dx.evidence.map(x=>x.evidence),...Object.values(a).flatMap(x=>x.evidence)])if(r.report.slice(q.start,q.end)!==q.text)throw Error("quote mismatch");for(const x of supported)if(!t.nodes[x.node_id].answer_options.includes(x.answer))throw Error("invalid answer");
-const m={id:r.id,organ:o,project:r.project,split:r.s};A.push({...m,diagnosis_routing:dx,attributes:a});P.push({...m,route_id:p.route_id,routing_status:dx.status,steps,visual_review_queue:pending,conclusion_status:"not_visual_verified"});if(dx.status==="report_candidate"&&supported.length){tr[r.s].push({...m,image_path:r.image_path,target_route_id:p.route_id,supervision_scope:"case_report_candidate_not_slide_verified",observations:supported,unresolved_nodes:pending});eligible++}}
-F[`data/attributes/${slug}.json`]=J(A);F[`data/candidate_paths/${slug}.json`]=J(P);stats[o]={cases:rows.length,routes:t.routes.length,nodes:Object.keys(t.nodes).length,route_counts:rc,routing_status:rs,step_counts:sc,report_candidate_training_records:eligible,template_length_range:[Math.min(...t.routes.map(x=>x.steps.length)),Math.max(...t.routes.map(x=>x.steps.length))]};F[`statistics/${slug}_paths.json`]=J(t.routes.map(p=>({route_id:p.route_id,label:p.label,steps:p.steps.map(id=>({node_id:id,attribute:t.nodes[id].attribute,...(t.nodes[id].when?{when:t.nodes[id].when}:{})})),case_count:rc[p.route_id]||0})));const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");let y=48,h=70+t.routes.reduce((a,p)=>a+45+p.steps.length*25,0),svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 ${h}" width="1000" height="${h}"><rect width="100%" height="100%" fill="#f5f8fc"/><g font-family="Arial,sans-serif"><text x="24" y="28" font-size="19" font-weight="bold" fill="#173f65">${o} · Diagnosis-specific annotation routes</text>`;for(const p of t.routes){svg+=`<rect x="20" y="${y}" width="960" height="32" rx="6" fill="#deebf7"/><text x="32" y="${y+21}" font-size="14" font-weight="bold" fill="#173f65">${esc(p.route_id+" · "+p.label)}</text>`;y+=38;for(const id of p.steps){let n=t.nodes[id];svg+=`<text x="38" y="${y+15}" font-size="12" fill="#29445a">${esc(id+" · "+n.attribute.replace(/_/g," ")+" · "+n.magnification+(n.when?" · if "+n.when.node_id+" = "+n.when.answer:""))}</text>`;y+=25}y+=7}F[`diagrams/${slug}.svg`]=svg+"</g></svg>\n"}
-if(seen.size!==2671||all.length!==2671)throw Error("cohort count");for(const [s,a] of Object.entries(tr))F[`data/training/${s}.jsonl`]=a.map(x=>JSON.stringify(x)).join("\n")+"\n";const totals={cases:seen.size,routes:Object.values(stats).reduce((a,b)=>a+b.routes,0),nodes:Object.values(stats).reduce((a,b)=>a+b.nodes,0),candidate_training_records:Object.fromEntries(Object.entries(tr).map(([s,a])=>[s,a.length])),source_split_counts:Object.fromEntries(Object.entries(raw).map(([s,a])=>[s==="valid"?"val":s,a.length]))};F["statistics/graph_summary.json"]=J({version:"4.0",organs:stats,totals});return {F,stats,totals}}
-const raw=JSON.parse(fs.readFileSync(path.join(root,'data/original_anotation.json'),'utf8'));
-const T=Object.fromEntries(['Breast','Lung','Brain','Uterus','Esophagus'].map(o=>[o,JSON.parse(fs.readFileSync(path.join(root,'templates',o.toLowerCase()+'_template.json'),'utf8'))]));
-const {F,totals}=build(raw,T);
+for(const [o,t] of Object.entries(T)){const slug=o.toLowerCase(),rows=all.filter(r=>r.organ===o),A=[],P=[],rc={},rs={},sc={},g=compileGraph(t),graphStats=validateGraph(g,t);if(JSON.stringify(g)!==JSON.stringify(t.graph))throw Error("Canonical graph drift "+o);let eligible=0,prefixCases=0,prefixSteps=0,completePaths=0,graphEvidenceCases=0;const graphSteps=Object.values(g.nodes).filter(n=>n.role==="observation").map(n=>n.node_id);for(const r of rows){if(seen.has(r.id)||!t.tcga_projects.includes(r.project)||!tr[r.s])throw Error("source mismatch "+r.id);seen.add(r.id);const dx=route(r,t),p=t.routes.find(x=>x.route_id===dx.route_id),a=extract(r,t,p),steps=[],supported=[],pending=[];rc[p.route_id]=(rc[p.route_id]||0)+1;rs[dx.status]=(rs[dx.status]||0)+1;for(const id of p.steps){const n=t.nodes[id],e=a[id];let status,answer;if(n.when){const par=steps.find(x=>x.node_id===n.when.node_id);if(!par)throw Error("condition order");if(par.status==="not_applicable"||(par.status==="supported"&&par.answer!==n.when.answer))status="not_applicable";else if(par.status!=="supported")status="conditional_pending"}if(!status){if(e?.status==="report_supported"){status="supported";answer=e.answer}else status=e?.status==="conflicting_report"?"conflict":"pending_visual"}steps.push({node_id:id,status,...(answer!==undefined?{answer}:{})});sc[status]=(sc[status]||0)+1;if(status==="supported")supported.push({node_id:id,question:n.question,answer,magnification:n.magnification,supervision:"report_candidate"});else if(status!=="not_applicable")pending.push(id)}
+const ge=extract(r,{nodes:g.nodes},{steps:graphSteps});const prefix=traverse(g,ge);if(prefix.steps.length){prefixCases++;prefixSteps+=prefix.steps.length}if(prefix.completed)completePaths++;if(Object.values(ge).some(e=>e.status==="report_supported"))graphEvidenceCases++;
+for(const q of [...dx.evidence.map(x=>x.evidence),...Object.values(a).flatMap(x=>x.evidence),...Object.values(ge).flatMap(x=>x.evidence)])if(r.report.slice(q.start,q.end)!==q.text)throw Error("quote mismatch");for(const x of prefix.steps){if(g.nodes[x.node_id].next_question[x.answer]!==x.next_question)throw Error("Invalid graph transition")}if(prefix.completed)throw Error("A report-only path must not choose an independent conclusion");for(const x of supported)if(!t.nodes[x.node_id].answer_options.includes(x.answer))throw Error("invalid answer");
+const m={id:r.id,organ:o,project:r.project,split:r.s,graph_version:g.version};
+A.push({...m,diagnosis_routing:dx,attributes:a,graph_evidence:ge});
+const auxiliary=supported.map(s=>{const gid=g.source_node_map[s.node_id];return {...s,node_id:gid,source_node_id:s.node_id,supervision:"report_candidate_not_slide_verified"}});
+const queue=prefix.next_question?[prefix.next_question]:[];
+P.push({...m,image_path:r.image_path,start_node:g.start_node,steps:prefix.steps,next_question:prefix.next_question,terminal_id:prefix.terminal_id,completed:prefix.completed,visual_review_queue:queue,conclusion_status:"not_visual_verified",report_annotation_plan:{route_id:p.route_id,routing_status:dx.status,steps,visual_review_queue:pending},report_candidate_observations:auxiliary});
+if((dx.status==="report_candidate"&&supported.length)||prefix.steps.length){tr[r.s].push({...m,image_path:r.image_path,start_node:g.start_node,observations:prefix.steps,next_question:prefix.next_question,terminal_id:null,report_target_route_id:dx.status==="report_candidate"?p.route_id:null,supervision_scope:"case_report_candidate_not_slide_verified",report_candidate_observations:auxiliary,report_annotation_unresolved_nodes:pending});eligible++}}
+F[`data/attributes/${slug}.json`]=J(A);F[`data/candidate_paths/${slug}.json`]=J(P);
+stats[o]={cases:rows.length,routes:t.routes.length,nodes:Object.keys(t.nodes).length,route_counts:rc,routing_status:rs,step_counts:sc,report_candidate_training_records:eligible,template_length_range:[Math.min(...t.routes.map(x=>x.steps.length)),Math.max(...t.routes.map(x=>x.steps.length))],graph:graphStats,graph_prefix_cases:prefixCases,graph_prefix_steps:prefixSteps,graph_complete_report_paths:completePaths,graph_evidence_cases:graphEvidenceCases};
+F[`statistics/${slug}_paths.json`]=J({version:g.version,organ:o,start_node:g.start_node,graph:graphStats,groups:g.groups.map(b=>({group_id:b.id,label:b.label,root_answers:b.root_answers,steps:b.nodes.map(id=>{const n=g.nodes[id];return {node_id:id,question:n.question,attribute:n.attribute,magnification:n.magnification,answer_options:n.answer_options,next_question:n.next_question,...(n.when?{when:n.when}:{}),...(n.answer_guards?{answer_guards:n.answer_guards}:{})}})})),terminals:g.terminal_ids.map(id=>g.nodes[id]),report_routes:t.routes.map(p=>({route_id:p.route_id,label:p.label,case_count:rc[p.route_id]||0,source_nodes:p.steps,graph_nodes:p.steps.map(id=>g.source_node_map[id])}))});
+F[`diagrams/${slug}.svg`]=graphSVG(g).svg+"\n"}
+if(seen.size!==2671||all.length!==2671)throw Error("cohort count");for(const [s,a] of Object.entries(tr))F[`data/training/${s}.jsonl`]=a.map(x=>JSON.stringify(x)).join("\n")+"\n";const totals={cases:seen.size,routes:Object.values(stats).reduce((a,b)=>a+b.routes,0),nodes:Object.values(stats).reduce((a,b)=>a+b.nodes,0),candidate_training_records:Object.fromEntries(Object.entries(tr).map(([s,a])=>[s,a.length])),source_split_counts:Object.fromEntries(Object.entries(raw).map(([s,a])=>[s==="valid"?"val":s,a.length]))};totals.graph_questions=Object.values(stats).reduce((a,v)=>a+v.graph.questions,0);totals.graph_terminals=Object.values(stats).reduce((a,v)=>a+v.graph.terminals,0);totals.graph_answer_edges=Object.values(stats).reduce((a,v)=>a+v.graph.answer_edges,0);totals.graph_prefix_cases=Object.values(stats).reduce((a,v)=>a+v.graph_prefix_cases,0);totals.graph_prefix_steps=Object.values(stats).reduce((a,v)=>a+v.graph_prefix_steps,0);totals.graph_complete_report_paths=0;F["statistics/graph_summary.json"]=J({version:"5.0",organs:stats,totals});return {F,stats,totals}}
+function buildExtras(raw,T,F,stats,totals,summary,layout,app,modelSource,viewSource){
+ const examples={},patientMap=new Map();for(const o of Object.keys(T)){examples[o]={};for(const row of JSON.parse(F["data/attributes/"+o.toLowerCase()+".json"])){if(row.split!=="train"||row.diagnosis_routing.status!=="report_candidate")continue;const list=examples[o][row.diagnosis_routing.route_id]??=[];if(list.length<2)list.push(row.id)}}
+ F["explorer/examples.json"]=JSON.stringify(examples,null,2)+"\n";
+ for(const [split,rows] of Object.entries(raw))for(const row of rows){const patient=row.id.split("-").slice(0,3).join("-");if(!patientMap.has(patient))patientMap.set(patient,new Set());patientMap.get(patient).add(split)}
+ const routed=Object.values(stats).reduce((a,v)=>a+(v.routing_status.report_candidate||0),0);
+ summary.annotation_status={graph_version:"5.0",routed_report_candidates:routed,unresolved_or_conflicting:totals.cases-routed,report_candidate_training_records:totals.candidate_training_records,graph_prefix_cases:totals.graph_prefix_cases,graph_prefix_steps:totals.graph_prefix_steps,complete_report_only_graph_paths:0,visual_verification:"not performed; no final CoT promoted",unique_patient_barcodes:patientMap.size,patient_barcodes_across_splits:[...patientMap.values()].filter(v=>v.size>1).length};
+ F["data/summary.json"]=JSON.stringify(summary,null,2)+"\n";
+ const DATA=Object.fromEntries(Object.entries(T).map(([o,t])=>[o,{graph:t.graph,cases:stats[o].cases,projects:t.tcga_projects,stats:stats[o].graph,dataset:{graph_prefix_cases:stats[o].graph_prefix_cases,graph_prefix_steps:stats[o].graph_prefix_steps,graph_evidence_cases:stats[o].graph_evidence_cases}}]));
+ const js="const DATA="+JSON.stringify(DATA).replace(/</g,"\\u003c")+";\n"+modelSource.replace(/^export /gm,"")+"\n"+viewSource.replace(/^import .*;\n/,"").replace(/^export /gm,"")+"\n"+app;
+ if(!layout.includes("<!-- GRAPH_BUNDLE -->"))throw Error("Explorer layout marker missing");
+ F["explorer/index.html"]=layout.replace("<!-- GRAPH_BUNDLE -->",()=>"<script>\n"+js.replace(/<\/script/gi,"<\\/script")+"\n</script>");
+ return F;
+}
+
+const read=p=>fs.readFileSync(path.join(root,p),'utf8');
+const raw=JSON.parse(read('data/original_anotation.json'));
+const T=Object.fromEntries(['Breast','Lung','Brain','Uterus','Esophagus'].map(o=>[o,JSON.parse(read('templates/'+o.toLowerCase()+'_template.json'))]));
+const {F,stats,totals}=build(raw,T);
+buildExtras(raw,T,F,stats,totals,JSON.parse(read('data/summary.json')),read('explorer/layout.html'),read('explorer/app.js'),read('graph_model.mjs'),read('graph_view.mjs'));
 for(const [p,c] of Object.entries(F)){const f=path.join(root,p);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,c)}
 console.log(JSON.stringify(totals,null,2));
-
-/* Refresh derived Explorer snapshot and cohort annotation summary on rebuild. */
-const examples={};
-for(const o of Object.keys(T)){
-  examples[o]={};
-  for(const row of JSON.parse(F['data/attributes/'+o.toLowerCase()+'.json'])){
-    if(row.split!=='train'||row.diagnosis_routing.status!=='report_candidate')continue;
-    const list=examples[o][row.diagnosis_routing.route_id]??=[];
-    if(list.length<2)list.push(row.id);
-  }
-}
-fs.writeFileSync(path.join(root,'explorer/examples.json'),JSON.stringify(examples,null,2)+'\n');
-const ep=path.join(root,'explorer/index.html');
-const oldHTML=fs.readFileSync(ep,'utf8');
-const start=oldHTML.indexOf('const data='),end=oldHTML.indexOf(';\nconst $=',start);
-if(start<0||end<0)throw Error('Explorer data marker missing');
-const snapshot='const data='+JSON.stringify(T).replace(/</g,'\\u003c')+',examples='+JSON.stringify(examples);
-fs.writeFileSync(ep,oldHTML.slice(0,start)+snapshot+oldHTML.slice(end));
-const sumPath=path.join(root,'data/summary.json'),sum=JSON.parse(fs.readFileSync(sumPath,'utf8'));
-const gs=JSON.parse(F['statistics/graph_summary.json']),patientMap=new Map();
-for(const [split,rows] of Object.entries(raw))for(const row of rows){
-  const patient=row.id.split('-').slice(0,3).join('-');
-  if(!patientMap.has(patient))patientMap.set(patient,new Set());
-  patientMap.get(patient).add(split);
-}
-const routed=Object.values(gs.organs).reduce((a,v)=>a+(v.routing_status.report_candidate||0),0);
-sum.annotation_status={routed_report_candidates:routed,unresolved_or_conflicting:totals.cases-routed,report_candidate_training_records:totals.candidate_training_records,visual_verification:'not performed in this revision',unique_patient_barcodes:patientMap.size,patient_barcodes_across_splits:[...patientMap.values()].filter(v=>v.size>1).length};
-fs.writeFileSync(sumPath,JSON.stringify(sum,null,2)+'\n');

@@ -1,410 +1,375 @@
 [
   {
-    "nodes": [
-      "B00",
-      "B11",
-      "B12",
-      "B80",
-      "B81",
-      "B82",
-      "B84",
-      "B99"
+    "route_id": "BN_astro",
+    "label": "Astrocytic morphology / historical astrocytoma",
+    "steps": [
+      {
+        "node_id": "BN01_01",
+        "attribute": "tumor_architecture"
+      },
+      {
+        "node_id": "BN01_02",
+        "attribute": "infiltrative_growth"
+      },
+      {
+        "node_id": "BN01_03",
+        "attribute": "nuclear_atypia"
+      },
+      {
+        "node_id": "BN01_04",
+        "attribute": "hypercellularity"
+      },
+      {
+        "node_id": "BN01_05",
+        "attribute": "mitotic_activity"
+      },
+      {
+        "node_id": "BN01_06",
+        "attribute": "necrosis"
+      },
+      {
+        "node_id": "BN01_07",
+        "attribute": "pseudopalisading",
+        "when": {
+          "node_id": "BN01_06",
+          "answer": "Present"
+        }
+      },
+      {
+        "node_id": "BN01_08",
+        "attribute": "microvascular_proliferation"
+      },
+      {
+        "node_id": "BN01_09",
+        "attribute": "vascular_pattern",
+        "when": {
+          "node_id": "BN01_08",
+          "answer": "Present"
+        }
+      }
     ],
-    "terminal": "morphological_diagnosis"
+    "case_count": 53
   },
   {
-    "nodes": [
-      "B00",
-      "B11",
-      "B12",
-      "B80",
-      "B81",
-      "B82",
-      "B99"
+    "route_id": "BN_anaplastic",
+    "label": "Historical anaplastic astrocytoma",
+    "steps": [
+      {
+        "node_id": "BN02_01",
+        "attribute": "tumor_architecture"
+      },
+      {
+        "node_id": "BN02_02",
+        "attribute": "infiltrative_growth"
+      },
+      {
+        "node_id": "BN02_03",
+        "attribute": "nuclear_atypia"
+      },
+      {
+        "node_id": "BN02_04",
+        "attribute": "hypercellularity"
+      },
+      {
+        "node_id": "BN02_05",
+        "attribute": "mitotic_activity"
+      },
+      {
+        "node_id": "BN02_06",
+        "attribute": "necrosis"
+      },
+      {
+        "node_id": "BN02_07",
+        "attribute": "pseudopalisading",
+        "when": {
+          "node_id": "BN02_06",
+          "answer": "Present"
+        }
+      },
+      {
+        "node_id": "BN02_08",
+        "attribute": "microvascular_proliferation"
+      },
+      {
+        "node_id": "BN02_09",
+        "attribute": "vascular_pattern",
+        "when": {
+          "node_id": "BN02_08",
+          "answer": "Present"
+        }
+      }
     ],
-    "terminal": "morphological_diagnosis"
+    "case_count": 66
   },
   {
-    "nodes": [
-      "B00",
-      "B11",
-      "B12",
-      "B80",
-      "B81",
-      "B83",
-      "B82",
-      "B84",
-      "B99"
+    "route_id": "BN_oligo",
+    "label": "Oligodendroglial morphology / historical oligodendroglioma",
+    "steps": [
+      {
+        "node_id": "BN03_01",
+        "attribute": "tumor_architecture"
+      },
+      {
+        "node_id": "BN03_02",
+        "attribute": "perinuclear_halo"
+      },
+      {
+        "node_id": "BN03_03",
+        "attribute": "branching_capillaries"
+      },
+      {
+        "node_id": "BN03_04",
+        "attribute": "infiltrative_growth"
+      },
+      {
+        "node_id": "BN03_05",
+        "attribute": "nuclear_atypia"
+      },
+      {
+        "node_id": "BN03_06",
+        "attribute": "hypercellularity"
+      },
+      {
+        "node_id": "BN03_07",
+        "attribute": "mitotic_activity"
+      },
+      {
+        "node_id": "BN03_08",
+        "attribute": "necrosis"
+      },
+      {
+        "node_id": "BN03_09",
+        "attribute": "pseudopalisading",
+        "when": {
+          "node_id": "BN03_08",
+          "answer": "Present"
+        }
+      },
+      {
+        "node_id": "BN03_10",
+        "attribute": "microvascular_proliferation"
+      },
+      {
+        "node_id": "BN03_11",
+        "attribute": "vascular_pattern",
+        "when": {
+          "node_id": "BN03_10",
+          "answer": "Present"
+        }
+      }
     ],
-    "terminal": "morphological_diagnosis"
+    "case_count": 110
   },
   {
-    "nodes": [
-      "B00",
-      "B11",
-      "B12",
-      "B80",
-      "B81",
-      "B83",
-      "B82",
-      "B99"
+    "route_id": "BN_mixed",
+    "label": "Historical oligoastrocytoma / mixed glioma",
+    "steps": [
+      {
+        "node_id": "BN04_01",
+        "attribute": "tumor_architecture"
+      },
+      {
+        "node_id": "BN04_02",
+        "attribute": "infiltrative_growth"
+      },
+      {
+        "node_id": "BN04_03",
+        "attribute": "perinuclear_halo"
+      },
+      {
+        "node_id": "BN04_04",
+        "attribute": "branching_capillaries"
+      },
+      {
+        "node_id": "BN04_05",
+        "attribute": "nuclear_atypia"
+      },
+      {
+        "node_id": "BN04_06",
+        "attribute": "hypercellularity"
+      },
+      {
+        "node_id": "BN04_07",
+        "attribute": "mitotic_activity"
+      },
+      {
+        "node_id": "BN04_08",
+        "attribute": "necrosis"
+      },
+      {
+        "node_id": "BN04_09",
+        "attribute": "pseudopalisading",
+        "when": {
+          "node_id": "BN04_08",
+          "answer": "Present"
+        }
+      },
+      {
+        "node_id": "BN04_10",
+        "attribute": "microvascular_proliferation"
+      },
+      {
+        "node_id": "BN04_11",
+        "attribute": "vascular_pattern",
+        "when": {
+          "node_id": "BN04_10",
+          "answer": "Present"
+        }
+      }
     ],
-    "terminal": "morphological_diagnosis"
+    "case_count": 56
   },
   {
-    "nodes": [
-      "B00",
-      "B11",
-      "B12",
-      "B98"
+    "route_id": "BN_gbm",
+    "label": "Glioblastoma-like morphology",
+    "steps": [
+      {
+        "node_id": "BN05_01",
+        "attribute": "tumor_architecture"
+      },
+      {
+        "node_id": "BN05_02",
+        "attribute": "infiltrative_growth"
+      },
+      {
+        "node_id": "BN05_03",
+        "attribute": "nuclear_atypia"
+      },
+      {
+        "node_id": "BN05_04",
+        "attribute": "hypercellularity"
+      },
+      {
+        "node_id": "BN05_05",
+        "attribute": "mitotic_activity"
+      },
+      {
+        "node_id": "BN05_06",
+        "attribute": "necrosis"
+      },
+      {
+        "node_id": "BN05_07",
+        "attribute": "pseudopalisading",
+        "when": {
+          "node_id": "BN05_06",
+          "answer": "Present"
+        }
+      },
+      {
+        "node_id": "BN05_08",
+        "attribute": "microvascular_proliferation"
+      },
+      {
+        "node_id": "BN05_09",
+        "attribute": "vascular_pattern",
+        "when": {
+          "node_id": "BN05_08",
+          "answer": "Present"
+        }
+      }
     ],
-    "terminal": "diagnostic_sufficiency"
+    "case_count": 93
   },
   {
-    "nodes": [
-      "B00",
-      "B11",
-      "B98"
+    "route_id": "BN_glioma",
+    "label": "Glioma, subtype unresolved",
+    "steps": [
+      {
+        "node_id": "BN06_01",
+        "attribute": "tumor_architecture"
+      },
+      {
+        "node_id": "BN06_02",
+        "attribute": "infiltrative_growth"
+      },
+      {
+        "node_id": "BN06_03",
+        "attribute": "nuclear_atypia"
+      },
+      {
+        "node_id": "BN06_04",
+        "attribute": "hypercellularity"
+      },
+      {
+        "node_id": "BN06_05",
+        "attribute": "mitotic_activity"
+      },
+      {
+        "node_id": "BN06_06",
+        "attribute": "necrosis"
+      },
+      {
+        "node_id": "BN06_07",
+        "attribute": "pseudopalisading",
+        "when": {
+          "node_id": "BN06_06",
+          "answer": "Present"
+        }
+      },
+      {
+        "node_id": "BN06_08",
+        "attribute": "microvascular_proliferation"
+      },
+      {
+        "node_id": "BN06_09",
+        "attribute": "vascular_pattern",
+        "when": {
+          "node_id": "BN06_08",
+          "answer": "Present"
+        }
+      }
     ],
-    "terminal": "diagnostic_sufficiency"
+    "case_count": 10
   },
   {
-    "nodes": [
-      "B00",
-      "B21",
-      "B22",
-      "B80",
-      "B81",
-      "B82",
-      "B84",
-      "B99"
+    "route_id": "BN_unresolved",
+    "label": "Unresolved / other brain diagnosis",
+    "steps": [
+      {
+        "node_id": "BN07_01",
+        "attribute": "tumor_architecture"
+      },
+      {
+        "node_id": "BN07_02",
+        "attribute": "infiltrative_growth"
+      },
+      {
+        "node_id": "BN07_03",
+        "attribute": "nuclear_atypia"
+      },
+      {
+        "node_id": "BN07_04",
+        "attribute": "hypercellularity"
+      },
+      {
+        "node_id": "BN07_05",
+        "attribute": "mitotic_activity"
+      },
+      {
+        "node_id": "BN07_06",
+        "attribute": "necrosis"
+      },
+      {
+        "node_id": "BN07_07",
+        "attribute": "pseudopalisading",
+        "when": {
+          "node_id": "BN07_06",
+          "answer": "Present"
+        }
+      },
+      {
+        "node_id": "BN07_08",
+        "attribute": "microvascular_proliferation"
+      },
+      {
+        "node_id": "BN07_09",
+        "attribute": "vascular_pattern",
+        "when": {
+          "node_id": "BN07_08",
+          "answer": "Present"
+        }
+      }
     ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "B00",
-      "B21",
-      "B22",
-      "B80",
-      "B81",
-      "B82",
-      "B99"
-    ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "B00",
-      "B21",
-      "B22",
-      "B80",
-      "B81",
-      "B83",
-      "B82",
-      "B84",
-      "B99"
-    ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "B00",
-      "B21",
-      "B22",
-      "B80",
-      "B81",
-      "B83",
-      "B82",
-      "B99"
-    ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "B00",
-      "B21",
-      "B22",
-      "B98"
-    ],
-    "terminal": "diagnostic_sufficiency"
-  },
-  {
-    "nodes": [
-      "B00",
-      "B21",
-      "B98"
-    ],
-    "terminal": "diagnostic_sufficiency"
-  },
-  {
-    "nodes": [
-      "B00",
-      "B31",
-      "B32",
-      "B80",
-      "B81",
-      "B82",
-      "B84",
-      "B99"
-    ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "B00",
-      "B31",
-      "B32",
-      "B80",
-      "B81",
-      "B82",
-      "B99"
-    ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "B00",
-      "B31",
-      "B32",
-      "B80",
-      "B81",
-      "B83",
-      "B82",
-      "B84",
-      "B99"
-    ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "B00",
-      "B31",
-      "B32",
-      "B80",
-      "B81",
-      "B83",
-      "B82",
-      "B99"
-    ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "B00",
-      "B31",
-      "B32",
-      "B98"
-    ],
-    "terminal": "diagnostic_sufficiency"
-  },
-  {
-    "nodes": [
-      "B00",
-      "B31",
-      "B98"
-    ],
-    "terminal": "diagnostic_sufficiency"
-  },
-  {
-    "nodes": [
-      "B00",
-      "B41",
-      "B42",
-      "B80",
-      "B81",
-      "B82",
-      "B84",
-      "B99"
-    ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "B00",
-      "B41",
-      "B42",
-      "B80",
-      "B81",
-      "B82",
-      "B99"
-    ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "B00",
-      "B41",
-      "B42",
-      "B80",
-      "B81",
-      "B83",
-      "B82",
-      "B84",
-      "B99"
-    ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "B00",
-      "B41",
-      "B42",
-      "B80",
-      "B81",
-      "B83",
-      "B82",
-      "B99"
-    ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "B00",
-      "B41",
-      "B42",
-      "B98"
-    ],
-    "terminal": "diagnostic_sufficiency"
-  },
-  {
-    "nodes": [
-      "B00",
-      "B41",
-      "B98"
-    ],
-    "terminal": "diagnostic_sufficiency"
-  },
-  {
-    "nodes": [
-      "B00",
-      "B51",
-      "B52",
-      "B80",
-      "B81",
-      "B82",
-      "B84",
-      "B99"
-    ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "B00",
-      "B51",
-      "B52",
-      "B80",
-      "B81",
-      "B82",
-      "B99"
-    ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "B00",
-      "B51",
-      "B52",
-      "B80",
-      "B81",
-      "B83",
-      "B82",
-      "B84",
-      "B99"
-    ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "B00",
-      "B51",
-      "B52",
-      "B80",
-      "B81",
-      "B83",
-      "B82",
-      "B99"
-    ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "B00",
-      "B51",
-      "B52",
-      "B98"
-    ],
-    "terminal": "diagnostic_sufficiency"
-  },
-  {
-    "nodes": [
-      "B00",
-      "B51",
-      "B98"
-    ],
-    "terminal": "diagnostic_sufficiency"
-  },
-  {
-    "nodes": [
-      "B00",
-      "B61",
-      "B80",
-      "B81",
-      "B82",
-      "B84",
-      "B99"
-    ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "B00",
-      "B61",
-      "B80",
-      "B81",
-      "B82",
-      "B99"
-    ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "B00",
-      "B61",
-      "B80",
-      "B81",
-      "B83",
-      "B82",
-      "B84",
-      "B99"
-    ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "B00",
-      "B61",
-      "B80",
-      "B81",
-      "B83",
-      "B82",
-      "B99"
-    ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "B00",
-      "B61",
-      "B98"
-    ],
-    "terminal": "diagnostic_sufficiency"
-  },
-  {
-    "nodes": [
-      "B00",
-      "B98"
-    ],
-    "terminal": "diagnostic_sufficiency"
+    "case_count": 72
   }
 ]

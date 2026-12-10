@@ -1,52 +1,166 @@
 {
-  "Breast": {
-    "nodes": 21,
-    "architecture_routes": 7,
-    "distinct_complete_question_sequences": 16,
-    "insufficient_evidence_sequences": 12,
-    "complete_length_range": [
-      5,
-      10
-    ]
+  "version": "4.0",
+  "organs": {
+    "Breast": {
+      "cases": 855,
+      "routes": 8,
+      "nodes": 56,
+      "route_counts": {
+        "BR_nst": 513,
+        "BR_medullary": 4,
+        "BR_unresolved": 150,
+        "BR_dcis": 39,
+        "BR_lobular": 123,
+        "BR_metaplastic": 6,
+        "BR_mucinous": 8,
+        "BR_mixed": 12
+      },
+      "routing_status": {
+        "report_candidate": 705,
+        "conflicting_diagnoses": 8,
+        "unresolved_diagnosis": 142
+      },
+      "step_counts": {
+        "pending_visual": 5409,
+        "supported": 634,
+        "not_applicable": 49,
+        "conditional_pending": 633,
+        "conflict": 70
+      },
+      "report_candidate_training_records": 325,
+      "template_length_range": [
+        5,
+        9
+      ]
+    },
+    "Lung": {
+      "cases": 807,
+      "routes": 5,
+      "nodes": 51,
+      "route_counts": {
+        "LU_adeno": 335,
+        "LU_squamous": 287,
+        "LU_unresolved": 183,
+        "LU_nsclc": 2
+      },
+      "routing_status": {
+        "report_candidate": 624,
+        "unresolved_diagnosis": 171,
+        "conflicting_diagnoses": 12
+      },
+      "step_counts": {
+        "pending_visual": 6928,
+        "conditional_pending": 905,
+        "supported": 631,
+        "conflict": 44,
+        "not_applicable": 1
+      },
+      "report_candidate_training_records": 390,
+      "template_length_range": [
+        9,
+        11
+      ]
+    },
+    "Brain": {
+      "cases": 460,
+      "routes": 7,
+      "nodes": 67,
+      "route_counts": {
+        "BN_astro": 53,
+        "BN_unresolved": 72,
+        "BN_oligo": 110,
+        "BN_anaplastic": 66,
+        "BN_gbm": 93,
+        "BN_mixed": 56,
+        "BN_glioma": 10
+      },
+      "routing_status": {
+        "report_candidate": 388,
+        "conflicting_diagnoses": 53,
+        "unresolved_diagnosis": 19
+      },
+      "step_counts": {
+        "pending_visual": 3357,
+        "supported": 215,
+        "conditional_pending": 767,
+        "not_applicable": 105,
+        "conflict": 28
+      },
+      "report_candidate_training_records": 136,
+      "template_length_range": [
+        9,
+        11
+      ]
+    },
+    "Uterus": {
+      "cases": 437,
+      "routes": 6,
+      "nodes": 48,
+      "route_counts": {
+        "UT_endometrioid": 282,
+        "UT_adeno_nos": 22,
+        "UT_carcinosarcoma": 28,
+        "UT_serous": 62,
+        "UT_unresolved": 43
+      },
+      "routing_status": {
+        "report_candidate": 394,
+        "conflicting_diagnoses": 32,
+        "unresolved_diagnosis": 11
+      },
+      "step_counts": {
+        "pending_visual": 2858,
+        "conditional_pending": 443,
+        "supported": 168,
+        "not_applicable": 14,
+        "conflict": 20
+      },
+      "report_candidate_training_records": 143,
+      "template_length_range": [
+        7,
+        9
+      ]
+    },
+    "Esophagus": {
+      "cases": 112,
+      "routes": 4,
+      "nodes": 36,
+      "route_counts": {
+        "ES_unresolved": 42,
+        "ES_squamous": 34,
+        "ES_adeno": 36
+      },
+      "routing_status": {
+        "unresolved_diagnosis": 38,
+        "report_candidate": 70,
+        "conflicting_diagnoses": 4
+      },
+      "step_counts": {
+        "pending_visual": 801,
+        "conditional_pending": 272,
+        "supported": 65,
+        "not_applicable": 16
+      },
+      "report_candidate_training_records": 36,
+      "template_length_range": [
+        5,
+        11
+      ]
+    }
   },
-  "Lung": {
-    "nodes": 22,
-    "architecture_routes": 6,
-    "distinct_complete_question_sequences": 14,
-    "insufficient_evidence_sequences": 13,
-    "complete_length_range": [
-      8,
-      11
-    ]
-  },
-  "Brain": {
-    "nodes": 19,
-    "architecture_routes": 6,
-    "distinct_complete_question_sequences": 24,
-    "insufficient_evidence_sequences": 12,
-    "complete_length_range": [
-      6,
-      9
-    ]
-  },
-  "Uterus": {
-    "nodes": 18,
-    "architecture_routes": 6,
-    "distinct_complete_question_sequences": 16,
-    "insufficient_evidence_sequences": 9,
-    "complete_length_range": [
-      6,
-      9
-    ]
-  },
-  "Esophagus": {
-    "nodes": 22,
-    "architecture_routes": 6,
-    "distinct_complete_question_sequences": 24,
-    "insufficient_evidence_sequences": 12,
-    "complete_length_range": [
-      7,
-      10
-    ]
+  "totals": {
+    "cases": 2671,
+    "routes": 30,
+    "nodes": 258,
+    "candidate_training_records": {
+      "train": 746,
+      "val": 83,
+      "test": 201
+    },
+    "source_split_counts": {
+      "train": 1877,
+      "val": 271,
+      "test": 523
+    }
   }
 }

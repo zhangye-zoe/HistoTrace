@@ -1,18 +1,226 @@
 {
-  "version": "3.0",
+  "version": "4.0",
   "organ": "Brain",
   "tcga_projects": [
     "LGG",
     "GBM"
   ],
-  "start_node": "B00",
+  "node_prefix": "BN",
+  "routes": [
+    {
+      "route_id": "BN_astro",
+      "label": "Astrocytic morphology / historical astrocytoma",
+      "label_zh": "星形细胞形态/历史星形细胞瘤",
+      "report_diagnosis_pattern": "\\bastrocytoma\\b",
+      "steps": [
+        "BN01_01",
+        "BN01_02",
+        "BN01_03",
+        "BN01_04",
+        "BN01_05",
+        "BN01_06",
+        "BN01_07",
+        "BN01_08",
+        "BN01_09"
+      ],
+      "conclusion": {
+        "question": "Which morphology-based diagnosis is supported by the observed evidence?",
+        "answer_options": [
+          "Diffuse glioma with astrocytic morphology",
+          "Diffuse glioma with oligodendroglial morphology",
+          "Diffuse glioma with mixed morphology",
+          "Diffuse glioma with high-grade morphology",
+          "Glioblastoma-like morphology (not integrated WHO diagnosis)",
+          "Other morphology",
+          "Indeterminate"
+        ]
+      }
+    },
+    {
+      "route_id": "BN_anaplastic",
+      "label": "Historical anaplastic astrocytoma",
+      "label_zh": "历史间变性星形细胞瘤",
+      "report_diagnosis_pattern": "anaplastic(?:\\s+\\w+){0,2}\\s+astrocytoma",
+      "steps": [
+        "BN02_01",
+        "BN02_02",
+        "BN02_03",
+        "BN02_04",
+        "BN02_05",
+        "BN02_06",
+        "BN02_07",
+        "BN02_08",
+        "BN02_09"
+      ],
+      "conclusion": {
+        "question": "Which morphology-based diagnosis is supported by the observed evidence?",
+        "answer_options": [
+          "Diffuse glioma with astrocytic morphology",
+          "Diffuse glioma with oligodendroglial morphology",
+          "Diffuse glioma with mixed morphology",
+          "Diffuse glioma with high-grade morphology",
+          "Glioblastoma-like morphology (not integrated WHO diagnosis)",
+          "Other morphology",
+          "Indeterminate"
+        ]
+      }
+    },
+    {
+      "route_id": "BN_oligo",
+      "label": "Oligodendroglial morphology / historical oligodendroglioma",
+      "label_zh": "少突胶质细胞形态/历史少突胶质细胞瘤",
+      "report_diagnosis_pattern": "(?:anaplastic )?oligodendroglioma",
+      "steps": [
+        "BN03_01",
+        "BN03_02",
+        "BN03_03",
+        "BN03_04",
+        "BN03_05",
+        "BN03_06",
+        "BN03_07",
+        "BN03_08",
+        "BN03_09",
+        "BN03_10",
+        "BN03_11"
+      ],
+      "conclusion": {
+        "question": "Which morphology-based diagnosis is supported by the observed evidence?",
+        "answer_options": [
+          "Diffuse glioma with astrocytic morphology",
+          "Diffuse glioma with oligodendroglial morphology",
+          "Diffuse glioma with mixed morphology",
+          "Diffuse glioma with high-grade morphology",
+          "Glioblastoma-like morphology (not integrated WHO diagnosis)",
+          "Other morphology",
+          "Indeterminate"
+        ]
+      }
+    },
+    {
+      "route_id": "BN_mixed",
+      "label": "Historical oligoastrocytoma / mixed glioma",
+      "label_zh": "历史少突星形细胞瘤/混合胶质瘤",
+      "report_diagnosis_pattern": "oligoastrocytoma|mixed (?:oligoastrocytic )?glioma|oligo[ -]astrocytoma",
+      "steps": [
+        "BN04_01",
+        "BN04_02",
+        "BN04_03",
+        "BN04_04",
+        "BN04_05",
+        "BN04_06",
+        "BN04_07",
+        "BN04_08",
+        "BN04_09",
+        "BN04_10",
+        "BN04_11"
+      ],
+      "conclusion": {
+        "question": "Which morphology-based diagnosis is supported by the observed evidence?",
+        "answer_options": [
+          "Diffuse glioma with astrocytic morphology",
+          "Diffuse glioma with oligodendroglial morphology",
+          "Diffuse glioma with mixed morphology",
+          "Diffuse glioma with high-grade morphology",
+          "Glioblastoma-like morphology (not integrated WHO diagnosis)",
+          "Other morphology",
+          "Indeterminate"
+        ]
+      }
+    },
+    {
+      "route_id": "BN_gbm",
+      "label": "Glioblastoma-like morphology",
+      "label_zh": "胶质母细胞瘤样形态",
+      "report_diagnosis_pattern": "glioblastoma(?: multiforme)?|gliosarcoma",
+      "steps": [
+        "BN05_01",
+        "BN05_02",
+        "BN05_03",
+        "BN05_04",
+        "BN05_05",
+        "BN05_06",
+        "BN05_07",
+        "BN05_08",
+        "BN05_09"
+      ],
+      "conclusion": {
+        "question": "Which morphology-based diagnosis is supported by the observed evidence?",
+        "answer_options": [
+          "Diffuse glioma with astrocytic morphology",
+          "Diffuse glioma with oligodendroglial morphology",
+          "Diffuse glioma with mixed morphology",
+          "Diffuse glioma with high-grade morphology",
+          "Glioblastoma-like morphology (not integrated WHO diagnosis)",
+          "Other morphology",
+          "Indeterminate"
+        ]
+      }
+    },
+    {
+      "route_id": "BN_glioma",
+      "label": "Glioma, subtype unresolved",
+      "label_zh": "胶质瘤，亚型未确定",
+      "report_diagnosis_pattern": "\\bglioma\\b|glial neoplasm",
+      "steps": [
+        "BN06_01",
+        "BN06_02",
+        "BN06_03",
+        "BN06_04",
+        "BN06_05",
+        "BN06_06",
+        "BN06_07",
+        "BN06_08",
+        "BN06_09"
+      ],
+      "conclusion": {
+        "question": "Which morphology-based diagnosis is supported by the observed evidence?",
+        "answer_options": [
+          "Diffuse glioma with astrocytic morphology",
+          "Diffuse glioma with oligodendroglial morphology",
+          "Diffuse glioma with mixed morphology",
+          "Diffuse glioma with high-grade morphology",
+          "Glioblastoma-like morphology (not integrated WHO diagnosis)",
+          "Other morphology",
+          "Indeterminate"
+        ]
+      }
+    },
+    {
+      "route_id": "BN_unresolved",
+      "label": "Unresolved / other brain diagnosis",
+      "label_zh": "其他或未确定脑肿瘤诊断",
+      "report_diagnosis_pattern": "",
+      "steps": [
+        "BN07_01",
+        "BN07_02",
+        "BN07_03",
+        "BN07_04",
+        "BN07_05",
+        "BN07_06",
+        "BN07_07",
+        "BN07_08",
+        "BN07_09"
+      ],
+      "conclusion": {
+        "question": "Which morphology-based diagnosis is supported by the observed evidence?",
+        "answer_options": [
+          "Diffuse glioma with astrocytic morphology",
+          "Diffuse glioma with oligodendroglial morphology",
+          "Diffuse glioma with mixed morphology",
+          "Diffuse glioma with high-grade morphology",
+          "Glioblastoma-like morphology (not integrated WHO diagnosis)",
+          "Other morphology",
+          "Indeterminate"
+        ]
+      }
+    }
+  ],
   "nodes": {
-    "B00": {
-      "node_id": "B00",
+    "BN01_01": {
+      "node_id": "BN01_01",
       "attribute": "tumor_architecture",
       "question": "What is the dominant observable tissue growth pattern?",
       "magnification": "5x",
-      "answer_type": "single_choice",
       "answer_options": [
         "Diffuse infiltrative fibrillary growth",
         "Round nuclei with perinuclear clearing",
@@ -23,59 +231,26 @@
         "Indeterminate",
         "Not assessable"
       ],
-      "report_field": null,
-      "role": "observation",
-      "answer": null,
-      "next_question": {
-        "Diffuse infiltrative fibrillary growth": "B11",
-        "Round nuclei with perinuclear clearing": "B21",
-        "Dense pleomorphic cellular sheets": "B31",
-        "Necrosis-dominant tumor region": "B41",
-        "Mixed fibrillary and round-cell morphology": "B51",
-        "Other assessable architecture": "B61",
-        "Indeterminate": "B98",
-        "Not assessable": "B98"
-      },
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "visual_only_until_report_evidence_found",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
-      "applicability": "Relevant target tissue and adequate sampling required.",
-      "selection_rule": "Select the dominant pattern in representative viable target tissue. If multiple patterns coexist without clear dominance, select a mixed route where available or Indeterminate. This is not a disease label."
+      "applicability": "Relevant target tissue and adequate sampling required."
     },
-    "B11": {
-      "node_id": "B11",
+    "BN01_02": {
+      "node_id": "BN01_02",
       "attribute": "infiltrative_growth",
       "question": "Is infiltration of native brain visible?",
       "magnification": "10x",
-      "answer_type": "single_choice",
       "answer_options": [
         "Present",
         "Absent",
         "Indeterminate",
         "Not assessable"
       ],
-      "report_field": null,
-      "role": "observation",
-      "answer": null,
-      "next_question": {
-        "Present": "B12",
-        "Absent": "B12",
-        "Indeterminate": "B98",
-        "Not assessable": "B98"
-      },
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "visual_only_until_report_evidence_found",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
       "applicability": "Relevant target tissue and adequate sampling required."
     },
-    "B12": {
-      "node_id": "B12",
+    "BN01_03": {
+      "node_id": "BN01_03",
       "attribute": "nuclear_atypia",
       "question": "What is the degree of nuclear atypia?",
       "magnification": "40x",
-      "answer_type": "single_choice",
       "answer_options": [
         "Mild",
         "Moderate",
@@ -83,439 +258,82 @@
         "Indeterminate",
         "Not assessable"
       ],
-      "report_field": "nuclear_atypia",
-      "role": "observation",
-      "answer": null,
-      "next_question": {
-        "Mild": "B80",
-        "Moderate": "B80",
-        "Marked": "B80",
-        "Indeterminate": "B98",
-        "Not assessable": "B98"
-      },
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "candidate_report",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
       "applicability": "Relevant target tissue and adequate sampling required."
     },
-    "B21": {
-      "node_id": "B21",
-      "attribute": "perinuclear_halo",
-      "question": "Are perinuclear halos prominent?",
-      "magnification": "20x",
-      "answer_type": "single_choice",
-      "answer_options": [
-        "Present",
-        "Absent",
-        "Indeterminate",
-        "Not assessable"
-      ],
-      "report_field": null,
-      "role": "observation",
-      "answer": null,
-      "next_question": {
-        "Present": "B22",
-        "Absent": "B22",
-        "Indeterminate": "B98",
-        "Not assessable": "B98"
-      },
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "visual_only_until_report_evidence_found",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
-      "applicability": "Relevant target tissue and adequate sampling required."
-    },
-    "B22": {
-      "node_id": "B22",
-      "attribute": "branching_capillaries",
-      "question": "Are delicate branching capillaries visible?",
-      "magnification": "20x",
-      "answer_type": "single_choice",
-      "answer_options": [
-        "Present",
-        "Absent",
-        "Indeterminate",
-        "Not assessable"
-      ],
-      "report_field": null,
-      "role": "observation",
-      "answer": null,
-      "next_question": {
-        "Present": "B80",
-        "Absent": "B80",
-        "Indeterminate": "B98",
-        "Not assessable": "B98"
-      },
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "visual_only_until_report_evidence_found",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
-      "applicability": "Relevant target tissue and adequate sampling required."
-    },
-    "B31": {
-      "node_id": "B31",
-      "attribute": "nuclear_atypia",
-      "question": "What is the degree of nuclear atypia?",
-      "magnification": "40x",
-      "answer_type": "single_choice",
-      "answer_options": [
-        "Mild",
-        "Moderate",
-        "Marked",
-        "Indeterminate",
-        "Not assessable"
-      ],
-      "report_field": "nuclear_atypia",
-      "role": "observation",
-      "answer": null,
-      "next_question": {
-        "Mild": "B32",
-        "Moderate": "B32",
-        "Marked": "B32",
-        "Indeterminate": "B98",
-        "Not assessable": "B98"
-      },
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "candidate_report",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
-      "applicability": "Relevant target tissue and adequate sampling required."
-    },
-    "B32": {
-      "node_id": "B32",
+    "BN01_04": {
+      "node_id": "BN01_04",
       "attribute": "hypercellularity",
       "question": "Is cellularity increased relative to native tissue?",
       "magnification": "20x",
-      "answer_type": "single_choice",
       "answer_options": [
         "Present",
         "Absent",
         "Indeterminate",
         "Not assessable"
       ],
-      "report_field": "hypercellularity",
-      "role": "observation",
-      "answer": null,
-      "next_question": {
-        "Present": "B80",
-        "Absent": "B80",
-        "Indeterminate": "B98",
-        "Not assessable": "B98"
-      },
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "candidate_report",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
       "applicability": "Relevant target tissue and adequate sampling required."
     },
-    "B41": {
-      "node_id": "B41",
-      "attribute": "pseudopalisading",
-      "question": "Is pseudopalisading around necrosis visible?",
-      "magnification": "10x–20x",
-      "answer_type": "single_choice",
-      "answer_options": [
-        "Present",
-        "Absent",
-        "Indeterminate",
-        "Not assessable"
-      ],
-      "report_field": null,
-      "role": "observation",
-      "answer": null,
-      "next_question": {
-        "Present": "B42",
-        "Absent": "B42",
-        "Indeterminate": "B98",
-        "Not assessable": "B98"
-      },
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "visual_only_until_report_evidence_found",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
-      "applicability": "Relevant target tissue and adequate sampling required."
-    },
-    "B42": {
-      "node_id": "B42",
-      "attribute": "nuclear_atypia",
-      "question": "What is the degree of nuclear atypia in viable tumor?",
-      "magnification": "40x",
-      "answer_type": "single_choice",
-      "answer_options": [
-        "Mild",
-        "Moderate",
-        "Marked",
-        "Indeterminate",
-        "Not assessable"
-      ],
-      "report_field": "nuclear_atypia",
-      "role": "observation",
-      "answer": null,
-      "next_question": {
-        "Mild": "B80",
-        "Moderate": "B80",
-        "Marked": "B80",
-        "Indeterminate": "B98",
-        "Not assessable": "B98"
-      },
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "candidate_report",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
-      "applicability": "Relevant target tissue and adequate sampling required."
-    },
-    "B51": {
-      "node_id": "B51",
-      "attribute": "infiltrative_growth",
-      "question": "Is infiltration of native brain visible?",
-      "magnification": "10x",
-      "answer_type": "single_choice",
-      "answer_options": [
-        "Present",
-        "Absent",
-        "Indeterminate",
-        "Not assessable"
-      ],
-      "report_field": null,
-      "role": "observation",
-      "answer": null,
-      "next_question": {
-        "Present": "B52",
-        "Absent": "B52",
-        "Indeterminate": "B98",
-        "Not assessable": "B98"
-      },
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "visual_only_until_report_evidence_found",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
-      "applicability": "Relevant target tissue and adequate sampling required."
-    },
-    "B52": {
-      "node_id": "B52",
-      "attribute": "perinuclear_halo",
-      "question": "Are perinuclear halos prominent?",
-      "magnification": "20x",
-      "answer_type": "single_choice",
-      "answer_options": [
-        "Present",
-        "Absent",
-        "Indeterminate",
-        "Not assessable"
-      ],
-      "report_field": null,
-      "role": "observation",
-      "answer": null,
-      "next_question": {
-        "Present": "B80",
-        "Absent": "B80",
-        "Indeterminate": "B98",
-        "Not assessable": "B98"
-      },
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "visual_only_until_report_evidence_found",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
-      "applicability": "Relevant target tissue and adequate sampling required."
-    },
-    "B61": {
-      "node_id": "B61",
-      "attribute": "nuclear_atypia",
-      "question": "What is the degree of nuclear atypia?",
-      "magnification": "40x",
-      "answer_type": "single_choice",
-      "answer_options": [
-        "Mild",
-        "Moderate",
-        "Marked",
-        "Indeterminate",
-        "Not assessable"
-      ],
-      "report_field": "nuclear_atypia",
-      "role": "observation",
-      "answer": null,
-      "next_question": {
-        "Mild": "B80",
-        "Moderate": "B80",
-        "Marked": "B80",
-        "Indeterminate": "B98",
-        "Not assessable": "B98"
-      },
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "candidate_report",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
-      "applicability": "Relevant target tissue and adequate sampling required."
-    },
-    "B80": {
-      "node_id": "B80",
+    "BN01_05": {
+      "node_id": "BN01_05",
       "attribute": "mitotic_activity",
       "question": "Are mitotic figures observed?",
       "magnification": "40x",
-      "answer_type": "single_choice",
       "answer_options": [
         "Not observed",
         "Observed",
         "Indeterminate",
         "Not assessable"
       ],
-      "report_field": "mitotic_activity",
-      "role": "conditional_observation",
-      "answer": null,
-      "next_question": {
-        "Not observed": "B81",
-        "Observed": "B81",
-        "Indeterminate": "B81",
-        "Not assessable": "B81"
-      },
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "candidate_report",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
       "applicability": "Relevant target tissue and adequate sampling required."
     },
-    "B81": {
-      "node_id": "B81",
+    "BN01_06": {
+      "node_id": "BN01_06",
       "attribute": "necrosis",
       "question": "Is tumor necrosis visible?",
       "magnification": "10x",
-      "answer_type": "single_choice",
       "answer_options": [
         "Present",
         "Absent",
         "Indeterminate",
         "Not assessable"
       ],
-      "report_field": "necrosis",
-      "role": "conditional_observation",
-      "answer": null,
-      "next_question": {
-        "Present": "B83",
-        "Absent": "B82",
-        "Indeterminate": "B82",
-        "Not assessable": "B82"
-      },
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "candidate_report",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
       "applicability": "Relevant target tissue and adequate sampling required."
     },
-    "B82": {
-      "node_id": "B82",
-      "attribute": "microvascular_proliferation",
-      "question": "Is microvascular proliferation visible?",
-      "magnification": "20x–40x",
-      "answer_type": "single_choice",
-      "answer_options": [
-        "Present",
-        "Absent",
-        "Indeterminate",
-        "Not assessable"
-      ],
-      "report_field": "microvascular_proliferation",
-      "role": "conditional_observation",
-      "answer": null,
-      "next_question": {
-        "Present": "B84",
-        "Absent": "B99",
-        "Indeterminate": "B99",
-        "Not assessable": "B99"
-      },
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "candidate_report",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
-      "applicability": "Relevant target tissue and adequate sampling required."
-    },
-    "B99": {
-      "node_id": "B99",
-      "attribute": "morphological_diagnosis",
-      "question": "Which provisional morphology-based diagnosis is best supported by the observed evidence?",
-      "magnification": "multi-scale",
-      "answer_type": "single_choice",
-      "answer_options": [
-        "Diffuse glioma with astrocytic morphology",
-        "Diffuse glioma with oligodendroglial morphology",
-        "Diffuse glioma with mixed morphology",
-        "Diffuse glioma with high-grade morphology",
-        "Glioblastoma-like morphology (not integrated WHO diagnosis)",
-        "Other morphology",
-        "Indeterminate"
-      ],
-      "role": "terminal",
-      "answer": null,
-      "next_question": {
-        "Diffuse glioma with astrocytic morphology": null,
-        "Diffuse glioma with oligodendroglial morphology": null,
-        "Diffuse glioma with mixed morphology": null,
-        "Diffuse glioma with high-grade morphology": null,
-        "Glioblastoma-like morphology (not integrated WHO diagnosis)": null,
-        "Other morphology": null,
-        "Indeterminate": null
-      },
-      "report_field": "histological_type",
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "requires_visual_validation",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
-      "applicability": "Select only when the preceding verified observations support the conclusion; otherwise Indeterminate. Subtype, grade or molecular entity must not be copied from case-level diagnosis."
-    },
-    "B98": {
-      "node_id": "B98",
-      "attribute": "diagnostic_sufficiency",
-      "question": "Is the available morphology sufficient for a diagnostic conclusion?",
-      "magnification": "multi-scale",
-      "answer_type": "single_choice",
-      "answer_options": [
-        "Insufficient morphological evidence"
-      ],
-      "role": "terminal",
-      "answer": null,
-      "next_question": {
-        "Insufficient morphological evidence": null
-      },
-      "report_field": null,
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "requires_visual_validation",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
-      "applicability": "Relevant target tissue and adequate sampling required."
-    },
-    "B83": {
-      "node_id": "B83",
+    "BN01_07": {
+      "node_id": "BN01_07",
       "attribute": "pseudopalisading",
       "question": "Is pseudopalisading around necrosis visible?",
       "magnification": "10x–20x",
-      "answer_type": "single_choice",
       "answer_options": [
         "Present",
         "Absent",
         "Indeterminate",
         "Not assessable"
       ],
-      "report_field": null,
-      "role": "observation",
-      "answer": null,
-      "next_question": {
-        "Present": "B82",
-        "Absent": "B82",
-        "Indeterminate": "B82",
-        "Not assessable": "B82"
-      },
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "visual_only_until_report_evidence_found",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
+      "applicability": "Relevant target tissue and adequate sampling required.",
+      "when": {
+        "node_id": "BN01_06",
+        "answer": "Present"
+      }
+    },
+    "BN01_08": {
+      "node_id": "BN01_08",
+      "attribute": "microvascular_proliferation",
+      "question": "Is microvascular proliferation visible?",
+      "magnification": "20x–40x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
       "applicability": "Relevant target tissue and adequate sampling required."
     },
-    "B84": {
-      "node_id": "B84",
+    "BN01_09": {
+      "node_id": "BN01_09",
       "attribute": "vascular_pattern",
       "question": "Which vascular proliferation pattern is visible?",
       "magnification": "20x",
-      "answer_type": "single_choice",
       "answer_options": [
         "Glomeruloid",
         "Multilayered",
@@ -523,32 +341,856 @@
         "Indeterminate",
         "Not assessable"
       ],
-      "report_field": null,
-      "role": "observation",
-      "answer": null,
-      "next_question": {
-        "Glomeruloid": "B99",
-        "Multilayered": "B99",
-        "Mixed": "B99",
-        "Indeterminate": "B99",
-        "Not assessable": "B99"
-      },
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "visual_only_until_report_evidence_found",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
+      "applicability": "Relevant target tissue and adequate sampling required.",
+      "when": {
+        "node_id": "BN01_08",
+        "answer": "Present"
+      }
+    },
+    "BN02_01": {
+      "node_id": "BN02_01",
+      "attribute": "tumor_architecture",
+      "question": "What is the dominant observable tissue growth pattern?",
+      "magnification": "5x",
+      "answer_options": [
+        "Diffuse infiltrative fibrillary growth",
+        "Round nuclei with perinuclear clearing",
+        "Dense pleomorphic cellular sheets",
+        "Necrosis-dominant tumor region",
+        "Mixed fibrillary and round-cell morphology",
+        "Other assessable architecture",
+        "Indeterminate",
+        "Not assessable"
+      ],
       "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BN02_02": {
+      "node_id": "BN02_02",
+      "attribute": "infiltrative_growth",
+      "question": "Is infiltration of native brain visible?",
+      "magnification": "10x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BN02_03": {
+      "node_id": "BN02_03",
+      "attribute": "nuclear_atypia",
+      "question": "What is the degree of nuclear atypia?",
+      "magnification": "40x",
+      "answer_options": [
+        "Mild",
+        "Moderate",
+        "Marked",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BN02_04": {
+      "node_id": "BN02_04",
+      "attribute": "hypercellularity",
+      "question": "Is cellularity increased relative to native tissue?",
+      "magnification": "20x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BN02_05": {
+      "node_id": "BN02_05",
+      "attribute": "mitotic_activity",
+      "question": "Are mitotic figures observed?",
+      "magnification": "40x",
+      "answer_options": [
+        "Not observed",
+        "Observed",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BN02_06": {
+      "node_id": "BN02_06",
+      "attribute": "necrosis",
+      "question": "Is tumor necrosis visible?",
+      "magnification": "10x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BN02_07": {
+      "node_id": "BN02_07",
+      "attribute": "pseudopalisading",
+      "question": "Is pseudopalisading around necrosis visible?",
+      "magnification": "10x–20x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required.",
+      "when": {
+        "node_id": "BN02_06",
+        "answer": "Present"
+      }
+    },
+    "BN02_08": {
+      "node_id": "BN02_08",
+      "attribute": "microvascular_proliferation",
+      "question": "Is microvascular proliferation visible?",
+      "magnification": "20x–40x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BN02_09": {
+      "node_id": "BN02_09",
+      "attribute": "vascular_pattern",
+      "question": "Which vascular proliferation pattern is visible?",
+      "magnification": "20x",
+      "answer_options": [
+        "Glomeruloid",
+        "Multilayered",
+        "Mixed",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required.",
+      "when": {
+        "node_id": "BN02_08",
+        "answer": "Present"
+      }
+    },
+    "BN03_01": {
+      "node_id": "BN03_01",
+      "attribute": "tumor_architecture",
+      "question": "What is the dominant observable tissue growth pattern?",
+      "magnification": "5x",
+      "answer_options": [
+        "Diffuse infiltrative fibrillary growth",
+        "Round nuclei with perinuclear clearing",
+        "Dense pleomorphic cellular sheets",
+        "Necrosis-dominant tumor region",
+        "Mixed fibrillary and round-cell morphology",
+        "Other assessable architecture",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BN03_02": {
+      "node_id": "BN03_02",
+      "attribute": "perinuclear_halo",
+      "question": "Are perinuclear halos prominent?",
+      "magnification": "20x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BN03_03": {
+      "node_id": "BN03_03",
+      "attribute": "branching_capillaries",
+      "question": "Are delicate branching capillaries visible?",
+      "magnification": "20x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BN03_04": {
+      "node_id": "BN03_04",
+      "attribute": "infiltrative_growth",
+      "question": "Is infiltration of native brain visible?",
+      "magnification": "10x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BN03_05": {
+      "node_id": "BN03_05",
+      "attribute": "nuclear_atypia",
+      "question": "What is the degree of nuclear atypia?",
+      "magnification": "40x",
+      "answer_options": [
+        "Mild",
+        "Moderate",
+        "Marked",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BN03_06": {
+      "node_id": "BN03_06",
+      "attribute": "hypercellularity",
+      "question": "Is cellularity increased relative to native tissue?",
+      "magnification": "20x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BN03_07": {
+      "node_id": "BN03_07",
+      "attribute": "mitotic_activity",
+      "question": "Are mitotic figures observed?",
+      "magnification": "40x",
+      "answer_options": [
+        "Not observed",
+        "Observed",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BN03_08": {
+      "node_id": "BN03_08",
+      "attribute": "necrosis",
+      "question": "Is tumor necrosis visible?",
+      "magnification": "10x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BN03_09": {
+      "node_id": "BN03_09",
+      "attribute": "pseudopalisading",
+      "question": "Is pseudopalisading around necrosis visible?",
+      "magnification": "10x–20x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required.",
+      "when": {
+        "node_id": "BN03_08",
+        "answer": "Present"
+      }
+    },
+    "BN03_10": {
+      "node_id": "BN03_10",
+      "attribute": "microvascular_proliferation",
+      "question": "Is microvascular proliferation visible?",
+      "magnification": "20x–40x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BN03_11": {
+      "node_id": "BN03_11",
+      "attribute": "vascular_pattern",
+      "question": "Which vascular proliferation pattern is visible?",
+      "magnification": "20x",
+      "answer_options": [
+        "Glomeruloid",
+        "Multilayered",
+        "Mixed",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required.",
+      "when": {
+        "node_id": "BN03_10",
+        "answer": "Present"
+      }
+    },
+    "BN04_01": {
+      "node_id": "BN04_01",
+      "attribute": "tumor_architecture",
+      "question": "What is the dominant observable tissue growth pattern?",
+      "magnification": "5x",
+      "answer_options": [
+        "Diffuse infiltrative fibrillary growth",
+        "Round nuclei with perinuclear clearing",
+        "Dense pleomorphic cellular sheets",
+        "Necrosis-dominant tumor region",
+        "Mixed fibrillary and round-cell morphology",
+        "Other assessable architecture",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BN04_02": {
+      "node_id": "BN04_02",
+      "attribute": "infiltrative_growth",
+      "question": "Is infiltration of native brain visible?",
+      "magnification": "10x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BN04_03": {
+      "node_id": "BN04_03",
+      "attribute": "perinuclear_halo",
+      "question": "Are perinuclear halos prominent?",
+      "magnification": "20x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BN04_04": {
+      "node_id": "BN04_04",
+      "attribute": "branching_capillaries",
+      "question": "Are delicate branching capillaries visible?",
+      "magnification": "20x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BN04_05": {
+      "node_id": "BN04_05",
+      "attribute": "nuclear_atypia",
+      "question": "What is the degree of nuclear atypia?",
+      "magnification": "40x",
+      "answer_options": [
+        "Mild",
+        "Moderate",
+        "Marked",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BN04_06": {
+      "node_id": "BN04_06",
+      "attribute": "hypercellularity",
+      "question": "Is cellularity increased relative to native tissue?",
+      "magnification": "20x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BN04_07": {
+      "node_id": "BN04_07",
+      "attribute": "mitotic_activity",
+      "question": "Are mitotic figures observed?",
+      "magnification": "40x",
+      "answer_options": [
+        "Not observed",
+        "Observed",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BN04_08": {
+      "node_id": "BN04_08",
+      "attribute": "necrosis",
+      "question": "Is tumor necrosis visible?",
+      "magnification": "10x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BN04_09": {
+      "node_id": "BN04_09",
+      "attribute": "pseudopalisading",
+      "question": "Is pseudopalisading around necrosis visible?",
+      "magnification": "10x–20x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required.",
+      "when": {
+        "node_id": "BN04_08",
+        "answer": "Present"
+      }
+    },
+    "BN04_10": {
+      "node_id": "BN04_10",
+      "attribute": "microvascular_proliferation",
+      "question": "Is microvascular proliferation visible?",
+      "magnification": "20x–40x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BN04_11": {
+      "node_id": "BN04_11",
+      "attribute": "vascular_pattern",
+      "question": "Which vascular proliferation pattern is visible?",
+      "magnification": "20x",
+      "answer_options": [
+        "Glomeruloid",
+        "Multilayered",
+        "Mixed",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required.",
+      "when": {
+        "node_id": "BN04_10",
+        "answer": "Present"
+      }
+    },
+    "BN05_01": {
+      "node_id": "BN05_01",
+      "attribute": "tumor_architecture",
+      "question": "What is the dominant observable tissue growth pattern?",
+      "magnification": "5x",
+      "answer_options": [
+        "Diffuse infiltrative fibrillary growth",
+        "Round nuclei with perinuclear clearing",
+        "Dense pleomorphic cellular sheets",
+        "Necrosis-dominant tumor region",
+        "Mixed fibrillary and round-cell morphology",
+        "Other assessable architecture",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BN05_02": {
+      "node_id": "BN05_02",
+      "attribute": "infiltrative_growth",
+      "question": "Is infiltration of native brain visible?",
+      "magnification": "10x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BN05_03": {
+      "node_id": "BN05_03",
+      "attribute": "nuclear_atypia",
+      "question": "What is the degree of nuclear atypia?",
+      "magnification": "40x",
+      "answer_options": [
+        "Mild",
+        "Moderate",
+        "Marked",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BN05_04": {
+      "node_id": "BN05_04",
+      "attribute": "hypercellularity",
+      "question": "Is cellularity increased relative to native tissue?",
+      "magnification": "20x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BN05_05": {
+      "node_id": "BN05_05",
+      "attribute": "mitotic_activity",
+      "question": "Are mitotic figures observed?",
+      "magnification": "40x",
+      "answer_options": [
+        "Not observed",
+        "Observed",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BN05_06": {
+      "node_id": "BN05_06",
+      "attribute": "necrosis",
+      "question": "Is tumor necrosis visible?",
+      "magnification": "10x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BN05_07": {
+      "node_id": "BN05_07",
+      "attribute": "pseudopalisading",
+      "question": "Is pseudopalisading around necrosis visible?",
+      "magnification": "10x–20x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required.",
+      "when": {
+        "node_id": "BN05_06",
+        "answer": "Present"
+      }
+    },
+    "BN05_08": {
+      "node_id": "BN05_08",
+      "attribute": "microvascular_proliferation",
+      "question": "Is microvascular proliferation visible?",
+      "magnification": "20x–40x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BN05_09": {
+      "node_id": "BN05_09",
+      "attribute": "vascular_pattern",
+      "question": "Which vascular proliferation pattern is visible?",
+      "magnification": "20x",
+      "answer_options": [
+        "Glomeruloid",
+        "Multilayered",
+        "Mixed",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required.",
+      "when": {
+        "node_id": "BN05_08",
+        "answer": "Present"
+      }
+    },
+    "BN06_01": {
+      "node_id": "BN06_01",
+      "attribute": "tumor_architecture",
+      "question": "What is the dominant observable tissue growth pattern?",
+      "magnification": "5x",
+      "answer_options": [
+        "Diffuse infiltrative fibrillary growth",
+        "Round nuclei with perinuclear clearing",
+        "Dense pleomorphic cellular sheets",
+        "Necrosis-dominant tumor region",
+        "Mixed fibrillary and round-cell morphology",
+        "Other assessable architecture",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BN06_02": {
+      "node_id": "BN06_02",
+      "attribute": "infiltrative_growth",
+      "question": "Is infiltration of native brain visible?",
+      "magnification": "10x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BN06_03": {
+      "node_id": "BN06_03",
+      "attribute": "nuclear_atypia",
+      "question": "What is the degree of nuclear atypia?",
+      "magnification": "40x",
+      "answer_options": [
+        "Mild",
+        "Moderate",
+        "Marked",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BN06_04": {
+      "node_id": "BN06_04",
+      "attribute": "hypercellularity",
+      "question": "Is cellularity increased relative to native tissue?",
+      "magnification": "20x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BN06_05": {
+      "node_id": "BN06_05",
+      "attribute": "mitotic_activity",
+      "question": "Are mitotic figures observed?",
+      "magnification": "40x",
+      "answer_options": [
+        "Not observed",
+        "Observed",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BN06_06": {
+      "node_id": "BN06_06",
+      "attribute": "necrosis",
+      "question": "Is tumor necrosis visible?",
+      "magnification": "10x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BN06_07": {
+      "node_id": "BN06_07",
+      "attribute": "pseudopalisading",
+      "question": "Is pseudopalisading around necrosis visible?",
+      "magnification": "10x–20x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required.",
+      "when": {
+        "node_id": "BN06_06",
+        "answer": "Present"
+      }
+    },
+    "BN06_08": {
+      "node_id": "BN06_08",
+      "attribute": "microvascular_proliferation",
+      "question": "Is microvascular proliferation visible?",
+      "magnification": "20x–40x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BN06_09": {
+      "node_id": "BN06_09",
+      "attribute": "vascular_pattern",
+      "question": "Which vascular proliferation pattern is visible?",
+      "magnification": "20x",
+      "answer_options": [
+        "Glomeruloid",
+        "Multilayered",
+        "Mixed",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required.",
+      "when": {
+        "node_id": "BN06_08",
+        "answer": "Present"
+      }
+    },
+    "BN07_01": {
+      "node_id": "BN07_01",
+      "attribute": "tumor_architecture",
+      "question": "What is the dominant observable tissue growth pattern?",
+      "magnification": "5x",
+      "answer_options": [
+        "Diffuse infiltrative fibrillary growth",
+        "Round nuclei with perinuclear clearing",
+        "Dense pleomorphic cellular sheets",
+        "Necrosis-dominant tumor region",
+        "Mixed fibrillary and round-cell morphology",
+        "Other assessable architecture",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BN07_02": {
+      "node_id": "BN07_02",
+      "attribute": "infiltrative_growth",
+      "question": "Is infiltration of native brain visible?",
+      "magnification": "10x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BN07_03": {
+      "node_id": "BN07_03",
+      "attribute": "nuclear_atypia",
+      "question": "What is the degree of nuclear atypia?",
+      "magnification": "40x",
+      "answer_options": [
+        "Mild",
+        "Moderate",
+        "Marked",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BN07_04": {
+      "node_id": "BN07_04",
+      "attribute": "hypercellularity",
+      "question": "Is cellularity increased relative to native tissue?",
+      "magnification": "20x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BN07_05": {
+      "node_id": "BN07_05",
+      "attribute": "mitotic_activity",
+      "question": "Are mitotic figures observed?",
+      "magnification": "40x",
+      "answer_options": [
+        "Not observed",
+        "Observed",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BN07_06": {
+      "node_id": "BN07_06",
+      "attribute": "necrosis",
+      "question": "Is tumor necrosis visible?",
+      "magnification": "10x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BN07_07": {
+      "node_id": "BN07_07",
+      "attribute": "pseudopalisading",
+      "question": "Is pseudopalisading around necrosis visible?",
+      "magnification": "10x–20x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required.",
+      "when": {
+        "node_id": "BN07_06",
+        "answer": "Present"
+      }
+    },
+    "BN07_08": {
+      "node_id": "BN07_08",
+      "attribute": "microvascular_proliferation",
+      "question": "Is microvascular proliferation visible?",
+      "magnification": "20x–40x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BN07_09": {
+      "node_id": "BN07_09",
+      "attribute": "vascular_pattern",
+      "question": "Which vascular proliferation pattern is visible?",
+      "magnification": "20x",
+      "answer_options": [
+        "Glomeruloid",
+        "Multilayered",
+        "Mixed",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required.",
+      "when": {
+        "node_id": "BN07_08",
+        "answer": "Present"
+      }
     }
   },
   "policy": {
-    "report_missing": null,
-    "visual_unknown": [
-      "Indeterminate",
-      "Not assessable"
-    ],
-    "terminal_rule": "Use observed evidence only; if insufficient select Indeterminate. Never infer missing findings from diagnosis or TCGA project.",
-    "report_scope": "Candidate case-level supervision; verify slide/ROI correspondence.",
-    "sampling": "Absent means adequately assessed and not observed; not assessable means relevant tissue or sampling unavailable."
+    "routing": "Report diagnosis is an annotation target, never an inference input.",
+    "scope": "Case-level candidate evidence; independent slide/ROI verification required.",
+    "missing": "Omit unsupported answers. Conditional steps require supported prerequisites.",
+    "terminal": "Never copy the selected route into the morphology conclusion."
   },
   "excluded_targets": [
     "Integrated WHO entity",

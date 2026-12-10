@@ -1,18 +1,187 @@
 {
-  "version": "3.0",
+  "version": "4.0",
   "organ": "Uterus",
   "tcga_projects": [
     "UCEC",
     "UCS"
   ],
-  "start_node": "U00",
+  "node_prefix": "UT",
+  "routes": [
+    {
+      "route_id": "UT_endometrioid",
+      "label": "Endometrioid carcinoma",
+      "label_zh": "子宫内膜样癌",
+      "report_diagnosis_pattern": "endometrioid(?: (?:type|adenocarcinoma|carcinoma))?",
+      "steps": [
+        "UT01_01",
+        "UT01_02",
+        "UT01_03",
+        "UT01_04",
+        "UT01_05",
+        "UT01_06",
+        "UT01_07",
+        "UT01_08"
+      ],
+      "conclusion": {
+        "question": "Which morphology-based diagnosis is supported by the observed evidence?",
+        "answer_options": [
+          "Endometrioid carcinoma morphology",
+          "Serous carcinoma-like morphology",
+          "Clear cell carcinoma-like morphology",
+          "Carcinosarcoma-like morphology",
+          "Poorly differentiated epithelial malignancy",
+          "Other morphology",
+          "Indeterminate"
+        ]
+      }
+    },
+    {
+      "route_id": "UT_serous",
+      "label": "Serous carcinoma",
+      "label_zh": "浆液性癌",
+      "report_diagnosis_pattern": "(?:papillary )?serous (?:adeno)?carcinoma|uterine serous|^\\s*serous\\b",
+      "steps": [
+        "UT02_01",
+        "UT02_02",
+        "UT02_03",
+        "UT02_04",
+        "UT02_05",
+        "UT02_06",
+        "UT02_07",
+        "UT02_08"
+      ],
+      "conclusion": {
+        "question": "Which morphology-based diagnosis is supported by the observed evidence?",
+        "answer_options": [
+          "Endometrioid carcinoma morphology",
+          "Serous carcinoma-like morphology",
+          "Clear cell carcinoma-like morphology",
+          "Carcinosarcoma-like morphology",
+          "Poorly differentiated epithelial malignancy",
+          "Other morphology",
+          "Indeterminate"
+        ]
+      }
+    },
+    {
+      "route_id": "UT_clear",
+      "label": "Clear cell carcinoma",
+      "label_zh": "透明细胞癌",
+      "report_diagnosis_pattern": "clear[ -]cell (?:adeno)?carcinoma|^\\s*clear[ -]cell\\b",
+      "steps": [
+        "UT03_01",
+        "UT03_02",
+        "UT03_03",
+        "UT03_04",
+        "UT03_05",
+        "UT03_06",
+        "UT03_07"
+      ],
+      "conclusion": {
+        "question": "Which morphology-based diagnosis is supported by the observed evidence?",
+        "answer_options": [
+          "Endometrioid carcinoma morphology",
+          "Serous carcinoma-like morphology",
+          "Clear cell carcinoma-like morphology",
+          "Carcinosarcoma-like morphology",
+          "Poorly differentiated epithelial malignancy",
+          "Other morphology",
+          "Indeterminate"
+        ]
+      }
+    },
+    {
+      "route_id": "UT_carcinosarcoma",
+      "label": "Carcinosarcoma",
+      "label_zh": "癌肉瘤",
+      "report_diagnosis_pattern": "carcinosarcoma|malignant mixed (?:m[uü]llerian|mesodermal) tumor|\\bmmmt\\b",
+      "steps": [
+        "UT04_01",
+        "UT04_02",
+        "UT04_03",
+        "UT04_04",
+        "UT04_05",
+        "UT04_06",
+        "UT04_07",
+        "UT04_08",
+        "UT04_09"
+      ],
+      "conclusion": {
+        "question": "Which morphology-based diagnosis is supported by the observed evidence?",
+        "answer_options": [
+          "Endometrioid carcinoma morphology",
+          "Serous carcinoma-like morphology",
+          "Clear cell carcinoma-like morphology",
+          "Carcinosarcoma-like morphology",
+          "Poorly differentiated epithelial malignancy",
+          "Other morphology",
+          "Indeterminate"
+        ]
+      }
+    },
+    {
+      "route_id": "UT_adeno_nos",
+      "label": "Endometrial adenocarcinoma, subtype unresolved",
+      "label_zh": "子宫内膜腺癌，亚型未确定",
+      "report_diagnosis_pattern": "endometrial adenocarcinoma|adenocarcinoma of (?:the )?endometrium|\\badenocarcinoma\\b",
+      "steps": [
+        "UT05_01",
+        "UT05_02",
+        "UT05_03",
+        "UT05_04",
+        "UT05_05",
+        "UT05_06",
+        "UT05_07",
+        "UT05_08",
+        "UT05_09"
+      ],
+      "conclusion": {
+        "question": "Which morphology-based diagnosis is supported by the observed evidence?",
+        "answer_options": [
+          "Endometrioid carcinoma morphology",
+          "Serous carcinoma-like morphology",
+          "Clear cell carcinoma-like morphology",
+          "Carcinosarcoma-like morphology",
+          "Poorly differentiated epithelial malignancy",
+          "Other morphology",
+          "Indeterminate"
+        ]
+      }
+    },
+    {
+      "route_id": "UT_unresolved",
+      "label": "Unresolved / other uterine diagnosis",
+      "label_zh": "其他或未确定子宫诊断",
+      "report_diagnosis_pattern": "",
+      "steps": [
+        "UT06_01",
+        "UT06_02",
+        "UT06_03",
+        "UT06_04",
+        "UT06_05",
+        "UT06_06",
+        "UT06_07"
+      ],
+      "conclusion": {
+        "question": "Which morphology-based diagnosis is supported by the observed evidence?",
+        "answer_options": [
+          "Endometrioid carcinoma morphology",
+          "Serous carcinoma-like morphology",
+          "Clear cell carcinoma-like morphology",
+          "Carcinosarcoma-like morphology",
+          "Poorly differentiated epithelial malignancy",
+          "Other morphology",
+          "Indeterminate"
+        ]
+      }
+    }
+  ],
   "nodes": {
-    "U00": {
-      "node_id": "U00",
+    "UT01_01": {
+      "node_id": "UT01_01",
       "attribute": "tumor_architecture",
       "question": "What is the dominant observable tissue growth pattern?",
       "magnification": "5x",
-      "answer_type": "single_choice",
       "answer_options": [
         "Crowded glandular structures",
         "Complex papillary or micropapillary structures",
@@ -23,32 +192,13 @@
         "Indeterminate",
         "Not assessable"
       ],
-      "report_field": null,
-      "role": "observation",
-      "answer": null,
-      "next_question": {
-        "Crowded glandular structures": "U11",
-        "Complex papillary or micropapillary structures": "U21",
-        "Tubulocystic or clear-cell-rich structures": "U31",
-        "Mixed epithelial and malignant spindle-cell regions": "U41",
-        "Solid epithelial sheets": "U51",
-        "Other assessable architecture": "U61",
-        "Indeterminate": "U98",
-        "Not assessable": "U98"
-      },
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "visual_only_until_report_evidence_found",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
-      "applicability": "Relevant target tissue and adequate sampling required.",
-      "selection_rule": "Select the dominant pattern in representative viable target tissue. If multiple patterns coexist without clear dominance, select a mixed route where available or Indeterminate. This is not a disease label."
+      "applicability": "Relevant target tissue and adequate sampling required."
     },
-    "U11": {
-      "node_id": "U11",
+    "UT01_02": {
+      "node_id": "UT01_02",
       "attribute": "glandular_growth",
       "question": "What glandular architecture predominates?",
       "magnification": "10x",
-      "answer_type": "single_choice",
       "answer_options": [
         "Back-to-back glands",
         "Cribriform or confluent glands",
@@ -56,28 +206,13 @@
         "Indeterminate",
         "Not assessable"
       ],
-      "report_field": "glandular_growth",
-      "role": "observation",
-      "answer": null,
-      "next_question": {
-        "Back-to-back glands": "U12",
-        "Cribriform or confluent glands": "U12",
-        "Mixed glandular and solid": "U12",
-        "Indeterminate": "U98",
-        "Not assessable": "U98"
-      },
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "candidate_report",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
       "applicability": "Relevant target tissue and adequate sampling required."
     },
-    "U12": {
-      "node_id": "U12",
+    "UT01_03": {
+      "node_id": "UT01_03",
       "attribute": "solid_growth",
       "question": "What proportion of tumor is nonsquamous solid growth?",
       "magnification": "5x–10x",
-      "answer_type": "single_choice",
       "answer_options": [
         "At most 5%",
         "More than 5% to 50%",
@@ -85,28 +220,13 @@
         "Indeterminate",
         "Not assessable"
       ],
-      "report_field": null,
-      "role": "conditional_observation",
-      "answer": null,
-      "next_question": {
-        "At most 5%": "U80",
-        "More than 5% to 50%": "U80",
-        "More than 50%": "U80",
-        "Indeterminate": "U80",
-        "Not assessable": "U80"
-      },
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "visual_only_until_report_evidence_found",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
       "applicability": "Relevant target tissue and adequate sampling required."
     },
-    "U21": {
-      "node_id": "U21",
+    "UT01_04": {
+      "node_id": "UT01_04",
       "attribute": "nuclear_atypia",
       "question": "What is the degree of nuclear atypia?",
       "magnification": "40x",
-      "answer_type": "single_choice",
       "answer_options": [
         "Mild",
         "Moderate",
@@ -114,383 +234,329 @@
         "Indeterminate",
         "Not assessable"
       ],
-      "report_field": "nuclear_atypia",
-      "role": "observation",
-      "answer": null,
-      "next_question": {
-        "Mild": "U22",
-        "Moderate": "U22",
-        "Marked": "U22",
-        "Indeterminate": "U98",
-        "Not assessable": "U98"
-      },
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "candidate_report",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
       "applicability": "Relevant target tissue and adequate sampling required."
     },
-    "U22": {
-      "node_id": "U22",
-      "attribute": "papillary_architecture",
-      "question": "Are complex branching papillae visible?",
-      "magnification": "10x–20x",
-      "answer_type": "single_choice",
-      "answer_options": [
-        "Present",
-        "Absent",
-        "Indeterminate",
-        "Not assessable"
-      ],
-      "report_field": null,
-      "role": "observation",
-      "answer": null,
-      "next_question": {
-        "Present": "U80",
-        "Absent": "U80",
-        "Indeterminate": "U98",
-        "Not assessable": "U98"
-      },
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "visual_only_until_report_evidence_found",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
-      "applicability": "Relevant target tissue and adequate sampling required."
-    },
-    "U31": {
-      "node_id": "U31",
-      "attribute": "clear_cell_morphology",
-      "question": "Are clear or hobnail cells visible?",
-      "magnification": "20x–40x",
-      "answer_type": "single_choice",
-      "answer_options": [
-        "Present",
-        "Absent",
-        "Indeterminate",
-        "Not assessable"
-      ],
-      "report_field": null,
-      "role": "observation",
-      "answer": null,
-      "next_question": {
-        "Present": "U80",
-        "Absent": "U80",
-        "Indeterminate": "U98",
-        "Not assessable": "U98"
-      },
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "visual_only_until_report_evidence_found",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
-      "applicability": "Relevant target tissue and adequate sampling required."
-    },
-    "U41": {
-      "node_id": "U41",
-      "attribute": "sarcomatous_component",
-      "question": "Is a malignant mesenchymal component visible?",
-      "magnification": "10x–20x",
-      "answer_type": "single_choice",
-      "answer_options": [
-        "Present",
-        "Absent",
-        "Indeterminate",
-        "Not assessable"
-      ],
-      "report_field": "sarcomatous_component",
-      "role": "observation",
-      "answer": null,
-      "next_question": {
-        "Present": "U42",
-        "Absent": "U80",
-        "Indeterminate": "U98",
-        "Not assessable": "U98"
-      },
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "candidate_report",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
-      "applicability": "Relevant target tissue and adequate sampling required."
-    },
-    "U42": {
-      "node_id": "U42",
-      "attribute": "heterologous_elements",
-      "question": "Are heterologous mesenchymal elements visible?",
-      "magnification": "20x",
-      "answer_type": "single_choice",
-      "answer_options": [
-        "Present",
-        "Absent",
-        "Indeterminate",
-        "Not assessable"
-      ],
-      "report_field": "heterologous_elements",
-      "role": "conditional_observation",
-      "answer": null,
-      "next_question": {
-        "Present": "U43",
-        "Absent": "U80",
-        "Indeterminate": "U80",
-        "Not assessable": "U80"
-      },
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "candidate_report",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
-      "applicability": "Relevant target tissue and adequate sampling required."
-    },
-    "U51": {
-      "node_id": "U51",
-      "attribute": "glandular_growth",
-      "question": "Are residual glandular structures visible?",
-      "magnification": "10x–20x",
-      "answer_type": "single_choice",
-      "answer_options": [
-        "Present",
-        "Absent",
-        "Indeterminate",
-        "Not assessable"
-      ],
-      "report_field": "glandular_growth",
-      "role": "observation",
-      "answer": null,
-      "next_question": {
-        "Present": "U52",
-        "Absent": "U52",
-        "Indeterminate": "U98",
-        "Not assessable": "U98"
-      },
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "candidate_report",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
-      "applicability": "Relevant target tissue and adequate sampling required."
-    },
-    "U52": {
-      "node_id": "U52",
-      "attribute": "nuclear_atypia",
-      "question": "What is the degree of nuclear atypia?",
-      "magnification": "40x",
-      "answer_type": "single_choice",
-      "answer_options": [
-        "Mild",
-        "Moderate",
-        "Marked",
-        "Indeterminate",
-        "Not assessable"
-      ],
-      "report_field": "nuclear_atypia",
-      "role": "observation",
-      "answer": null,
-      "next_question": {
-        "Mild": "U80",
-        "Moderate": "U80",
-        "Marked": "U80",
-        "Indeterminate": "U98",
-        "Not assessable": "U98"
-      },
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "candidate_report",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
-      "applicability": "Relevant target tissue and adequate sampling required."
-    },
-    "U61": {
-      "node_id": "U61",
-      "attribute": "nuclear_atypia",
-      "question": "What is the degree of nuclear atypia?",
-      "magnification": "40x",
-      "answer_type": "single_choice",
-      "answer_options": [
-        "Mild",
-        "Moderate",
-        "Marked",
-        "Indeterminate",
-        "Not assessable"
-      ],
-      "report_field": "nuclear_atypia",
-      "role": "observation",
-      "answer": null,
-      "next_question": {
-        "Mild": "U80",
-        "Moderate": "U80",
-        "Marked": "U80",
-        "Indeterminate": "U98",
-        "Not assessable": "U98"
-      },
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "candidate_report",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
-      "applicability": "Relevant target tissue and adequate sampling required."
-    },
-    "U80": {
-      "node_id": "U80",
+    "UT01_05": {
+      "node_id": "UT01_05",
       "attribute": "myometrial_invasion",
       "question": "Is myometrial invasion visible?",
       "magnification": "5x–20x",
-      "answer_type": "single_choice",
       "answer_options": [
         "Present",
         "Absent",
         "Indeterminate",
         "Not assessable"
       ],
-      "report_field": "myometrial_invasion",
-      "role": "conditional_observation",
-      "answer": null,
-      "next_question": {
-        "Present": "U83",
-        "Absent": "U81",
-        "Indeterminate": "U81",
-        "Not assessable": "U81"
-      },
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "candidate_report",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
       "applicability": "Relevant anatomic interface must be represented; otherwise Not assessable. Pleural elastic-layer ambiguity requires ancillary review."
     },
-    "U81": {
-      "node_id": "U81",
-      "attribute": "lymphovascular_invasion",
-      "question": "Is lymphovascular invasion visible?",
-      "magnification": "20x–40x",
-      "answer_type": "single_choice",
-      "answer_options": [
-        "Present",
-        "Absent",
-        "Indeterminate",
-        "Not assessable"
-      ],
-      "report_field": "lymphovascular_invasion",
-      "role": "conditional_observation",
-      "answer": null,
-      "next_question": {
-        "Present": "U82",
-        "Absent": "U82",
-        "Indeterminate": "U82",
-        "Not assessable": "U82"
-      },
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "candidate_report",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
-      "applicability": "Relevant vessels or nerves and viable tumor must be assessable; equivocal spaces are Indeterminate."
-    },
-    "U82": {
-      "node_id": "U82",
-      "attribute": "mitotic_activity",
-      "question": "Are mitotic figures observed?",
-      "magnification": "40x",
-      "answer_type": "single_choice",
-      "answer_options": [
-        "Not observed",
-        "Observed",
-        "Indeterminate",
-        "Not assessable"
-      ],
-      "report_field": "mitotic_activity",
-      "role": "conditional_observation",
-      "answer": null,
-      "next_question": {
-        "Not observed": "U99",
-        "Observed": "U99",
-        "Indeterminate": "U99",
-        "Not assessable": "U99"
-      },
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "candidate_report",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
-      "applicability": "Relevant target tissue and adequate sampling required."
-    },
-    "U99": {
-      "node_id": "U99",
-      "attribute": "morphological_diagnosis",
-      "question": "Which provisional morphology-based diagnosis is best supported by the observed evidence?",
-      "magnification": "multi-scale",
-      "answer_type": "single_choice",
-      "answer_options": [
-        "Endometrioid carcinoma morphology",
-        "Serous carcinoma-like morphology",
-        "Clear cell carcinoma-like morphology",
-        "Carcinosarcoma-like morphology",
-        "Poorly differentiated epithelial malignancy",
-        "Other morphology",
-        "Indeterminate"
-      ],
-      "role": "terminal",
-      "answer": null,
-      "next_question": {
-        "Endometrioid carcinoma morphology": null,
-        "Serous carcinoma-like morphology": null,
-        "Clear cell carcinoma-like morphology": null,
-        "Carcinosarcoma-like morphology": null,
-        "Poorly differentiated epithelial malignancy": null,
-        "Other morphology": null,
-        "Indeterminate": null
-      },
-      "report_field": "histological_type",
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "requires_visual_validation",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
-      "applicability": "Select only when the preceding verified observations support the conclusion; otherwise Indeterminate. Subtype, grade or molecular entity must not be copied from case-level diagnosis."
-    },
-    "U98": {
-      "node_id": "U98",
-      "attribute": "diagnostic_sufficiency",
-      "question": "Is the available morphology sufficient for a diagnostic conclusion?",
-      "magnification": "multi-scale",
-      "answer_type": "single_choice",
-      "answer_options": [
-        "Insufficient morphological evidence"
-      ],
-      "role": "terminal",
-      "answer": null,
-      "next_question": {
-        "Insufficient morphological evidence": null
-      },
-      "report_field": null,
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "requires_visual_validation",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
-      "applicability": "Relevant target tissue and adequate sampling required."
-    },
-    "U83": {
-      "node_id": "U83",
+    "UT01_06": {
+      "node_id": "UT01_06",
       "attribute": "myometrial_depth",
       "question": "What fraction of myometrial thickness is invaded, if fully represented?",
       "magnification": "5x",
-      "answer_type": "single_choice",
       "answer_options": [
         "Less than 50%",
         "At least 50%",
         "Indeterminate",
         "Not assessable"
       ],
-      "report_field": "myometrial_invasion",
-      "role": "conditional_observation",
-      "answer": null,
-      "next_question": {
-        "Less than 50%": "U81",
-        "At least 50%": "U81",
-        "Indeterminate": "U81",
-        "Not assessable": "U81"
-      },
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "candidate_report",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
+      "applicability": "Relevant anatomic interface must be represented; otherwise Not assessable. Pleural elastic-layer ambiguity requires ancillary review.",
+      "when": {
+        "node_id": "UT01_05",
+        "answer": "Present"
+      }
+    },
+    "UT01_07": {
+      "node_id": "UT01_07",
+      "attribute": "lymphovascular_invasion",
+      "question": "Is lymphovascular invasion visible?",
+      "magnification": "20x–40x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant vessels or nerves and viable tumor must be assessable; equivocal spaces are Indeterminate."
+    },
+    "UT01_08": {
+      "node_id": "UT01_08",
+      "attribute": "mitotic_activity",
+      "question": "Are mitotic figures observed?",
+      "magnification": "40x",
+      "answer_options": [
+        "Not observed",
+        "Observed",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "UT02_01": {
+      "node_id": "UT02_01",
+      "attribute": "tumor_architecture",
+      "question": "What is the dominant observable tissue growth pattern?",
+      "magnification": "5x",
+      "answer_options": [
+        "Crowded glandular structures",
+        "Complex papillary or micropapillary structures",
+        "Tubulocystic or clear-cell-rich structures",
+        "Mixed epithelial and malignant spindle-cell regions",
+        "Solid epithelial sheets",
+        "Other assessable architecture",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "UT02_02": {
+      "node_id": "UT02_02",
+      "attribute": "papillary_architecture",
+      "question": "Are complex branching papillae visible?",
+      "magnification": "10x–20x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "UT02_03": {
+      "node_id": "UT02_03",
+      "attribute": "nuclear_atypia",
+      "question": "What is the degree of nuclear atypia?",
+      "magnification": "40x",
+      "answer_options": [
+        "Mild",
+        "Moderate",
+        "Marked",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "UT02_04": {
+      "node_id": "UT02_04",
+      "attribute": "glandular_growth",
+      "question": "Are residual glandular structures visible?",
+      "magnification": "10x–20x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "UT02_05": {
+      "node_id": "UT02_05",
+      "attribute": "myometrial_invasion",
+      "question": "Is myometrial invasion visible?",
+      "magnification": "5x–20x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
       "applicability": "Relevant anatomic interface must be represented; otherwise Not assessable. Pleural elastic-layer ambiguity requires ancillary review."
     },
-    "U43": {
-      "node_id": "U43",
+    "UT02_06": {
+      "node_id": "UT02_06",
+      "attribute": "myometrial_depth",
+      "question": "What fraction of myometrial thickness is invaded, if fully represented?",
+      "magnification": "5x",
+      "answer_options": [
+        "Less than 50%",
+        "At least 50%",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant anatomic interface must be represented; otherwise Not assessable. Pleural elastic-layer ambiguity requires ancillary review.",
+      "when": {
+        "node_id": "UT02_05",
+        "answer": "Present"
+      }
+    },
+    "UT02_07": {
+      "node_id": "UT02_07",
+      "attribute": "lymphovascular_invasion",
+      "question": "Is lymphovascular invasion visible?",
+      "magnification": "20x–40x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant vessels or nerves and viable tumor must be assessable; equivocal spaces are Indeterminate."
+    },
+    "UT02_08": {
+      "node_id": "UT02_08",
+      "attribute": "mitotic_activity",
+      "question": "Are mitotic figures observed?",
+      "magnification": "40x",
+      "answer_options": [
+        "Not observed",
+        "Observed",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "UT03_01": {
+      "node_id": "UT03_01",
+      "attribute": "tumor_architecture",
+      "question": "What is the dominant observable tissue growth pattern?",
+      "magnification": "5x",
+      "answer_options": [
+        "Crowded glandular structures",
+        "Complex papillary or micropapillary structures",
+        "Tubulocystic or clear-cell-rich structures",
+        "Mixed epithelial and malignant spindle-cell regions",
+        "Solid epithelial sheets",
+        "Other assessable architecture",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "UT03_02": {
+      "node_id": "UT03_02",
+      "attribute": "clear_cell_morphology",
+      "question": "Are clear or hobnail cells visible?",
+      "magnification": "20x–40x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "UT03_03": {
+      "node_id": "UT03_03",
+      "attribute": "nuclear_atypia",
+      "question": "What is the degree of nuclear atypia?",
+      "magnification": "40x",
+      "answer_options": [
+        "Mild",
+        "Moderate",
+        "Marked",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "UT03_04": {
+      "node_id": "UT03_04",
+      "attribute": "myometrial_invasion",
+      "question": "Is myometrial invasion visible?",
+      "magnification": "5x–20x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant anatomic interface must be represented; otherwise Not assessable. Pleural elastic-layer ambiguity requires ancillary review."
+    },
+    "UT03_05": {
+      "node_id": "UT03_05",
+      "attribute": "myometrial_depth",
+      "question": "What fraction of myometrial thickness is invaded, if fully represented?",
+      "magnification": "5x",
+      "answer_options": [
+        "Less than 50%",
+        "At least 50%",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant anatomic interface must be represented; otherwise Not assessable. Pleural elastic-layer ambiguity requires ancillary review.",
+      "when": {
+        "node_id": "UT03_04",
+        "answer": "Present"
+      }
+    },
+    "UT03_06": {
+      "node_id": "UT03_06",
+      "attribute": "lymphovascular_invasion",
+      "question": "Is lymphovascular invasion visible?",
+      "magnification": "20x–40x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant vessels or nerves and viable tumor must be assessable; equivocal spaces are Indeterminate."
+    },
+    "UT03_07": {
+      "node_id": "UT03_07",
+      "attribute": "mitotic_activity",
+      "question": "Are mitotic figures observed?",
+      "magnification": "40x",
+      "answer_options": [
+        "Not observed",
+        "Observed",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "UT04_01": {
+      "node_id": "UT04_01",
+      "attribute": "tumor_architecture",
+      "question": "What is the dominant observable tissue growth pattern?",
+      "magnification": "5x",
+      "answer_options": [
+        "Crowded glandular structures",
+        "Complex papillary or micropapillary structures",
+        "Tubulocystic or clear-cell-rich structures",
+        "Mixed epithelial and malignant spindle-cell regions",
+        "Solid epithelial sheets",
+        "Other assessable architecture",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "UT04_02": {
+      "node_id": "UT04_02",
+      "attribute": "sarcomatous_component",
+      "question": "Is a malignant mesenchymal component visible?",
+      "magnification": "10x–20x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "UT04_03": {
+      "node_id": "UT04_03",
+      "attribute": "heterologous_elements",
+      "question": "Are heterologous mesenchymal elements visible?",
+      "magnification": "20x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required.",
+      "when": {
+        "node_id": "UT04_02",
+        "answer": "Present"
+      }
+    },
+    "UT04_04": {
+      "node_id": "UT04_04",
       "attribute": "heterologous_type",
       "question": "Which heterologous morphology predominates?",
       "magnification": "20x–40x",
-      "answer_type": "single_choice",
       "answer_options": [
         "Cartilaginous",
         "Rhabdomyoblastic",
@@ -499,33 +565,314 @@
         "Indeterminate",
         "Not assessable"
       ],
-      "report_field": "heterologous_elements",
-      "role": "conditional_observation",
-      "answer": null,
-      "next_question": {
-        "Cartilaginous": "U80",
-        "Rhabdomyoblastic": "U80",
-        "Osseous": "U80",
-        "Mixed or other": "U80",
-        "Indeterminate": "U80",
-        "Not assessable": "U80"
-      },
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "candidate_report",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
+      "applicability": "Relevant target tissue and adequate sampling required.",
+      "when": {
+        "node_id": "UT04_03",
+        "answer": "Present"
+      }
+    },
+    "UT04_05": {
+      "node_id": "UT04_05",
+      "attribute": "nuclear_atypia",
+      "question": "What is the degree of nuclear atypia?",
+      "magnification": "40x",
+      "answer_options": [
+        "Mild",
+        "Moderate",
+        "Marked",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "UT04_06": {
+      "node_id": "UT04_06",
+      "attribute": "myometrial_invasion",
+      "question": "Is myometrial invasion visible?",
+      "magnification": "5x–20x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant anatomic interface must be represented; otherwise Not assessable. Pleural elastic-layer ambiguity requires ancillary review."
+    },
+    "UT04_07": {
+      "node_id": "UT04_07",
+      "attribute": "myometrial_depth",
+      "question": "What fraction of myometrial thickness is invaded, if fully represented?",
+      "magnification": "5x",
+      "answer_options": [
+        "Less than 50%",
+        "At least 50%",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant anatomic interface must be represented; otherwise Not assessable. Pleural elastic-layer ambiguity requires ancillary review.",
+      "when": {
+        "node_id": "UT04_06",
+        "answer": "Present"
+      }
+    },
+    "UT04_08": {
+      "node_id": "UT04_08",
+      "attribute": "lymphovascular_invasion",
+      "question": "Is lymphovascular invasion visible?",
+      "magnification": "20x–40x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant vessels or nerves and viable tumor must be assessable; equivocal spaces are Indeterminate."
+    },
+    "UT04_09": {
+      "node_id": "UT04_09",
+      "attribute": "mitotic_activity",
+      "question": "Are mitotic figures observed?",
+      "magnification": "40x",
+      "answer_options": [
+        "Not observed",
+        "Observed",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "UT05_01": {
+      "node_id": "UT05_01",
+      "attribute": "tumor_architecture",
+      "question": "What is the dominant observable tissue growth pattern?",
+      "magnification": "5x",
+      "answer_options": [
+        "Crowded glandular structures",
+        "Complex papillary or micropapillary structures",
+        "Tubulocystic or clear-cell-rich structures",
+        "Mixed epithelial and malignant spindle-cell regions",
+        "Solid epithelial sheets",
+        "Other assessable architecture",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "UT05_02": {
+      "node_id": "UT05_02",
+      "attribute": "glandular_growth",
+      "question": "Are residual glandular structures visible?",
+      "magnification": "10x–20x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "UT05_03": {
+      "node_id": "UT05_03",
+      "attribute": "papillary_architecture",
+      "question": "Are complex branching papillae visible?",
+      "magnification": "10x–20x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "UT05_04": {
+      "node_id": "UT05_04",
+      "attribute": "clear_cell_morphology",
+      "question": "Are clear or hobnail cells visible?",
+      "magnification": "20x–40x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "UT05_05": {
+      "node_id": "UT05_05",
+      "attribute": "nuclear_atypia",
+      "question": "What is the degree of nuclear atypia?",
+      "magnification": "40x",
+      "answer_options": [
+        "Mild",
+        "Moderate",
+        "Marked",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "UT05_06": {
+      "node_id": "UT05_06",
+      "attribute": "myometrial_invasion",
+      "question": "Is myometrial invasion visible?",
+      "magnification": "5x–20x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant anatomic interface must be represented; otherwise Not assessable. Pleural elastic-layer ambiguity requires ancillary review."
+    },
+    "UT05_07": {
+      "node_id": "UT05_07",
+      "attribute": "myometrial_depth",
+      "question": "What fraction of myometrial thickness is invaded, if fully represented?",
+      "magnification": "5x",
+      "answer_options": [
+        "Less than 50%",
+        "At least 50%",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant anatomic interface must be represented; otherwise Not assessable. Pleural elastic-layer ambiguity requires ancillary review.",
+      "when": {
+        "node_id": "UT05_06",
+        "answer": "Present"
+      }
+    },
+    "UT05_08": {
+      "node_id": "UT05_08",
+      "attribute": "lymphovascular_invasion",
+      "question": "Is lymphovascular invasion visible?",
+      "magnification": "20x–40x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant vessels or nerves and viable tumor must be assessable; equivocal spaces are Indeterminate."
+    },
+    "UT05_09": {
+      "node_id": "UT05_09",
+      "attribute": "mitotic_activity",
+      "question": "Are mitotic figures observed?",
+      "magnification": "40x",
+      "answer_options": [
+        "Not observed",
+        "Observed",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "UT06_01": {
+      "node_id": "UT06_01",
+      "attribute": "tumor_architecture",
+      "question": "What is the dominant observable tissue growth pattern?",
+      "magnification": "5x",
+      "answer_options": [
+        "Crowded glandular structures",
+        "Complex papillary or micropapillary structures",
+        "Tubulocystic or clear-cell-rich structures",
+        "Mixed epithelial and malignant spindle-cell regions",
+        "Solid epithelial sheets",
+        "Other assessable architecture",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "UT06_02": {
+      "node_id": "UT06_02",
+      "attribute": "glandular_growth",
+      "question": "Are residual glandular structures visible?",
+      "magnification": "10x–20x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "UT06_03": {
+      "node_id": "UT06_03",
+      "attribute": "nuclear_atypia",
+      "question": "What is the degree of nuclear atypia?",
+      "magnification": "40x",
+      "answer_options": [
+        "Mild",
+        "Moderate",
+        "Marked",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "UT06_04": {
+      "node_id": "UT06_04",
+      "attribute": "myometrial_invasion",
+      "question": "Is myometrial invasion visible?",
+      "magnification": "5x–20x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant anatomic interface must be represented; otherwise Not assessable. Pleural elastic-layer ambiguity requires ancillary review."
+    },
+    "UT06_05": {
+      "node_id": "UT06_05",
+      "attribute": "myometrial_depth",
+      "question": "What fraction of myometrial thickness is invaded, if fully represented?",
+      "magnification": "5x",
+      "answer_options": [
+        "Less than 50%",
+        "At least 50%",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant anatomic interface must be represented; otherwise Not assessable. Pleural elastic-layer ambiguity requires ancillary review.",
+      "when": {
+        "node_id": "UT06_04",
+        "answer": "Present"
+      }
+    },
+    "UT06_06": {
+      "node_id": "UT06_06",
+      "attribute": "lymphovascular_invasion",
+      "question": "Is lymphovascular invasion visible?",
+      "magnification": "20x–40x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant vessels or nerves and viable tumor must be assessable; equivocal spaces are Indeterminate."
+    },
+    "UT06_07": {
+      "node_id": "UT06_07",
+      "attribute": "mitotic_activity",
+      "question": "Are mitotic figures observed?",
+      "magnification": "40x",
+      "answer_options": [
+        "Not observed",
+        "Observed",
+        "Indeterminate",
+        "Not assessable"
+      ],
       "applicability": "Relevant target tissue and adequate sampling required."
     }
   },
   "policy": {
-    "report_missing": null,
-    "visual_unknown": [
-      "Indeterminate",
-      "Not assessable"
-    ],
-    "terminal_rule": "Use observed evidence only; if insufficient select Indeterminate. Never infer missing findings from diagnosis or TCGA project.",
-    "report_scope": "Candidate case-level supervision; verify slide/ROI correspondence.",
-    "sampling": "Absent means adequately assessed and not observed; not assessable means relevant tissue or sampling unavailable."
+    "routing": "Report diagnosis is an annotation target, never an inference input.",
+    "scope": "Case-level candidate evidence; independent slide/ROI verification required.",
+    "missing": "Omit unsupported answers. Conditional steps require supported prerequisites.",
+    "terminal": "Never copy the selected route into the morphology conclusion."
   },
   "derived_attributes": {
     "figo_architectural_grade": {

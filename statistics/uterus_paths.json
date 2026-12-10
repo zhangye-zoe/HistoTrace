@@ -1,271 +1,268 @@
 [
   {
-    "nodes": [
-      "U00",
-      "U11",
-      "U12",
-      "U80",
-      "U81",
-      "U82",
-      "U99"
+    "route_id": "UT_endometrioid",
+    "label": "Endometrioid carcinoma",
+    "steps": [
+      {
+        "node_id": "UT01_01",
+        "attribute": "tumor_architecture"
+      },
+      {
+        "node_id": "UT01_02",
+        "attribute": "glandular_growth"
+      },
+      {
+        "node_id": "UT01_03",
+        "attribute": "solid_growth"
+      },
+      {
+        "node_id": "UT01_04",
+        "attribute": "nuclear_atypia"
+      },
+      {
+        "node_id": "UT01_05",
+        "attribute": "myometrial_invasion"
+      },
+      {
+        "node_id": "UT01_06",
+        "attribute": "myometrial_depth",
+        "when": {
+          "node_id": "UT01_05",
+          "answer": "Present"
+        }
+      },
+      {
+        "node_id": "UT01_07",
+        "attribute": "lymphovascular_invasion"
+      },
+      {
+        "node_id": "UT01_08",
+        "attribute": "mitotic_activity"
+      }
     ],
-    "terminal": "morphological_diagnosis"
+    "case_count": 282
   },
   {
-    "nodes": [
-      "U00",
-      "U11",
-      "U12",
-      "U80",
-      "U83",
-      "U81",
-      "U82",
-      "U99"
+    "route_id": "UT_serous",
+    "label": "Serous carcinoma",
+    "steps": [
+      {
+        "node_id": "UT02_01",
+        "attribute": "tumor_architecture"
+      },
+      {
+        "node_id": "UT02_02",
+        "attribute": "papillary_architecture"
+      },
+      {
+        "node_id": "UT02_03",
+        "attribute": "nuclear_atypia"
+      },
+      {
+        "node_id": "UT02_04",
+        "attribute": "glandular_growth"
+      },
+      {
+        "node_id": "UT02_05",
+        "attribute": "myometrial_invasion"
+      },
+      {
+        "node_id": "UT02_06",
+        "attribute": "myometrial_depth",
+        "when": {
+          "node_id": "UT02_05",
+          "answer": "Present"
+        }
+      },
+      {
+        "node_id": "UT02_07",
+        "attribute": "lymphovascular_invasion"
+      },
+      {
+        "node_id": "UT02_08",
+        "attribute": "mitotic_activity"
+      }
     ],
-    "terminal": "morphological_diagnosis"
+    "case_count": 62
   },
   {
-    "nodes": [
-      "U00",
-      "U11",
-      "U98"
+    "route_id": "UT_clear",
+    "label": "Clear cell carcinoma",
+    "steps": [
+      {
+        "node_id": "UT03_01",
+        "attribute": "tumor_architecture"
+      },
+      {
+        "node_id": "UT03_02",
+        "attribute": "clear_cell_morphology"
+      },
+      {
+        "node_id": "UT03_03",
+        "attribute": "nuclear_atypia"
+      },
+      {
+        "node_id": "UT03_04",
+        "attribute": "myometrial_invasion"
+      },
+      {
+        "node_id": "UT03_05",
+        "attribute": "myometrial_depth",
+        "when": {
+          "node_id": "UT03_04",
+          "answer": "Present"
+        }
+      },
+      {
+        "node_id": "UT03_06",
+        "attribute": "lymphovascular_invasion"
+      },
+      {
+        "node_id": "UT03_07",
+        "attribute": "mitotic_activity"
+      }
     ],
-    "terminal": "diagnostic_sufficiency"
+    "case_count": 0
   },
   {
-    "nodes": [
-      "U00",
-      "U21",
-      "U22",
-      "U80",
-      "U81",
-      "U82",
-      "U99"
+    "route_id": "UT_carcinosarcoma",
+    "label": "Carcinosarcoma",
+    "steps": [
+      {
+        "node_id": "UT04_01",
+        "attribute": "tumor_architecture"
+      },
+      {
+        "node_id": "UT04_02",
+        "attribute": "sarcomatous_component"
+      },
+      {
+        "node_id": "UT04_03",
+        "attribute": "heterologous_elements",
+        "when": {
+          "node_id": "UT04_02",
+          "answer": "Present"
+        }
+      },
+      {
+        "node_id": "UT04_04",
+        "attribute": "heterologous_type",
+        "when": {
+          "node_id": "UT04_03",
+          "answer": "Present"
+        }
+      },
+      {
+        "node_id": "UT04_05",
+        "attribute": "nuclear_atypia"
+      },
+      {
+        "node_id": "UT04_06",
+        "attribute": "myometrial_invasion"
+      },
+      {
+        "node_id": "UT04_07",
+        "attribute": "myometrial_depth",
+        "when": {
+          "node_id": "UT04_06",
+          "answer": "Present"
+        }
+      },
+      {
+        "node_id": "UT04_08",
+        "attribute": "lymphovascular_invasion"
+      },
+      {
+        "node_id": "UT04_09",
+        "attribute": "mitotic_activity"
+      }
     ],
-    "terminal": "morphological_diagnosis"
+    "case_count": 28
   },
   {
-    "nodes": [
-      "U00",
-      "U21",
-      "U22",
-      "U80",
-      "U83",
-      "U81",
-      "U82",
-      "U99"
+    "route_id": "UT_adeno_nos",
+    "label": "Endometrial adenocarcinoma, subtype unresolved",
+    "steps": [
+      {
+        "node_id": "UT05_01",
+        "attribute": "tumor_architecture"
+      },
+      {
+        "node_id": "UT05_02",
+        "attribute": "glandular_growth"
+      },
+      {
+        "node_id": "UT05_03",
+        "attribute": "papillary_architecture"
+      },
+      {
+        "node_id": "UT05_04",
+        "attribute": "clear_cell_morphology"
+      },
+      {
+        "node_id": "UT05_05",
+        "attribute": "nuclear_atypia"
+      },
+      {
+        "node_id": "UT05_06",
+        "attribute": "myometrial_invasion"
+      },
+      {
+        "node_id": "UT05_07",
+        "attribute": "myometrial_depth",
+        "when": {
+          "node_id": "UT05_06",
+          "answer": "Present"
+        }
+      },
+      {
+        "node_id": "UT05_08",
+        "attribute": "lymphovascular_invasion"
+      },
+      {
+        "node_id": "UT05_09",
+        "attribute": "mitotic_activity"
+      }
     ],
-    "terminal": "morphological_diagnosis"
+    "case_count": 22
   },
   {
-    "nodes": [
-      "U00",
-      "U21",
-      "U22",
-      "U98"
+    "route_id": "UT_unresolved",
+    "label": "Unresolved / other uterine diagnosis",
+    "steps": [
+      {
+        "node_id": "UT06_01",
+        "attribute": "tumor_architecture"
+      },
+      {
+        "node_id": "UT06_02",
+        "attribute": "glandular_growth"
+      },
+      {
+        "node_id": "UT06_03",
+        "attribute": "nuclear_atypia"
+      },
+      {
+        "node_id": "UT06_04",
+        "attribute": "myometrial_invasion"
+      },
+      {
+        "node_id": "UT06_05",
+        "attribute": "myometrial_depth",
+        "when": {
+          "node_id": "UT06_04",
+          "answer": "Present"
+        }
+      },
+      {
+        "node_id": "UT06_06",
+        "attribute": "lymphovascular_invasion"
+      },
+      {
+        "node_id": "UT06_07",
+        "attribute": "mitotic_activity"
+      }
     ],
-    "terminal": "diagnostic_sufficiency"
-  },
-  {
-    "nodes": [
-      "U00",
-      "U21",
-      "U98"
-    ],
-    "terminal": "diagnostic_sufficiency"
-  },
-  {
-    "nodes": [
-      "U00",
-      "U31",
-      "U80",
-      "U81",
-      "U82",
-      "U99"
-    ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "U00",
-      "U31",
-      "U80",
-      "U83",
-      "U81",
-      "U82",
-      "U99"
-    ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "U00",
-      "U31",
-      "U98"
-    ],
-    "terminal": "diagnostic_sufficiency"
-  },
-  {
-    "nodes": [
-      "U00",
-      "U41",
-      "U42",
-      "U43",
-      "U80",
-      "U81",
-      "U82",
-      "U99"
-    ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "U00",
-      "U41",
-      "U42",
-      "U43",
-      "U80",
-      "U83",
-      "U81",
-      "U82",
-      "U99"
-    ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "U00",
-      "U41",
-      "U42",
-      "U80",
-      "U81",
-      "U82",
-      "U99"
-    ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "U00",
-      "U41",
-      "U42",
-      "U80",
-      "U83",
-      "U81",
-      "U82",
-      "U99"
-    ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "U00",
-      "U41",
-      "U80",
-      "U81",
-      "U82",
-      "U99"
-    ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "U00",
-      "U41",
-      "U80",
-      "U83",
-      "U81",
-      "U82",
-      "U99"
-    ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "U00",
-      "U41",
-      "U98"
-    ],
-    "terminal": "diagnostic_sufficiency"
-  },
-  {
-    "nodes": [
-      "U00",
-      "U51",
-      "U52",
-      "U80",
-      "U81",
-      "U82",
-      "U99"
-    ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "U00",
-      "U51",
-      "U52",
-      "U80",
-      "U83",
-      "U81",
-      "U82",
-      "U99"
-    ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "U00",
-      "U51",
-      "U52",
-      "U98"
-    ],
-    "terminal": "diagnostic_sufficiency"
-  },
-  {
-    "nodes": [
-      "U00",
-      "U51",
-      "U98"
-    ],
-    "terminal": "diagnostic_sufficiency"
-  },
-  {
-    "nodes": [
-      "U00",
-      "U61",
-      "U80",
-      "U81",
-      "U82",
-      "U99"
-    ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "U00",
-      "U61",
-      "U80",
-      "U83",
-      "U81",
-      "U82",
-      "U99"
-    ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "U00",
-      "U61",
-      "U98"
-    ],
-    "terminal": "diagnostic_sufficiency"
-  },
-  {
-    "nodes": [
-      "U00",
-      "U98"
-    ],
-    "terminal": "diagnostic_sufficiency"
+    "case_count": 43
   }
 ]

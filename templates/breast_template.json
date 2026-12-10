@@ -1,17 +1,242 @@
 {
-  "version": "3.0",
+  "version": "4.0",
   "organ": "Breast",
   "tcga_projects": [
     "BRCA"
   ],
-  "start_node": "B00",
+  "node_prefix": "BR",
+  "routes": [
+    {
+      "route_id": "BR_nst",
+      "label": "Invasive breast carcinoma NST / ductal",
+      "label_zh": "浸润性乳腺癌非特殊型/导管癌",
+      "report_diagnosis_pattern": "(?:invasive|infiltrating|infiltrative) (?:breast )?ductal carcinoma|invasive (?:breast )?carcinoma (?:of )?(?:no special type|nst|nos)|carcinoma ductale invasivum|^\\s*ductal\\b",
+      "steps": [
+        "BR01_01",
+        "BR01_02",
+        "BR01_03",
+        "BR01_04",
+        "BR01_05",
+        "BR01_06",
+        "BR01_07",
+        "BR01_08",
+        "BR01_09"
+      ],
+      "conclusion": {
+        "question": "Which morphology-based diagnosis is supported by the observed evidence?",
+        "answer_options": [
+          "Invasive breast carcinoma NST morphology",
+          "Lobular carcinoma morphology",
+          "DCIS morphology",
+          "Mucinous carcinoma morphology",
+          "Metaplastic carcinoma-like morphology",
+          "Carcinoma with medullary pattern",
+          "Other morphology",
+          "Indeterminate"
+        ]
+      }
+    },
+    {
+      "route_id": "BR_lobular",
+      "label": "Invasive lobular carcinoma",
+      "label_zh": "浸润性小叶癌",
+      "report_diagnosis_pattern": "(?:invasive|infiltrating|infiltrative) lobular carcinoma|^\\s*lobular(?: carcinoma)?\\b",
+      "steps": [
+        "BR02_01",
+        "BR02_02",
+        "BR02_03",
+        "BR02_04",
+        "BR02_05",
+        "BR02_06",
+        "BR02_07"
+      ],
+      "conclusion": {
+        "question": "Which morphology-based diagnosis is supported by the observed evidence?",
+        "answer_options": [
+          "Invasive breast carcinoma NST morphology",
+          "Lobular carcinoma morphology",
+          "DCIS morphology",
+          "Mucinous carcinoma morphology",
+          "Metaplastic carcinoma-like morphology",
+          "Carcinoma with medullary pattern",
+          "Other morphology",
+          "Indeterminate"
+        ]
+      }
+    },
+    {
+      "route_id": "BR_dcis",
+      "label": "Ductal carcinoma in situ",
+      "label_zh": "导管原位癌",
+      "report_diagnosis_pattern": "ductal carcinoma in situ|intraductal carcinoma|\\bdcis\\b",
+      "steps": [
+        "BR03_01",
+        "BR03_02",
+        "BR03_03",
+        "BR03_04",
+        "BR03_05"
+      ],
+      "conclusion": {
+        "question": "Which morphology-based diagnosis is supported by the observed evidence?",
+        "answer_options": [
+          "Invasive breast carcinoma NST morphology",
+          "Lobular carcinoma morphology",
+          "DCIS morphology",
+          "Mucinous carcinoma morphology",
+          "Metaplastic carcinoma-like morphology",
+          "Carcinoma with medullary pattern",
+          "Other morphology",
+          "Indeterminate"
+        ]
+      }
+    },
+    {
+      "route_id": "BR_mucinous",
+      "label": "Mucinous carcinoma",
+      "label_zh": "黏液癌",
+      "report_diagnosis_pattern": "mucinous carcinoma|colloid carcinoma",
+      "steps": [
+        "BR04_01",
+        "BR04_02",
+        "BR04_03",
+        "BR04_04",
+        "BR04_05",
+        "BR04_06",
+        "BR04_07"
+      ],
+      "conclusion": {
+        "question": "Which morphology-based diagnosis is supported by the observed evidence?",
+        "answer_options": [
+          "Invasive breast carcinoma NST morphology",
+          "Lobular carcinoma morphology",
+          "DCIS morphology",
+          "Mucinous carcinoma morphology",
+          "Metaplastic carcinoma-like morphology",
+          "Carcinoma with medullary pattern",
+          "Other morphology",
+          "Indeterminate"
+        ]
+      }
+    },
+    {
+      "route_id": "BR_metaplastic",
+      "label": "Metaplastic carcinoma",
+      "label_zh": "化生性癌",
+      "report_diagnosis_pattern": "metaplastic (?:breast )?carcinoma",
+      "steps": [
+        "BR05_01",
+        "BR05_02",
+        "BR05_03",
+        "BR05_04",
+        "BR05_05",
+        "BR05_06",
+        "BR05_07"
+      ],
+      "conclusion": {
+        "question": "Which morphology-based diagnosis is supported by the observed evidence?",
+        "answer_options": [
+          "Invasive breast carcinoma NST morphology",
+          "Lobular carcinoma morphology",
+          "DCIS morphology",
+          "Mucinous carcinoma morphology",
+          "Metaplastic carcinoma-like morphology",
+          "Carcinoma with medullary pattern",
+          "Other morphology",
+          "Indeterminate"
+        ]
+      }
+    },
+    {
+      "route_id": "BR_medullary",
+      "label": "Carcinoma with medullary pattern",
+      "label_zh": "髓样形态乳腺癌",
+      "report_diagnosis_pattern": "medullary carcinoma|carcinoma with medullary (?:features|pattern)",
+      "steps": [
+        "BR06_01",
+        "BR06_02",
+        "BR06_03",
+        "BR06_04",
+        "BR06_05",
+        "BR06_06",
+        "BR06_07"
+      ],
+      "conclusion": {
+        "question": "Which morphology-based diagnosis is supported by the observed evidence?",
+        "answer_options": [
+          "Invasive breast carcinoma NST morphology",
+          "Lobular carcinoma morphology",
+          "DCIS morphology",
+          "Mucinous carcinoma morphology",
+          "Metaplastic carcinoma-like morphology",
+          "Carcinoma with medullary pattern",
+          "Other morphology",
+          "Indeterminate"
+        ]
+      }
+    },
+    {
+      "route_id": "BR_mixed",
+      "label": "Mixed ductal and lobular carcinoma",
+      "label_zh": "混合导管及小叶癌",
+      "report_diagnosis_pattern": "(?:ductal and lobular|lobular and ductal|ductal/lobular) carcinoma",
+      "steps": [
+        "BR07_01",
+        "BR07_02",
+        "BR07_03",
+        "BR07_04",
+        "BR07_05",
+        "BR07_06",
+        "BR07_07",
+        "BR07_08"
+      ],
+      "conclusion": {
+        "question": "Which morphology-based diagnosis is supported by the observed evidence?",
+        "answer_options": [
+          "Invasive breast carcinoma NST morphology",
+          "Lobular carcinoma morphology",
+          "DCIS morphology",
+          "Mucinous carcinoma morphology",
+          "Metaplastic carcinoma-like morphology",
+          "Carcinoma with medullary pattern",
+          "Other morphology",
+          "Indeterminate"
+        ]
+      }
+    },
+    {
+      "route_id": "BR_unresolved",
+      "label": "Unresolved / other breast diagnosis",
+      "label_zh": "其他或未确定乳腺诊断",
+      "report_diagnosis_pattern": "",
+      "steps": [
+        "BR08_01",
+        "BR08_02",
+        "BR08_03",
+        "BR08_04",
+        "BR08_05",
+        "BR08_06"
+      ],
+      "conclusion": {
+        "question": "Which morphology-based diagnosis is supported by the observed evidence?",
+        "answer_options": [
+          "Invasive breast carcinoma NST morphology",
+          "Lobular carcinoma morphology",
+          "DCIS morphology",
+          "Mucinous carcinoma morphology",
+          "Metaplastic carcinoma-like morphology",
+          "Carcinoma with medullary pattern",
+          "Other morphology",
+          "Indeterminate"
+        ]
+      }
+    }
+  ],
   "nodes": {
-    "B00": {
-      "node_id": "B00",
+    "BR01_01": {
+      "node_id": "BR01_01",
       "attribute": "tumor_architecture",
       "question": "What is the dominant observable tissue growth pattern?",
       "magnification": "5x",
-      "answer_type": "single_choice",
       "answer_options": [
         "Irregular glands or nests in stroma",
         "Discohesive cells or single files",
@@ -23,60 +248,40 @@
         "Indeterminate",
         "Not assessable"
       ],
-      "report_field": null,
-      "role": "observation",
-      "answer": null,
-      "next_question": {
-        "Irregular glands or nests in stroma": "B11",
-        "Discohesive cells or single files": "B21",
-        "Duct-confined epithelial proliferation": "B31",
-        "Mucin-rich extracellular pools": "B41",
-        "Spindle or squamoid epithelial regions": "B51",
-        "Syncytial sheets with lymphoid infiltrate": "B61",
-        "Other assessable architecture": "B71",
-        "Indeterminate": "B98",
-        "Not assessable": "B98"
-      },
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "visual_only_until_report_evidence_found",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
-      "applicability": "Relevant target tissue and adequate sampling required.",
-      "selection_rule": "Select the dominant pattern in representative viable target tissue. If multiple patterns coexist without clear dominance, select a mixed route where available or Indeterminate. This is not a disease label."
+      "applicability": "Relevant target tissue and adequate sampling required."
     },
-    "B11": {
-      "node_id": "B11",
+    "BR01_02": {
+      "node_id": "BR01_02",
       "attribute": "stromal_invasion",
       "question": "Is stromal invasion visible?",
       "magnification": "10x–20x",
-      "answer_type": "single_choice",
       "answer_options": [
         "Present",
         "Absent",
         "Indeterminate",
         "Not assessable"
       ],
-      "report_field": "stromal_invasion",
-      "role": "observation",
-      "answer": null,
-      "next_question": {
-        "Present": "B15",
-        "Absent": "B80",
-        "Indeterminate": "B98",
-        "Not assessable": "B98"
-      },
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "candidate_report",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
       "applicability": "Relevant anatomic interface must be represented; otherwise Not assessable. Pleural elastic-layer ambiguity requires ancillary review."
     },
-    "B12": {
-      "node_id": "B12",
+    "BR01_03": {
+      "node_id": "BR01_03",
+      "attribute": "invasive_pattern",
+      "question": "Which invasive arrangement predominates?",
+      "magnification": "10x",
+      "answer_options": [
+        "Irregular glands",
+        "Solid nests",
+        "Mixed",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BR01_04": {
+      "node_id": "BR01_04",
       "attribute": "tubule_score",
       "question": "What is the tubule formation score?",
       "magnification": "10x–20x",
-      "answer_type": "single_choice",
       "answer_options": [
         "1",
         "2",
@@ -84,28 +289,13 @@
         "Indeterminate",
         "Not assessable"
       ],
-      "report_field": "tubule_score",
-      "role": "conditional_observation",
-      "answer": null,
-      "next_question": {
-        "1": "B13",
-        "2": "B13",
-        "3": "B13",
-        "Indeterminate": "B13",
-        "Not assessable": "B13"
-      },
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "candidate_report",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
       "applicability": "Applicable invasive carcinoma with representative sampling; mitotic score requires calibrated field area."
     },
-    "B13": {
-      "node_id": "B13",
+    "BR01_05": {
+      "node_id": "BR01_05",
       "attribute": "nuclear_score",
       "question": "What is the invasive tumor nuclear pleomorphism score?",
       "magnification": "20x–40x",
-      "answer_type": "single_choice",
       "answer_options": [
         "1",
         "2",
@@ -113,28 +303,13 @@
         "Indeterminate",
         "Not assessable"
       ],
-      "report_field": "nuclear_score",
-      "role": "conditional_observation",
-      "answer": null,
-      "next_question": {
-        "1": "B14",
-        "2": "B14",
-        "3": "B14",
-        "Indeterminate": "B14",
-        "Not assessable": "B14"
-      },
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "candidate_report",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
       "applicability": "Applicable invasive carcinoma with representative sampling; mitotic score requires calibrated field area."
     },
-    "B14": {
-      "node_id": "B14",
+    "BR01_06": {
+      "node_id": "BR01_06",
       "attribute": "mitotic_score",
       "question": "What is the calibrated mitotic score?",
       "magnification": "40x",
-      "answer_type": "single_choice",
       "answer_options": [
         "1",
         "2",
@@ -142,82 +317,175 @@
         "Indeterminate",
         "Not assessable"
       ],
-      "report_field": "mitotic_score",
-      "role": "conditional_observation",
-      "answer": null,
-      "next_question": {
-        "1": "B80",
-        "2": "B80",
-        "3": "B80",
-        "Indeterminate": "B80",
-        "Not assessable": "B80"
-      },
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "candidate_report",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
       "applicability": "Applicable invasive carcinoma with representative sampling; mitotic score requires calibrated field area."
     },
-    "B21": {
-      "node_id": "B21",
+    "BR01_07": {
+      "node_id": "BR01_07",
+      "attribute": "dcis",
+      "question": "Is a ductal in situ component visible?",
+      "magnification": "10x–20x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BR01_08": {
+      "node_id": "BR01_08",
+      "attribute": "dcis_necrosis",
+      "question": "Is intraductal necrosis visible?",
+      "magnification": "20x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required.",
+      "when": {
+        "node_id": "BR01_07",
+        "answer": "Present"
+      }
+    },
+    "BR01_09": {
+      "node_id": "BR01_09",
+      "attribute": "lymphovascular_invasion",
+      "question": "Is lymphovascular invasion visible?",
+      "magnification": "20x–40x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant vessels or nerves and viable tumor must be assessable; equivocal spaces are Indeterminate."
+    },
+    "BR02_01": {
+      "node_id": "BR02_01",
+      "attribute": "tumor_architecture",
+      "question": "What is the dominant observable tissue growth pattern?",
+      "magnification": "5x",
+      "answer_options": [
+        "Irregular glands or nests in stroma",
+        "Discohesive cells or single files",
+        "Duct-confined epithelial proliferation",
+        "Mucin-rich extracellular pools",
+        "Spindle or squamoid epithelial regions",
+        "Syncytial sheets with lymphoid infiltrate",
+        "Other assessable architecture",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BR02_02": {
+      "node_id": "BR02_02",
       "attribute": "single_file_growth",
       "question": "Is single-file infiltration visible?",
       "magnification": "10x–20x",
-      "answer_type": "single_choice",
       "answer_options": [
         "Present",
         "Absent",
         "Indeterminate",
         "Not assessable"
       ],
-      "report_field": null,
-      "role": "observation",
-      "answer": null,
-      "next_question": {
-        "Present": "B22",
-        "Absent": "B22",
-        "Indeterminate": "B98",
-        "Not assessable": "B98"
-      },
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "visual_only_until_report_evidence_found",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
       "applicability": "Relevant target tissue and adequate sampling required."
     },
-    "B22": {
-      "node_id": "B22",
+    "BR02_03": {
+      "node_id": "BR02_03",
       "attribute": "stromal_invasion",
       "question": "Is stromal invasion visible?",
       "magnification": "10x–20x",
-      "answer_type": "single_choice",
       "answer_options": [
         "Present",
         "Absent",
         "Indeterminate",
         "Not assessable"
       ],
-      "report_field": "stromal_invasion",
-      "role": "observation",
-      "answer": null,
-      "next_question": {
-        "Present": "B80",
-        "Absent": "B80",
-        "Indeterminate": "B98",
-        "Not assessable": "B98"
-      },
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "candidate_report",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
       "applicability": "Relevant anatomic interface must be represented; otherwise Not assessable. Pleural elastic-layer ambiguity requires ancillary review."
     },
-    "B31": {
-      "node_id": "B31",
+    "BR02_04": {
+      "node_id": "BR02_04",
+      "attribute": "nuclear_atypia",
+      "question": "What is the degree of nuclear atypia?",
+      "magnification": "40x",
+      "answer_options": [
+        "Mild",
+        "Moderate",
+        "Marked",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BR02_05": {
+      "node_id": "BR02_05",
+      "attribute": "dcis",
+      "question": "Is a ductal in situ component visible?",
+      "magnification": "10x–20x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BR02_06": {
+      "node_id": "BR02_06",
+      "attribute": "dcis_necrosis",
+      "question": "Is intraductal necrosis visible?",
+      "magnification": "20x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required.",
+      "when": {
+        "node_id": "BR02_05",
+        "answer": "Present"
+      }
+    },
+    "BR02_07": {
+      "node_id": "BR02_07",
+      "attribute": "lymphovascular_invasion",
+      "question": "Is lymphovascular invasion visible?",
+      "magnification": "20x–40x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant vessels or nerves and viable tumor must be assessable; equivocal spaces are Indeterminate."
+    },
+    "BR03_01": {
+      "node_id": "BR03_01",
+      "attribute": "tumor_architecture",
+      "question": "What is the dominant observable tissue growth pattern?",
+      "magnification": "5x",
+      "answer_options": [
+        "Irregular glands or nests in stroma",
+        "Discohesive cells or single files",
+        "Duct-confined epithelial proliferation",
+        "Mucin-rich extracellular pools",
+        "Spindle or squamoid epithelial regions",
+        "Syncytial sheets with lymphoid infiltrate",
+        "Other assessable architecture",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BR03_02": {
+      "node_id": "BR03_02",
       "attribute": "dcis_architecture",
       "question": "What is the predominant intraductal pattern?",
       "magnification": "10x",
-      "answer_type": "single_choice",
       "answer_options": [
         "Solid",
         "Cribriform",
@@ -227,111 +495,172 @@
         "Indeterminate",
         "Not assessable"
       ],
-      "report_field": null,
-      "role": "observation",
-      "answer": null,
-      "next_question": {
-        "Solid": "B32",
-        "Cribriform": "B32",
-        "Papillary": "B32",
-        "Micropapillary": "B32",
-        "Mixed": "B32",
-        "Indeterminate": "B98",
-        "Not assessable": "B98"
-      },
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "visual_only_until_report_evidence_found",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
       "applicability": "Relevant target tissue and adequate sampling required."
     },
-    "B32": {
-      "node_id": "B32",
+    "BR03_03": {
+      "node_id": "BR03_03",
       "attribute": "stromal_invasion",
       "question": "Is stromal invasion visible?",
       "magnification": "10x–20x",
-      "answer_type": "single_choice",
       "answer_options": [
         "Present",
         "Absent",
         "Indeterminate",
         "Not assessable"
       ],
-      "report_field": "stromal_invasion",
-      "role": "observation",
-      "answer": null,
-      "next_question": {
-        "Present": "B80",
-        "Absent": "B80",
-        "Indeterminate": "B98",
-        "Not assessable": "B98"
-      },
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "candidate_report",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
       "applicability": "Relevant anatomic interface must be represented; otherwise Not assessable. Pleural elastic-layer ambiguity requires ancillary review."
     },
-    "B41": {
-      "node_id": "B41",
+    "BR03_04": {
+      "node_id": "BR03_04",
+      "attribute": "dcis_necrosis",
+      "question": "Is intraductal necrosis visible?",
+      "magnification": "20x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BR03_05": {
+      "node_id": "BR03_05",
+      "attribute": "nuclear_atypia",
+      "question": "What is the degree of nuclear atypia?",
+      "magnification": "40x",
+      "answer_options": [
+        "Mild",
+        "Moderate",
+        "Marked",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BR04_01": {
+      "node_id": "BR04_01",
+      "attribute": "tumor_architecture",
+      "question": "What is the dominant observable tissue growth pattern?",
+      "magnification": "5x",
+      "answer_options": [
+        "Irregular glands or nests in stroma",
+        "Discohesive cells or single files",
+        "Duct-confined epithelial proliferation",
+        "Mucin-rich extracellular pools",
+        "Spindle or squamoid epithelial regions",
+        "Syncytial sheets with lymphoid infiltrate",
+        "Other assessable architecture",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BR04_02": {
+      "node_id": "BR04_02",
       "attribute": "mucinous_growth",
       "question": "Are epithelial clusters suspended in extracellular mucin?",
       "magnification": "10x–20x",
-      "answer_type": "single_choice",
       "answer_options": [
         "Present",
         "Absent",
         "Indeterminate",
         "Not assessable"
       ],
-      "report_field": null,
-      "role": "observation",
-      "answer": null,
-      "next_question": {
-        "Present": "B42",
-        "Absent": "B42",
-        "Indeterminate": "B98",
-        "Not assessable": "B98"
-      },
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "visual_only_until_report_evidence_found",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
       "applicability": "Relevant target tissue and adequate sampling required."
     },
-    "B42": {
-      "node_id": "B42",
+    "BR04_03": {
+      "node_id": "BR04_03",
       "attribute": "stromal_invasion",
       "question": "Is stromal invasion visible?",
       "magnification": "10x–20x",
-      "answer_type": "single_choice",
       "answer_options": [
         "Present",
         "Absent",
         "Indeterminate",
         "Not assessable"
       ],
-      "report_field": "stromal_invasion",
-      "role": "observation",
-      "answer": null,
-      "next_question": {
-        "Present": "B80",
-        "Absent": "B80",
-        "Indeterminate": "B98",
-        "Not assessable": "B98"
-      },
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "candidate_report",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
       "applicability": "Relevant anatomic interface must be represented; otherwise Not assessable. Pleural elastic-layer ambiguity requires ancillary review."
     },
-    "B51": {
-      "node_id": "B51",
+    "BR04_04": {
+      "node_id": "BR04_04",
+      "attribute": "nuclear_atypia",
+      "question": "What is the degree of nuclear atypia?",
+      "magnification": "40x",
+      "answer_options": [
+        "Mild",
+        "Moderate",
+        "Marked",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BR04_05": {
+      "node_id": "BR04_05",
+      "attribute": "dcis",
+      "question": "Is a ductal in situ component visible?",
+      "magnification": "10x–20x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BR04_06": {
+      "node_id": "BR04_06",
+      "attribute": "dcis_necrosis",
+      "question": "Is intraductal necrosis visible?",
+      "magnification": "20x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required.",
+      "when": {
+        "node_id": "BR04_05",
+        "answer": "Present"
+      }
+    },
+    "BR04_07": {
+      "node_id": "BR04_07",
+      "attribute": "lymphovascular_invasion",
+      "question": "Is lymphovascular invasion visible?",
+      "magnification": "20x–40x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant vessels or nerves and viable tumor must be assessable; equivocal spaces are Indeterminate."
+    },
+    "BR05_01": {
+      "node_id": "BR05_01",
+      "attribute": "tumor_architecture",
+      "question": "What is the dominant observable tissue growth pattern?",
+      "magnification": "5x",
+      "answer_options": [
+        "Irregular glands or nests in stroma",
+        "Discohesive cells or single files",
+        "Duct-confined epithelial proliferation",
+        "Mucin-rich extracellular pools",
+        "Spindle or squamoid epithelial regions",
+        "Syncytial sheets with lymphoid infiltrate",
+        "Other assessable architecture",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BR05_02": {
+      "node_id": "BR05_02",
       "attribute": "metaplastic_morphology",
       "question": "Which unusual morphology predominates?",
       "magnification": "20x",
-      "answer_type": "single_choice",
       "answer_options": [
         "Spindle",
         "Squamoid",
@@ -340,56 +669,26 @@
         "Indeterminate",
         "Not assessable"
       ],
-      "report_field": null,
-      "role": "observation",
-      "answer": null,
-      "next_question": {
-        "Spindle": "B80",
-        "Squamoid": "B80",
-        "Mixed": "B80",
-        "Neither": "B80",
-        "Indeterminate": "B98",
-        "Not assessable": "B98"
-      },
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "visual_only_until_report_evidence_found",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
       "applicability": "Relevant target tissue and adequate sampling required."
     },
-    "B61": {
-      "node_id": "B61",
-      "attribute": "lymphoid_background",
-      "question": "Is prominent lymphoid infiltration visible?",
+    "BR05_03": {
+      "node_id": "BR05_03",
+      "attribute": "stromal_invasion",
+      "question": "Is stromal invasion visible?",
       "magnification": "10x–20x",
-      "answer_type": "single_choice",
       "answer_options": [
         "Present",
         "Absent",
         "Indeterminate",
         "Not assessable"
       ],
-      "report_field": null,
-      "role": "observation",
-      "answer": null,
-      "next_question": {
-        "Present": "B62",
-        "Absent": "B62",
-        "Indeterminate": "B98",
-        "Not assessable": "B98"
-      },
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "visual_only_until_report_evidence_found",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
-      "applicability": "Relevant target tissue and adequate sampling required."
+      "applicability": "Relevant anatomic interface must be represented; otherwise Not assessable. Pleural elastic-layer ambiguity requires ancillary review."
     },
-    "B62": {
-      "node_id": "B62",
+    "BR05_04": {
+      "node_id": "BR05_04",
       "attribute": "nuclear_atypia",
       "question": "What is the degree of nuclear atypia?",
       "magnification": "40x",
-      "answer_type": "single_choice",
       "answer_options": [
         "Mild",
         "Moderate",
@@ -397,167 +696,175 @@
         "Indeterminate",
         "Not assessable"
       ],
-      "report_field": null,
-      "role": "observation",
-      "answer": null,
-      "next_question": {
-        "Mild": "B80",
-        "Moderate": "B80",
-        "Marked": "B80",
-        "Indeterminate": "B98",
-        "Not assessable": "B98"
-      },
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "visual_only_until_report_evidence_found",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
       "applicability": "Relevant target tissue and adequate sampling required."
     },
-    "B71": {
-      "node_id": "B71",
-      "attribute": "nuclear_atypia",
-      "question": "What is the degree of nuclear atypia?",
-      "magnification": "40x",
-      "answer_type": "single_choice",
-      "answer_options": [
-        "Mild",
-        "Moderate",
-        "Marked",
-        "Indeterminate",
-        "Not assessable"
-      ],
-      "report_field": null,
-      "role": "observation",
-      "answer": null,
-      "next_question": {
-        "Mild": "B80",
-        "Moderate": "B80",
-        "Marked": "B80",
-        "Indeterminate": "B98",
-        "Not assessable": "B98"
-      },
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "visual_only_until_report_evidence_found",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
-      "applicability": "Relevant target tissue and adequate sampling required."
-    },
-    "B80": {
-      "node_id": "B80",
+    "BR05_05": {
+      "node_id": "BR05_05",
       "attribute": "dcis",
       "question": "Is a ductal in situ component visible?",
       "magnification": "10x–20x",
-      "answer_type": "single_choice",
       "answer_options": [
         "Present",
         "Absent",
         "Indeterminate",
         "Not assessable"
       ],
-      "report_field": "dcis",
-      "role": "conditional_observation",
-      "answer": null,
-      "next_question": {
-        "Present": "B82",
-        "Absent": "B81",
-        "Indeterminate": "B81",
-        "Not assessable": "B81"
-      },
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "candidate_report",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
       "applicability": "Relevant target tissue and adequate sampling required."
     },
-    "B81": {
-      "node_id": "B81",
+    "BR05_06": {
+      "node_id": "BR05_06",
+      "attribute": "dcis_necrosis",
+      "question": "Is intraductal necrosis visible?",
+      "magnification": "20x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required.",
+      "when": {
+        "node_id": "BR05_05",
+        "answer": "Present"
+      }
+    },
+    "BR05_07": {
+      "node_id": "BR05_07",
       "attribute": "lymphovascular_invasion",
       "question": "Is lymphovascular invasion visible?",
       "magnification": "20x–40x",
-      "answer_type": "single_choice",
       "answer_options": [
         "Present",
         "Absent",
         "Indeterminate",
         "Not assessable"
       ],
-      "report_field": "lymphovascular_invasion",
-      "role": "conditional_observation",
-      "answer": null,
-      "next_question": {
-        "Present": "B99",
-        "Absent": "B99",
-        "Indeterminate": "B99",
-        "Not assessable": "B99"
-      },
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "candidate_report",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
       "applicability": "Relevant vessels or nerves and viable tumor must be assessable; equivocal spaces are Indeterminate."
     },
-    "B99": {
-      "node_id": "B99",
-      "attribute": "morphological_diagnosis",
-      "question": "Which provisional morphology-based diagnosis is best supported by the observed evidence?",
-      "magnification": "multi-scale",
-      "answer_type": "single_choice",
+    "BR06_01": {
+      "node_id": "BR06_01",
+      "attribute": "tumor_architecture",
+      "question": "What is the dominant observable tissue growth pattern?",
+      "magnification": "5x",
       "answer_options": [
-        "Invasive breast carcinoma NST morphology",
-        "Lobular carcinoma morphology",
-        "DCIS morphology",
-        "Mucinous carcinoma morphology",
-        "Metaplastic carcinoma-like morphology",
-        "Carcinoma with medullary pattern",
-        "Other morphology",
-        "Indeterminate"
+        "Irregular glands or nests in stroma",
+        "Discohesive cells or single files",
+        "Duct-confined epithelial proliferation",
+        "Mucin-rich extracellular pools",
+        "Spindle or squamoid epithelial regions",
+        "Syncytial sheets with lymphoid infiltrate",
+        "Other assessable architecture",
+        "Indeterminate",
+        "Not assessable"
       ],
-      "role": "terminal",
-      "answer": null,
-      "next_question": {
-        "Invasive breast carcinoma NST morphology": null,
-        "Lobular carcinoma morphology": null,
-        "DCIS morphology": null,
-        "Mucinous carcinoma morphology": null,
-        "Metaplastic carcinoma-like morphology": null,
-        "Carcinoma with medullary pattern": null,
-        "Other morphology": null,
-        "Indeterminate": null
-      },
-      "report_field": "histological_type",
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "requires_visual_validation",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
-      "applicability": "Select only when the preceding verified observations support the conclusion; otherwise Indeterminate. Subtype, grade or molecular entity must not be copied from case-level diagnosis."
-    },
-    "B98": {
-      "node_id": "B98",
-      "attribute": "diagnostic_sufficiency",
-      "question": "Is the available morphology sufficient for a diagnostic conclusion?",
-      "magnification": "multi-scale",
-      "answer_type": "single_choice",
-      "answer_options": [
-        "Insufficient morphological evidence"
-      ],
-      "role": "terminal",
-      "answer": null,
-      "next_question": {
-        "Insufficient morphological evidence": null
-      },
-      "report_field": null,
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "requires_visual_validation",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
       "applicability": "Relevant target tissue and adequate sampling required."
     },
-    "B15": {
-      "node_id": "B15",
+    "BR06_02": {
+      "node_id": "BR06_02",
+      "attribute": "lymphoid_background",
+      "question": "Is prominent lymphoid infiltration visible?",
+      "magnification": "10x–20x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BR06_03": {
+      "node_id": "BR06_03",
+      "attribute": "nuclear_atypia",
+      "question": "What is the degree of nuclear atypia?",
+      "magnification": "40x",
+      "answer_options": [
+        "Mild",
+        "Moderate",
+        "Marked",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BR06_04": {
+      "node_id": "BR06_04",
+      "attribute": "stromal_invasion",
+      "question": "Is stromal invasion visible?",
+      "magnification": "10x–20x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant anatomic interface must be represented; otherwise Not assessable. Pleural elastic-layer ambiguity requires ancillary review."
+    },
+    "BR06_05": {
+      "node_id": "BR06_05",
+      "attribute": "dcis",
+      "question": "Is a ductal in situ component visible?",
+      "magnification": "10x–20x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BR06_06": {
+      "node_id": "BR06_06",
+      "attribute": "dcis_necrosis",
+      "question": "Is intraductal necrosis visible?",
+      "magnification": "20x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required.",
+      "when": {
+        "node_id": "BR06_05",
+        "answer": "Present"
+      }
+    },
+    "BR06_07": {
+      "node_id": "BR06_07",
+      "attribute": "lymphovascular_invasion",
+      "question": "Is lymphovascular invasion visible?",
+      "magnification": "20x–40x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant vessels or nerves and viable tumor must be assessable; equivocal spaces are Indeterminate."
+    },
+    "BR07_01": {
+      "node_id": "BR07_01",
+      "attribute": "tumor_architecture",
+      "question": "What is the dominant observable tissue growth pattern?",
+      "magnification": "5x",
+      "answer_options": [
+        "Irregular glands or nests in stroma",
+        "Discohesive cells or single files",
+        "Duct-confined epithelial proliferation",
+        "Mucin-rich extracellular pools",
+        "Spindle or squamoid epithelial regions",
+        "Syncytial sheets with lymphoid infiltrate",
+        "Other assessable architecture",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BR07_02": {
+      "node_id": "BR07_02",
       "attribute": "invasive_pattern",
       "question": "Which invasive arrangement predominates?",
       "magnification": "10x",
-      "answer_type": "single_choice",
       "answer_options": [
         "Irregular glands",
         "Solid nests",
@@ -565,59 +872,185 @@
         "Indeterminate",
         "Not assessable"
       ],
-      "report_field": null,
-      "role": "observation",
-      "answer": null,
-      "next_question": {
-        "Irregular glands": "B12",
-        "Solid nests": "B12",
-        "Mixed": "B12",
-        "Indeterminate": "B12",
-        "Not assessable": "B12"
-      },
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "visual_only_until_report_evidence_found",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
       "applicability": "Relevant target tissue and adequate sampling required."
     },
-    "B82": {
-      "node_id": "B82",
-      "attribute": "dcis_necrosis",
-      "question": "Is intraductal necrosis visible?",
-      "magnification": "20x",
-      "answer_type": "single_choice",
+    "BR07_03": {
+      "node_id": "BR07_03",
+      "attribute": "single_file_growth",
+      "question": "Is single-file infiltration visible?",
+      "magnification": "10x–20x",
       "answer_options": [
         "Present",
         "Absent",
         "Indeterminate",
         "Not assessable"
       ],
-      "report_field": null,
-      "role": "observation",
-      "answer": null,
-      "next_question": {
-        "Present": "B81",
-        "Absent": "B81",
-        "Indeterminate": "B81",
-        "Not assessable": "B81"
-      },
-      "report_evidence": null,
-      "visual_evidence": null,
-      "supervision": "visual_only_until_report_evidence_found",
-      "report_extraction_policy": "Explicit source quote required; normalize only if meaning matches the question. A legacy field is a retrieval hint, not an answer.",
       "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BR07_04": {
+      "node_id": "BR07_04",
+      "attribute": "stromal_invasion",
+      "question": "Is stromal invasion visible?",
+      "magnification": "10x–20x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant anatomic interface must be represented; otherwise Not assessable. Pleural elastic-layer ambiguity requires ancillary review."
+    },
+    "BR07_05": {
+      "node_id": "BR07_05",
+      "attribute": "nuclear_atypia",
+      "question": "What is the degree of nuclear atypia?",
+      "magnification": "40x",
+      "answer_options": [
+        "Mild",
+        "Moderate",
+        "Marked",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BR07_06": {
+      "node_id": "BR07_06",
+      "attribute": "dcis",
+      "question": "Is a ductal in situ component visible?",
+      "magnification": "10x–20x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BR07_07": {
+      "node_id": "BR07_07",
+      "attribute": "dcis_necrosis",
+      "question": "Is intraductal necrosis visible?",
+      "magnification": "20x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required.",
+      "when": {
+        "node_id": "BR07_06",
+        "answer": "Present"
+      }
+    },
+    "BR07_08": {
+      "node_id": "BR07_08",
+      "attribute": "lymphovascular_invasion",
+      "question": "Is lymphovascular invasion visible?",
+      "magnification": "20x–40x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant vessels or nerves and viable tumor must be assessable; equivocal spaces are Indeterminate."
+    },
+    "BR08_01": {
+      "node_id": "BR08_01",
+      "attribute": "tumor_architecture",
+      "question": "What is the dominant observable tissue growth pattern?",
+      "magnification": "5x",
+      "answer_options": [
+        "Irregular glands or nests in stroma",
+        "Discohesive cells or single files",
+        "Duct-confined epithelial proliferation",
+        "Mucin-rich extracellular pools",
+        "Spindle or squamoid epithelial regions",
+        "Syncytial sheets with lymphoid infiltrate",
+        "Other assessable architecture",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BR08_02": {
+      "node_id": "BR08_02",
+      "attribute": "stromal_invasion",
+      "question": "Is stromal invasion visible?",
+      "magnification": "10x–20x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant anatomic interface must be represented; otherwise Not assessable. Pleural elastic-layer ambiguity requires ancillary review."
+    },
+    "BR08_03": {
+      "node_id": "BR08_03",
+      "attribute": "nuclear_atypia",
+      "question": "What is the degree of nuclear atypia?",
+      "magnification": "40x",
+      "answer_options": [
+        "Mild",
+        "Moderate",
+        "Marked",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BR08_04": {
+      "node_id": "BR08_04",
+      "attribute": "dcis",
+      "question": "Is a ductal in situ component visible?",
+      "magnification": "10x–20x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required."
+    },
+    "BR08_05": {
+      "node_id": "BR08_05",
+      "attribute": "dcis_necrosis",
+      "question": "Is intraductal necrosis visible?",
+      "magnification": "20x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant target tissue and adequate sampling required.",
+      "when": {
+        "node_id": "BR08_04",
+        "answer": "Present"
+      }
+    },
+    "BR08_06": {
+      "node_id": "BR08_06",
+      "attribute": "lymphovascular_invasion",
+      "question": "Is lymphovascular invasion visible?",
+      "magnification": "20x–40x",
+      "answer_options": [
+        "Present",
+        "Absent",
+        "Indeterminate",
+        "Not assessable"
+      ],
+      "applicability": "Relevant vessels or nerves and viable tumor must be assessable; equivocal spaces are Indeterminate."
     }
   },
   "policy": {
-    "report_missing": null,
-    "visual_unknown": [
-      "Indeterminate",
-      "Not assessable"
-    ],
-    "terminal_rule": "Use observed evidence only; if insufficient select Indeterminate. Never infer missing findings from diagnosis or TCGA project.",
-    "report_scope": "Candidate case-level supervision; verify slide/ROI correspondence.",
-    "sampling": "Absent means adequately assessed and not observed; not assessable means relevant tissue or sampling unavailable."
+    "routing": "Report diagnosis is an annotation target, never an inference input.",
+    "scope": "Case-level candidate evidence; independent slide/ROI verification required.",
+    "missing": "Omit unsupported answers. Conditional steps require supported prerequisites.",
+    "terminal": "Never copy the selected route into the morphology conclusion."
   },
   "derived_attributes": {
     "nottingham_grade": {

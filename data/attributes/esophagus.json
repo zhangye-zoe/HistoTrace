@@ -1,0 +1,3317 @@
+[
+  {
+    "id": "TCGA-VR-A8EY-01Z-00-DX1.DD6ABA23-88BF-4D66-B405-EC889D25029B",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_unresolved",
+      "status": "unresolved_diagnosis",
+      "evidence": []
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-IG-A5S3-01Z-00-DX1.2410F826-855B-41CD-ADC1-25BECB2A801C",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_squamous",
+      "status": "report_candidate",
+      "source": "histology_field",
+      "candidates": [
+        "ES_squamous"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_squamous",
+          "evidence": {
+            "text": "Squamous cell carcinoma",
+            "start": 228,
+            "end": 251
+          }
+        }
+      ]
+    },
+    "attributes": {
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Moderately differentiated",
+            "start": 253,
+            "end": 296
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "TCGA-IG-A3Y9-01Z-00-DX1.830A7D80-F4B1-4A78-B559-92F4461688E1",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_squamous",
+      "status": "report_candidate",
+      "source": "histology_field",
+      "candidates": [
+        "ES_squamous"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_squamous",
+          "evidence": {
+            "text": "Squamous cell carcinoma",
+            "start": 143,
+            "end": 166
+          }
+        }
+      ]
+    },
+    "attributes": {
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Moderately differentiated",
+            "start": 167,
+            "end": 210
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "TCGA-XP-A8T6-01Z-00-DX1.DCDFC952-BDFE-45AB-A50A-FC1F649E0B5E",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_unresolved",
+      "status": "unresolved_diagnosis",
+      "evidence": []
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-2H-A9GL-01Z-00-DX1.8560DF40-122E-4E7F-B2B8-C77769F88ECC",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_adeno",
+      "status": "report_candidate",
+      "source": "histology_field",
+      "candidates": [
+        "ES_adeno"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_adeno",
+          "evidence": {
+            "text": "adenocarcinoma",
+            "start": 76,
+            "end": 90
+          }
+        }
+      ]
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-2H-A9GO-01Z-00-DX1.A3AEE5BB-3825-49B4-8F7B-B2CB9015515A",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_adeno",
+      "status": "report_candidate",
+      "source": "histology_field",
+      "candidates": [
+        "ES_adeno"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_adeno",
+          "evidence": {
+            "text": "adenocarcinoma",
+            "start": 61,
+            "end": 75
+          }
+        }
+      ]
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-S8-A6BW-01Z-00-DX1.3DD9D2C3-73C9-4B9C-9491-5A438A9DE2C0",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_squamous",
+      "status": "report_candidate",
+      "source": "histology_field",
+      "candidates": [
+        "ES_squamous"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_squamous",
+          "evidence": {
+            "text": "Squamous cell carcinoma",
+            "start": 803,
+            "end": 826
+          }
+        }
+      ]
+    },
+    "attributes": {
+      "ES02_06": {
+        "status": "report_supported",
+        "answer": "Muscularis propria",
+        "evidence": [
+          {
+            "answer": "Muscularis propria",
+            "source": "explicit_report",
+            "text": "Tumor invades into the muscularis propria",
+            "start": 896,
+            "end": 937
+          }
+        ]
+      },
+      "ES02_09": {
+        "status": "report_supported",
+        "answer": "Absent",
+        "evidence": [
+          {
+            "answer": "Absent",
+            "source": "explicit_report",
+            "text": "Perineural invasion: Not identified",
+            "start": 1349,
+            "end": 1384
+          }
+        ]
+      },
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Well differentiated",
+        "evidence": [
+          {
+            "answer": "Well differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Well differentiated",
+            "start": 828,
+            "end": 865
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "TCGA-Q9-A6FW-01Z-00-DX1.E68929C9-0B9F-4292-9622-D2BF6A951410",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_adeno",
+      "status": "report_candidate",
+      "source": "histology_field",
+      "candidates": [
+        "ES_adeno"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_adeno",
+          "evidence": {
+            "text": "Adenocarcinoma",
+            "start": 2239,
+            "end": 2253
+          }
+        }
+      ]
+    },
+    "attributes": {
+      "ES01_05": {
+        "status": "report_supported",
+        "answer": "Adventitia",
+        "evidence": [
+          {
+            "answer": "Adventitia",
+            "source": "explicit_report",
+            "text": "Tumor invades adventitia",
+            "start": 2869,
+            "end": 2893
+          }
+        ]
+      },
+      "ES01_08": {
+        "status": "report_supported",
+        "answer": "Present",
+        "evidence": [
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "Perineural Invasion: Present",
+            "start": 2781,
+            "end": 2809
+          }
+        ]
+      },
+      "ES01_09": {
+        "status": "report_supported",
+        "answer": "Present",
+        "evidence": [
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "lymphovascular invasion are present",
+            "start": 851,
+            "end": 886
+          },
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "Lymphovascular Invasion: Present",
+            "start": 2747,
+            "end": 2779
+          }
+        ]
+      },
+      "ES01_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic Grade: G2: Moderately differentiated",
+            "start": 2255,
+            "end": 2302
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "TCGA-V5-A7RB-01Z-00-DX1.44386D51-0042-43AB-A5F6-C2674B6A01D0",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_adeno",
+      "status": "report_candidate",
+      "source": "diagnosis_section",
+      "candidates": [
+        "ES_adeno"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_adeno",
+          "evidence": {
+            "text": "ADENOCARCINOMA",
+            "start": 331,
+            "end": 345
+          }
+        },
+        {
+          "route_id": "ES_adeno",
+          "evidence": {
+            "text": "adenocarcinoma",
+            "start": 820,
+            "end": 834
+          }
+        },
+        {
+          "route_id": "ES_adeno",
+          "evidence": {
+            "text": "adenocarcinoma",
+            "start": 1824,
+            "end": 1838
+          }
+        }
+      ]
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-Q9-A6FU-01Z-00-DX1.26F7FAF0-D839-42B9-BE7A-6B16008A1AE5",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_squamous",
+      "status": "report_candidate",
+      "source": "histology_field",
+      "candidates": [
+        "ES_squamous"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_squamous",
+          "evidence": {
+            "text": "Squamous cell carcinoma",
+            "start": 2210,
+            "end": 2233
+          }
+        }
+      ]
+    },
+    "attributes": {
+      "ES02_06": {
+        "status": "report_supported",
+        "answer": "Adventitia",
+        "evidence": [
+          {
+            "answer": "Adventitia",
+            "source": "explicit_report",
+            "text": "Tumor invades adventitia",
+            "start": 3145,
+            "end": 3169
+          }
+        ]
+      },
+      "ES02_09": {
+        "status": "report_supported",
+        "answer": "Present",
+        "evidence": [
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "PERINEURAL INVASION ARE PRESENT",
+            "start": 1258,
+            "end": 1289
+          },
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "Perineural Invasion: Present",
+            "start": 3057,
+            "end": 3085
+          }
+        ]
+      },
+      "ES02_10": {
+        "status": "report_supported",
+        "answer": "Present",
+        "evidence": [
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "Lymphovascular Invasion: Present",
+            "start": 2719,
+            "end": 2751
+          }
+        ]
+      },
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic Grade: G2: Moderately differentiated",
+            "start": 2235,
+            "end": 2282
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "TCGA-JY-A6FD-01Z-00-DX1.9AD5430C-5B26-44F0-82FB-005436F5ABE6",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_squamous",
+      "status": "report_candidate",
+      "source": "histology_field",
+      "candidates": [
+        "ES_squamous"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_squamous",
+          "evidence": {
+            "text": "Squamous cell carcinoma",
+            "start": 1173,
+            "end": 1196
+          }
+        }
+      ]
+    },
+    "attributes": {
+      "ES02_06": {
+        "status": "report_supported",
+        "answer": "Adventitia",
+        "evidence": [
+          {
+            "answer": "Adventitia",
+            "source": "explicit_report",
+            "text": "Tumor invades adventitia",
+            "start": 1276,
+            "end": 1300
+          }
+        ]
+      },
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Well differentiated",
+        "evidence": [
+          {
+            "answer": "Well differentiated",
+            "source": "explicit_report",
+            "text": "Histologic Grade: G1 - Well differentiated",
+            "start": 1198,
+            "end": 1240
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "TCGA-VR-AA7I-01Z-00-DX1.E6041279-0D79-4CDE-B983-44158247726D",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_unresolved",
+      "status": "unresolved_diagnosis",
+      "evidence": []
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-L5-A4OM-01Z-00-DX1.09D4AD58-654C-495D-BD03-4973977E50EE",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_unresolved",
+      "status": "unresolved_diagnosis",
+      "evidence": []
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-JY-A93E-01Z-00-DX1.ECCA983B-C9EE-4074-A288-A35129C0E0EB",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_adeno",
+      "status": "report_candidate",
+      "source": "diagnosis_section",
+      "candidates": [
+        "ES_adeno"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_adeno",
+          "evidence": {
+            "text": "adenocarcinoma",
+            "start": 1653,
+            "end": 1667
+          }
+        }
+      ]
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-L5-A4OG-01Z-00-DX1.3C731688-D9DA-4F83-97E9-F59D00CAE280",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_unresolved",
+      "status": "unresolved_diagnosis",
+      "evidence": []
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-IG-A625-01Z-00-DX1.48DC96DA-6573-4AA3-898A-44B8B55C7451",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_squamous",
+      "status": "report_candidate",
+      "source": "histology_field",
+      "candidates": [
+        "ES_squamous"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_squamous",
+          "evidence": {
+            "text": "Squamous cell carcinoma",
+            "start": 868,
+            "end": 891
+          }
+        }
+      ]
+    },
+    "attributes": {
+      "ES02_10": {
+        "status": "report_supported",
+        "answer": "Present",
+        "evidence": [
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "Lymphatic invasion: Present",
+            "start": 1017,
+            "end": 1044
+          }
+        ]
+      },
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Moderately differentiated",
+            "start": 892,
+            "end": 935
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "TCGA-R6-A6DQ-01Z-00-DX1.FDF43092-2537-448F-BF88-2709302534D1",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_adeno",
+      "status": "report_candidate",
+      "source": "diagnosis_section",
+      "candidates": [
+        "ES_adeno"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_adeno",
+          "evidence": {
+            "text": "adenocarcinoma",
+            "start": 136,
+            "end": 150
+          }
+        }
+      ]
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-Z6-A9VB-01Z-00-DX1.D35A32ED-DFEE-4070-9542-F91726BDB6A2",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_squamous",
+      "status": "report_candidate",
+      "source": "diagnosis_section",
+      "candidates": [
+        "ES_squamous"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_squamous",
+          "evidence": {
+            "text": "squamous cell carcinoma",
+            "start": 887,
+            "end": 910
+          }
+        }
+      ]
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-2H-A9GI-01Z-00-DX1.02AA1DD3-2082-4B82-B396-957A127D8278",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_adeno",
+      "status": "report_candidate",
+      "source": "histology_field",
+      "candidates": [
+        "ES_adeno"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_adeno",
+          "evidence": {
+            "text": "adenocarcinoma",
+            "start": 75,
+            "end": 89
+          }
+        }
+      ]
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-VR-A8Q7-01Z-00-DX1.A85EC6C9-A5F4-4497-BFA0-9FE10A0E9A37",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_unresolved",
+      "status": "unresolved_diagnosis",
+      "evidence": []
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-Z6-A8JD-01Z-00-DX1.6BB5BC5F-B96F-4548-96E8-84891F36B0B3",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_squamous",
+      "status": "report_candidate",
+      "source": "diagnosis_section",
+      "candidates": [
+        "ES_squamous"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_squamous",
+          "evidence": {
+            "text": "Squamous cell carcinoma",
+            "start": 929,
+            "end": 952
+          }
+        }
+      ]
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-L5-A43E-01Z-00-DX1.03B10F6C-C211-4357-941C-6414D0DA5335",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_unresolved",
+      "status": "unresolved_diagnosis",
+      "evidence": []
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-R6-A8W5-01Z-00-DX1.DD3F48D7-3C8E-4468-BB2F-797F2F0FCB7B",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_adeno",
+      "status": "report_candidate",
+      "source": "diagnosis_section",
+      "candidates": [
+        "ES_adeno"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_adeno",
+          "evidence": {
+            "text": "Adenocarcinoma",
+            "start": 77,
+            "end": 91
+          }
+        }
+      ]
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-JY-A6FE-01Z-00-DX1.BB3951AD-AA8D-4B2A-86E5-E0C4AA90E7AC",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_squamous",
+      "status": "report_candidate",
+      "source": "histology_field",
+      "candidates": [
+        "ES_squamous"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_squamous",
+          "evidence": {
+            "text": "Squamous cell carcinoma",
+            "start": 1240,
+            "end": 1263
+          }
+        }
+      ]
+    },
+    "attributes": {
+      "ES02_06": {
+        "status": "report_supported",
+        "answer": "Adventitia",
+        "evidence": [
+          {
+            "answer": "Adventitia",
+            "source": "explicit_report",
+            "text": "Tumor invades adventitia",
+            "start": 1342,
+            "end": 1366
+          }
+        ]
+      },
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Poorly differentiated",
+        "evidence": [
+          {
+            "answer": "Poorly differentiated",
+            "source": "explicit_report",
+            "text": "Histologic Grade: G3: Poorly differentiated",
+            "start": 1265,
+            "end": 1308
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "TCGA-V5-A7RE-01Z-00-DX1.71360DC3-F66C-4C4D-86CA-7964D56974FB",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_unresolved",
+      "status": "conflicting_diagnoses",
+      "source": "diagnosis_section",
+      "candidates": [
+        "ES_adeno",
+        "ES_in_situ"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_adeno",
+          "evidence": {
+            "text": "ADENOCARCINOMA",
+            "start": 359,
+            "end": 373
+          }
+        },
+        {
+          "route_id": "ES_in_situ",
+          "evidence": {
+            "text": "HIGH GRADE DYSPLASIA",
+            "start": 465,
+            "end": 485
+          }
+        }
+      ]
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-VR-A8ER-01Z-00-DX1.E0C2826D-B269-4F75-B6CF-CAEA9D1D8F38",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_squamous",
+      "status": "report_candidate",
+      "source": "histology_field",
+      "candidates": [
+        "ES_squamous"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_squamous",
+          "evidence": {
+            "text": "Squamous cell carcinoma",
+            "start": 225,
+            "end": 248
+          }
+        }
+      ]
+    },
+    "attributes": {
+      "ES02_09": {
+        "status": "report_supported",
+        "answer": "Absent",
+        "evidence": [
+          {
+            "answer": "Absent",
+            "source": "explicit_report",
+            "text": "Perineural invasion: Not identified",
+            "start": 448,
+            "end": 483
+          }
+        ]
+      },
+      "ES02_10": {
+        "status": "report_supported",
+        "answer": "Absent",
+        "evidence": [
+          {
+            "answer": "Absent",
+            "source": "explicit_report",
+            "text": "Lymphovascular invasion: Not identified",
+            "start": 407,
+            "end": 446
+          }
+        ]
+      },
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: G2 moderately differentiated",
+            "start": 261,
+            "end": 307
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "TCGA-2H-A9GK-01Z-00-DX1.8C5C5BF2-4BB9-43B2-8F75-3B2782255C29",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_adeno",
+      "status": "report_candidate",
+      "source": "histology_field",
+      "candidates": [
+        "ES_adeno"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_adeno",
+          "evidence": {
+            "text": "adenocarcinoma",
+            "start": 70,
+            "end": 84
+          }
+        }
+      ]
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-JY-A6FH-01Z-00-DX1.4065B89C-528B-4D3A-BBE1-81DFE5BD1F4C",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_adeno",
+      "status": "report_candidate",
+      "source": "histology_field",
+      "candidates": [
+        "ES_adeno"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_adeno",
+          "evidence": {
+            "text": "Adenocarcinoma",
+            "start": 2851,
+            "end": 2865
+          }
+        }
+      ]
+    },
+    "attributes": {
+      "ES01_05": {
+        "status": "report_supported",
+        "answer": "Muscularis propria",
+        "evidence": [
+          {
+            "answer": "Muscularis propria",
+            "source": "explicit_report",
+            "text": "tumor invades muscularis propria",
+            "start": 1577,
+            "end": 1609
+          },
+          {
+            "answer": "Muscularis propria",
+            "source": "explicit_report",
+            "text": "Tumor invades muscularis propria",
+            "start": 2945,
+            "end": 2977
+          },
+          {
+            "answer": "Muscularis propria",
+            "source": "explicit_report",
+            "text": "Tumor invades muscularis propria",
+            "start": 3499,
+            "end": 3531
+          }
+        ]
+      },
+      "ES01_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic Grade: G2: Moderately differentiated",
+            "start": 2867,
+            "end": 2914
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "TCGA-L5-A4OO-01Z-00-DX1.5F07DBD8-E809-4442-BE86-A30FB7D811AF",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_unresolved",
+      "status": "unresolved_diagnosis",
+      "evidence": []
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-IG-A3YA-01Z-00-DX1.C2A7B316-44E0-4CA3-B76A-241C61BFE492",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_squamous",
+      "status": "report_candidate",
+      "source": "histology_field",
+      "candidates": [
+        "ES_squamous"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_squamous",
+          "evidence": {
+            "text": "Squamous cell carcinoma",
+            "start": 143,
+            "end": 166
+          }
+        }
+      ]
+    },
+    "attributes": {
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Moderately differentiated",
+            "start": 168,
+            "end": 211
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "TCGA-VR-A8ET-01Z-00-DX1.D9A85EDA-4258-4762-B894-8F7F1E30CEF6",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_squamous",
+      "status": "report_candidate",
+      "source": "histology_field",
+      "candidates": [
+        "ES_squamous"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_squamous",
+          "evidence": {
+            "text": "Squamous cell carcinoma",
+            "start": 211,
+            "end": 234
+          }
+        }
+      ]
+    },
+    "attributes": {
+      "ES02_06": {
+        "status": "report_supported",
+        "answer": "Muscularis propria",
+        "evidence": [
+          {
+            "answer": "Muscularis propria",
+            "source": "explicit_report",
+            "text": "Tumor invades into muscularis propria",
+            "start": 315,
+            "end": 352
+          }
+        ]
+      },
+      "ES02_09": {
+        "status": "report_supported",
+        "answer": "Present",
+        "evidence": [
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "Perineural invasion: Present",
+            "start": 406,
+            "end": 434
+          }
+        ]
+      },
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: G2 (moderately differentiated",
+            "start": 236,
+            "end": 283
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "TCGA-XP-A8T8-01Z-00-DX1.90E0B853-A751-4D13-B1D0-676754177C28",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_unresolved",
+      "status": "unresolved_diagnosis",
+      "evidence": []
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-VR-AA7B-01Z-00-DX1.2C59E44A-5691-4193-8970-774591B83CC9",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_unresolved",
+      "status": "unresolved_diagnosis",
+      "evidence": []
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-JY-A6FA-01Z-00-DX1.F23F28C7-5514-4696-8CA3-30CF367DFEB1",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_squamous",
+      "status": "report_candidate",
+      "source": "histology_field",
+      "candidates": [
+        "ES_squamous"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_squamous",
+          "evidence": {
+            "text": "Squamous cell carcinoma",
+            "start": 954,
+            "end": 977
+          }
+        }
+      ]
+    },
+    "attributes": {
+      "ES02_06": {
+        "status": "report_supported",
+        "answer": "Muscularis propria",
+        "evidence": [
+          {
+            "answer": "Muscularis propria",
+            "source": "explicit_report",
+            "text": "Tumor invades muscularis propria",
+            "start": 1060,
+            "end": 1092
+          }
+        ]
+      },
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic Grade: G2: Moderately differentiated",
+            "start": 979,
+            "end": 1026
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "TCGA-VR-A8EW-01Z-00-DX1.1422DA1B-9867-4A6F-A0D6-0692230B7734",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_squamous",
+      "status": "report_candidate",
+      "source": "histology_field",
+      "candidates": [
+        "ES_squamous"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_squamous",
+          "evidence": {
+            "text": "Squamous cell carcinoma",
+            "start": 360,
+            "end": 383
+          }
+        }
+      ]
+    },
+    "attributes": {
+      "ES02_09": {
+        "status": "report_supported",
+        "answer": "Absent",
+        "evidence": [
+          {
+            "answer": "Absent",
+            "source": "explicit_report",
+            "text": "Perineural invasion not identified",
+            "start": 591,
+            "end": 625
+          }
+        ]
+      },
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: G2 moderately differentiated",
+            "start": 385,
+            "end": 431
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "TCGA-L5-A43M-01Z-00-DX1.05B47483-0D66-45A3-9EEC-244D454C0B94",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_unresolved",
+      "status": "unresolved_diagnosis",
+      "evidence": []
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-R6-A6Y2-01Z-00-DX1.9B1F1957-2C59-4D5A-BCE7-9FCBF1417B42",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_unresolved",
+      "status": "conflicting_diagnoses",
+      "source": "diagnosis_section",
+      "candidates": [
+        "ES_adeno",
+        "ES_in_situ"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_adeno",
+          "evidence": {
+            "text": "adenocarcinoma",
+            "start": 236,
+            "end": 250
+          }
+        },
+        {
+          "route_id": "ES_in_situ",
+          "evidence": {
+            "text": "high-grade dysplasia",
+            "start": 310,
+            "end": 330
+          }
+        }
+      ]
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-RE-A7BO-01Z-00-DX1.E6F76917-D416-420D-A3A7-A89576B22D01",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_unresolved",
+      "status": "conflicting_diagnoses",
+      "source": "diagnosis_section",
+      "candidates": [
+        "ES_adeno",
+        "ES_in_situ"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_adeno",
+          "evidence": {
+            "text": "adenocarcinoma",
+            "start": 3330,
+            "end": 3344
+          }
+        },
+        {
+          "route_id": "ES_in_situ",
+          "evidence": {
+            "text": "high-grade dysplasia",
+            "start": 3643,
+            "end": 3663
+          }
+        }
+      ]
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-L5-A4OS-01Z-00-DX1.DB97C677-73CB-49E9-8F0A-216EFFF364EC",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_unresolved",
+      "status": "unresolved_diagnosis",
+      "evidence": []
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-V5-AASW-01Z-00-DX1.9471B124-3BB5-4C98-9165-00F07164E099",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_adeno",
+      "status": "report_candidate",
+      "source": "diagnosis_section",
+      "candidates": [
+        "ES_adeno"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_adeno",
+          "evidence": {
+            "text": "ADENOCARCINOMA",
+            "start": 502,
+            "end": 516
+          }
+        },
+        {
+          "route_id": "ES_adeno",
+          "evidence": {
+            "text": "ADENOCARCINOMA",
+            "start": 622,
+            "end": 636
+          }
+        }
+      ]
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-L5-A4OT-01Z-00-DX1.23F2765D-7674-49EB-A932-5D63A0A2E551",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_unresolved",
+      "status": "unresolved_diagnosis",
+      "evidence": []
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-JY-A93F-01Z-00-DX1.8DCF766B-0B3F-4B4C-8FD3-8378BECD2C9C",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_unresolved",
+      "status": "unresolved_diagnosis",
+      "evidence": []
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-JY-A6F8-01Z-00-DX1.0AA9B993-9DFA-431D-9FA4-1EEDAB3CDA1C",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_unresolved",
+      "status": "conflicting_diagnoses",
+      "source": "diagnosis_section",
+      "candidates": [
+        "ES_adeno",
+        "ES_in_situ"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_adeno",
+          "evidence": {
+            "text": "adenocarcinoma",
+            "start": 426,
+            "end": 440
+          }
+        },
+        {
+          "route_id": "ES_in_situ",
+          "evidence": {
+            "text": "high-grade dysplasia",
+            "start": 562,
+            "end": 582
+          }
+        }
+      ]
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-L5-A4OU-01Z-00-DX1.104C7782-2C80-41ED-9E22-1628AA649A03",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_unresolved",
+      "status": "unresolved_diagnosis",
+      "evidence": []
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-2H-A9GF-01Z-00-DX1.FA1016AF-3FE3-45DC-A77B-F1ACC2B33B2A",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_adeno",
+      "status": "report_candidate",
+      "source": "histology_field",
+      "candidates": [
+        "ES_adeno"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_adeno",
+          "evidence": {
+            "text": "adenocarcinoma",
+            "start": 61,
+            "end": 75
+          }
+        }
+      ]
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-JY-A939-01Z-00-DX1.BD1BA160-929F-442B-8080-71B2725A7ED1",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_adeno",
+      "status": "report_candidate",
+      "source": "diagnosis_section",
+      "candidates": [
+        "ES_adeno"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_adeno",
+          "evidence": {
+            "text": "adenocarcinoma",
+            "start": 1398,
+            "end": 1412
+          }
+        }
+      ]
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-R6-A6KZ-01Z-00-DX1.B886CFAB-E8D0-4FA5-AD76-70704B66A4E0",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_adeno",
+      "status": "report_candidate",
+      "source": "diagnosis_section",
+      "candidates": [
+        "ES_adeno"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_adeno",
+          "evidence": {
+            "text": "ADENOCARCINOMA",
+            "start": 184,
+            "end": 198
+          }
+        },
+        {
+          "route_id": "ES_adeno",
+          "evidence": {
+            "text": "adenocarcinoma",
+            "start": 367,
+            "end": 381
+          }
+        }
+      ]
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-L5-A4OI-01Z-00-DX1.1F7F53B3-17E7-48D2-AF41-51694EEB14F7",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_unresolved",
+      "status": "unresolved_diagnosis",
+      "evidence": []
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-VR-A8EU-01Z-00-DX1.EB679D42-1505-4220-83BD-0D5B51F42EE6",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_squamous",
+      "status": "report_candidate",
+      "source": "histology_field",
+      "candidates": [
+        "ES_squamous"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_squamous",
+          "evidence": {
+            "text": "Squamous cell carcinoma",
+            "start": 195,
+            "end": 218
+          }
+        }
+      ]
+    },
+    "attributes": {
+      "ES02_09": {
+        "status": "report_supported",
+        "answer": "Absent",
+        "evidence": [
+          {
+            "answer": "Absent",
+            "source": "explicit_report",
+            "text": "Perineural invasion: Not identified",
+            "start": 377,
+            "end": 412
+          }
+        ]
+      },
+      "ES02_10": {
+        "status": "report_supported",
+        "answer": "Absent",
+        "evidence": [
+          {
+            "answer": "Absent",
+            "source": "explicit_report",
+            "text": "Lymphovascular invasion: Not identified",
+            "start": 336,
+            "end": 375
+          }
+        ]
+      },
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: G2 (moderately differentiated",
+            "start": 220,
+            "end": 267
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "TCGA-Z6-A8JE-01Z-00-DX1.A8C43EAD-0CDD-4803-8348-6E7B158C85C5",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_squamous",
+      "status": "report_candidate",
+      "source": "diagnosis_section",
+      "candidates": [
+        "ES_squamous"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_squamous",
+          "evidence": {
+            "text": "squamous cell carcinoma",
+            "start": 710,
+            "end": 733
+          }
+        }
+      ]
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-JY-A93D-01Z-00-DX1.14D17584-237D-4197-AC50-F8293D576445",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_adeno",
+      "status": "report_candidate",
+      "source": "histology_field",
+      "candidates": [
+        "ES_adeno"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_adeno",
+          "evidence": {
+            "text": "Adenocarcinoma",
+            "start": 3026,
+            "end": 3040
+          }
+        }
+      ]
+    },
+    "attributes": {
+      "ES01_05": {
+        "status": "report_supported",
+        "answer": "Muscularis propria",
+        "evidence": [
+          {
+            "answer": "Muscularis propria",
+            "source": "explicit_report",
+            "text": "Tumor invades muscularis propria",
+            "start": 3216,
+            "end": 3248
+          },
+          {
+            "answer": "Muscularis propria",
+            "source": "explicit_report",
+            "text": "Tumor invades muscularis propria",
+            "start": 3822,
+            "end": 3854
+          }
+        ]
+      },
+      "ES01_08": {
+        "status": "report_supported",
+        "answer": "Present",
+        "evidence": [
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "perineural invasion are seen",
+            "start": 1068,
+            "end": 1096
+          },
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "Perineural Invasion: Present",
+            "start": 3708,
+            "end": 3736
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "TCGA-VR-A8EZ-01Z-00-DX1.A76DB954-BA0F-48BB-868F-6A40327C85C1",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_unresolved",
+      "status": "unresolved_diagnosis",
+      "evidence": []
+    },
+    "attributes": {
+      "ES04_08": {
+        "status": "report_supported",
+        "answer": "Present",
+        "evidence": [
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "Perineural invasion: present",
+            "start": 354,
+            "end": 382
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "TCGA-R6-A6XQ-01Z-00-DX1.16B81D33-0108-4CC1-BE9A-DAADD07F6841",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_adeno",
+      "status": "report_candidate",
+      "source": "diagnosis_section",
+      "candidates": [
+        "ES_adeno"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_adeno",
+          "evidence": {
+            "text": "adenocarcinoma",
+            "start": 77,
+            "end": 91
+          }
+        }
+      ]
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-2H-A9GG-01Z-00-DX1.0C979026-128C-4124-96CB-0B93FF35CFFF",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_adeno",
+      "status": "report_candidate",
+      "source": "histology_field",
+      "candidates": [
+        "ES_adeno"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_adeno",
+          "evidence": {
+            "text": "adenocarcinoma",
+            "start": 70,
+            "end": 84
+          }
+        }
+      ]
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-IG-A8O2-01Z-00-DX1.FABD0323-82D9-44F2-87B5-E5A93FEB64DE",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_squamous",
+      "status": "report_candidate",
+      "source": "histology_field",
+      "candidates": [
+        "ES_squamous"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_squamous",
+          "evidence": {
+            "text": "Squamous cell carcinoma",
+            "start": 896,
+            "end": 919
+          }
+        }
+      ]
+    },
+    "attributes": {
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Poorly differentiated",
+        "evidence": [
+          {
+            "answer": "Poorly differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Poorly differentiated",
+            "start": 920,
+            "end": 959
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "TCGA-IG-A3YB-01Z-00-DX1.0A532E4E-E84D-4787-8218-AC38B30B2A96",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_squamous",
+      "status": "report_candidate",
+      "source": "histology_field",
+      "candidates": [
+        "ES_squamous"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_squamous",
+          "evidence": {
+            "text": "Squamous cell carcinoma",
+            "start": 141,
+            "end": 164
+          }
+        }
+      ]
+    },
+    "attributes": {
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic Grade: Moderately differentiated",
+            "start": 165,
+            "end": 208
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "TCGA-L5-A4OJ-01Z-00-DX1.585AE027-2DE4-433C-B7B4-0C632DFA5C05",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_unresolved",
+      "status": "unresolved_diagnosis",
+      "evidence": []
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-VR-A8EX-01Z-00-DX1.66139610-382F-4E5E-8B27-4532DC866BA8",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_squamous",
+      "status": "report_candidate",
+      "source": "histology_field",
+      "candidates": [
+        "ES_squamous"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_squamous",
+          "evidence": {
+            "text": "Squamous cell carcinoma",
+            "start": 238,
+            "end": 261
+          }
+        }
+      ]
+    },
+    "attributes": {
+      "ES02_09": {
+        "status": "report_supported",
+        "answer": "Absent",
+        "evidence": [
+          {
+            "answer": "Absent",
+            "source": "explicit_report",
+            "text": "Perineural invasion: Not identified",
+            "start": 423,
+            "end": 458
+          }
+        ]
+      },
+      "ES02_10": {
+        "status": "report_supported",
+        "answer": "Absent",
+        "evidence": [
+          {
+            "answer": "Absent",
+            "source": "explicit_report",
+            "text": "Lymphovascular invasion: Not identified",
+            "start": 380,
+            "end": 419
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "TCGA-R6-A6L4-01Z-00-DX1.67EFB685-EC0C-4837-B866-2595DF38EA29",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_adeno",
+      "status": "report_candidate",
+      "source": "diagnosis_section",
+      "candidates": [
+        "ES_adeno"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_adeno",
+          "evidence": {
+            "text": "ADENOCARCINOMA",
+            "start": 414,
+            "end": 428
+          }
+        }
+      ]
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-IG-A97H-01Z-00-DX1.DB5FAE75-4F0D-4D25-BE6F-928CA784EEF7",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_squamous",
+      "status": "report_candidate",
+      "source": "histology_field",
+      "candidates": [
+        "ES_squamous"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_squamous",
+          "evidence": {
+            "text": "Squamous cell carcinoma",
+            "start": 908,
+            "end": 931
+          }
+        }
+      ]
+    },
+    "attributes": {
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Poorly differentiated",
+        "evidence": [
+          {
+            "answer": "Poorly differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Poorly differentiated",
+            "start": 932,
+            "end": 971
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "TCGA-IG-A50L-01Z-00-DX1.25755523-4D42-4377-B053-675850520680",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_squamous",
+      "status": "report_candidate",
+      "source": "histology_field",
+      "candidates": [
+        "ES_squamous"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_squamous",
+          "evidence": {
+            "text": "Squamous cell carcinoma",
+            "start": 962,
+            "end": 985
+          }
+        }
+      ]
+    },
+    "attributes": {
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Moderately differentiated",
+            "start": 986,
+            "end": 1029
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "TCGA-IG-A4QT-01Z-00-DX1.0D12438B-B44B-434B-AFA0-9C22F8DB1EE9",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_squamous",
+      "status": "report_candidate",
+      "source": "histology_field",
+      "candidates": [
+        "ES_squamous"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_squamous",
+          "evidence": {
+            "text": "Squamous cell carcinoma",
+            "start": 667,
+            "end": 690
+          }
+        }
+      ]
+    },
+    "attributes": {
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Moderately differentiated",
+            "start": 705,
+            "end": 748
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "TCGA-R6-A8WG-01Z-00-DX1.7DFEC264-444A-456F-8EC5-61D82657F716",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_unresolved",
+      "status": "unresolved_diagnosis",
+      "evidence": []
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-IG-A4P3-01Z-00-DX1.C470B2B7-F55E-4E0C-A7E9-B7146AA9CF0E",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_squamous",
+      "status": "report_candidate",
+      "source": "histology_field",
+      "candidates": [
+        "ES_squamous"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_squamous",
+          "evidence": {
+            "text": "Squamous cell carcinoma",
+            "start": 835,
+            "end": 858
+          }
+        }
+      ]
+    },
+    "attributes": {
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Moderately differentiated",
+            "start": 860,
+            "end": 903
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "TCGA-JY-A93C-01Z-00-DX1.5827ADD2-796F-4CC1-AEBA-B87FDF529FC6",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_adeno",
+      "status": "report_candidate",
+      "source": "histology_field",
+      "candidates": [
+        "ES_adeno"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_adeno",
+          "evidence": {
+            "text": "Adenocarcinoma",
+            "start": 3326,
+            "end": 3340
+          }
+        }
+      ]
+    },
+    "attributes": {
+      "ES01_05": {
+        "status": "report_supported",
+        "answer": "Adventitia",
+        "evidence": [
+          {
+            "answer": "Adventitia",
+            "source": "explicit_report",
+            "text": "Tumor invades adventitia",
+            "start": 4163,
+            "end": 4187
+          }
+        ]
+      },
+      "ES01_08": {
+        "status": "report_supported",
+        "answer": "Present",
+        "evidence": [
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "Perineural Invasion: Present",
+            "start": 4075,
+            "end": 4103
+          }
+        ]
+      },
+      "ES01_10": {
+        "status": "report_supported",
+        "answer": "Poorly differentiated",
+        "evidence": [
+          {
+            "answer": "Poorly differentiated",
+            "source": "explicit_report",
+            "text": "Histologic Grade: G3: Poorly differentiated",
+            "start": 3342,
+            "end": 3385
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "TCGA-IG-A3I8-01Z-00-DX1.00D0CD6B-06E7-4F3B-BD24-2E18DE926045",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_squamous",
+      "status": "report_candidate",
+      "source": "histology_field",
+      "candidates": [
+        "ES_squamous"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_squamous",
+          "evidence": {
+            "text": "Squamous cell carcinoma",
+            "start": 157,
+            "end": 180
+          }
+        }
+      ]
+    },
+    "attributes": {
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Moderately differentiated",
+            "start": 196,
+            "end": 239
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "TCGA-Z6-AAPN-01Z-00-DX1.345F7431-CD48-40DB-89D6-A419E5BA1679",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_squamous",
+      "status": "report_candidate",
+      "source": "diagnosis_section",
+      "candidates": [
+        "ES_squamous"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_squamous",
+          "evidence": {
+            "text": "squamous cell carcinoma",
+            "start": 602,
+            "end": 625
+          }
+        }
+      ]
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-L5-A4OX-01Z-00-DX1.44575F16-A28B-4865-BAF2-165DA3A1D4FA",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_unresolved",
+      "status": "unresolved_diagnosis",
+      "evidence": []
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-IG-A5B8-01Z-00-DX1.3FC85163-3C6F-4D39-A0EC-BB5C59CE2AC3",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_squamous",
+      "status": "report_candidate",
+      "source": "histology_field",
+      "candidates": [
+        "ES_squamous"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_squamous",
+          "evidence": {
+            "text": "Squamous cell carcinoma",
+            "start": 693,
+            "end": 716
+          }
+        }
+      ]
+    },
+    "attributes": {
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Well differentiated",
+        "evidence": [
+          {
+            "answer": "Well differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Well differentiated",
+            "start": 731,
+            "end": 768
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "TCGA-L5-A4OE-01Z-00-DX1.D9EA9F53-7455-4EE2-B721-54F0086950F0",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_unresolved",
+      "status": "unresolved_diagnosis",
+      "evidence": []
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-R6-A6DN-01Z-00-DX1.F0F21659-8F9E-415A-A0A8-8EB27FF6D312",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_unresolved",
+      "status": "unresolved_diagnosis",
+      "evidence": []
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-VR-AA7D-01Z-00-DX1.AD494B8B-A938-4C8A-8795-5505B9261F82",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_unresolved",
+      "status": "unresolved_diagnosis",
+      "evidence": []
+    },
+    "attributes": {
+      "ES04_08": {
+        "status": "report_supported",
+        "answer": "Present",
+        "evidence": [
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "Perineural invasion present",
+            "start": 535,
+            "end": 562
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "TCGA-IG-A3QL-01Z-00-DX1.D7C07E36-F35B-4369-A215-159E0085767C",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_squamous",
+      "status": "report_candidate",
+      "source": "histology_field",
+      "candidates": [
+        "ES_squamous"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_squamous",
+          "evidence": {
+            "text": "Squamous cell carcinoma",
+            "start": 165,
+            "end": 188
+          }
+        }
+      ]
+    },
+    "attributes": {
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Moderately differentiated",
+            "start": 204,
+            "end": 247
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "TCGA-2H-A9GM-01Z-00-DX1.DC69739A-98B1-4ACA-94A4-A1B683124D1D",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_adeno",
+      "status": "report_candidate",
+      "source": "histology_field",
+      "candidates": [
+        "ES_adeno"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_adeno",
+          "evidence": {
+            "text": "adenocarcinoma",
+            "start": 65,
+            "end": 79
+          }
+        }
+      ]
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-IG-A97I-01Z-00-DX1.3C27B8C0-A346-4B05-98EF-6470C91F57BC",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_squamous",
+      "status": "report_candidate",
+      "source": "histology_field",
+      "candidates": [
+        "ES_squamous"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_squamous",
+          "evidence": {
+            "text": "Squamous cell carcinoma",
+            "start": 773,
+            "end": 796
+          }
+        }
+      ]
+    },
+    "attributes": {
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic Grade: Moderately differentiated",
+            "start": 797,
+            "end": 840
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "TCGA-2H-A9GH-01Z-00-DX1.B2BF80D6-D348-4C5F-A205-6827684BF3B6",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_adeno",
+      "status": "report_candidate",
+      "source": "histology_field",
+      "candidates": [
+        "ES_adeno"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_adeno",
+          "evidence": {
+            "text": "adenocarcinoma",
+            "start": 65,
+            "end": 79
+          }
+        }
+      ]
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-L5-A4ON-01Z-00-DX1.0C8EF68C-AA46-42E3-9F14-01AF78077DB3",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_unresolved",
+      "status": "unresolved_diagnosis",
+      "evidence": []
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-R6-A8WC-01Z-00-DX1.D7838B62-73C9-4FC8-AC0A-28DAB10470BA",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_adeno",
+      "status": "report_candidate",
+      "source": "diagnosis_section",
+      "candidates": [
+        "ES_adeno"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_adeno",
+          "evidence": {
+            "text": "ADENOCARCINOMA",
+            "start": 85,
+            "end": 99
+          }
+        }
+      ]
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-IG-A3YC-01Z-00-DX1.71785237-8DA6-4034-9CDA-9BE227D53A49",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_squamous",
+      "status": "report_candidate",
+      "source": "histology_field",
+      "candidates": [
+        "ES_squamous"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_squamous",
+          "evidence": {
+            "text": "Squamous Cell Carcinoma",
+            "start": 139,
+            "end": 162
+          }
+        }
+      ]
+    },
+    "attributes": {
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic Grade: Moderately Differentiated",
+            "start": 163,
+            "end": 206
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "TCGA-L5-A4OF-01Z-00-DX1.3907EC8B-C346-4D83-85D3-D49ACBAB4966",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_unresolved",
+      "status": "unresolved_diagnosis",
+      "evidence": []
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-IG-A7DP-01Z-00-DX1.81A5A30F-6979-4DC1-A2D5-250EC5E42C4C",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_adeno",
+      "status": "report_candidate",
+      "source": "histology_field",
+      "candidates": [
+        "ES_adeno"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_adeno",
+          "evidence": {
+            "text": "Adenocarcinoma",
+            "start": 344,
+            "end": 358
+          }
+        }
+      ]
+    },
+    "attributes": {
+      "ES01_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Moderately differentiated",
+            "start": 360,
+            "end": 403
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "TCGA-IG-A51D-01Z-00-DX1.46951C8F-2583-4511-8A6E-E815F5EED0BC",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_squamous",
+      "status": "report_candidate",
+      "source": "histology_field",
+      "candidates": [
+        "ES_squamous"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_squamous",
+          "evidence": {
+            "text": "Squamous cell carcinoma",
+            "start": 237,
+            "end": 260
+          }
+        }
+      ]
+    },
+    "attributes": {
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic Grade: Moderately differentiated",
+            "start": 261,
+            "end": 304
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "TCGA-L7-A6VZ-01Z-00-DX1.D59C4B04-7660-4FDC-B96E-9564D0327293",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_adeno",
+      "status": "report_candidate",
+      "source": "histology_field",
+      "candidates": [
+        "ES_adeno"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_adeno",
+          "evidence": {
+            "text": "Adenocarcinoma",
+            "start": 439,
+            "end": 453
+          }
+        }
+      ]
+    },
+    "attributes": {
+      "ES01_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Moderately differentiated",
+            "start": 454,
+            "end": 497
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "TCGA-S8-A6BV-01Z-00-DX1.F9237F35-CEFE-4F00-83F8-9E330E8F3195",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_adeno",
+      "status": "report_candidate",
+      "source": "histology_field",
+      "candidates": [
+        "ES_adeno"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_adeno",
+          "evidence": {
+            "text": "Adenocarcinoma",
+            "start": 991,
+            "end": 1005
+          }
+        }
+      ]
+    },
+    "attributes": {
+      "ES01_05": {
+        "status": "report_supported",
+        "answer": "Muscularis propria",
+        "evidence": [
+          {
+            "answer": "Muscularis propria",
+            "source": "explicit_report",
+            "text": "Tumor invades the muscularis propria",
+            "start": 1081,
+            "end": 1117
+          }
+        ]
+      },
+      "ES01_08": {
+        "status": "report_supported",
+        "answer": "Absent",
+        "evidence": [
+          {
+            "answer": "Absent",
+            "source": "explicit_report",
+            "text": "Perineural invasion: Not seen",
+            "start": 1483,
+            "end": 1512
+          }
+        ]
+      },
+      "ES01_10": {
+        "status": "report_supported",
+        "answer": "Moderately differentiated",
+        "evidence": [
+          {
+            "answer": "Moderately differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Moderately differentiated",
+            "start": 1007,
+            "end": 1050
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "TCGA-L5-A4OR-01Z-00-DX1.28601695-B5D5-4F93-8336-F378B1E4377C",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "train",
+    "diagnosis_routing": {
+      "route_id": "ES_unresolved",
+      "status": "unresolved_diagnosis",
+      "evidence": []
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-2H-A9GN-01Z-00-DX1.2373BEFC-931F-460D-8F6C-49C424600930",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "val",
+    "diagnosis_routing": {
+      "route_id": "ES_adeno",
+      "status": "report_candidate",
+      "source": "histology_field",
+      "candidates": [
+        "ES_adeno"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_adeno",
+          "evidence": {
+            "text": "adenocarcinoma",
+            "start": 61,
+            "end": 75
+          }
+        }
+      ]
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-VR-A8EO-01Z-00-DX1.34D04FE6-3C6B-4F9B-8A89-3A3AAC25205B",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "val",
+    "diagnosis_routing": {
+      "route_id": "ES_squamous",
+      "status": "report_candidate",
+      "source": "histology_field",
+      "candidates": [
+        "ES_squamous"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_squamous",
+          "evidence": {
+            "text": "Squamous cell carcinoma",
+            "start": 221,
+            "end": 244
+          }
+        }
+      ]
+    },
+    "attributes": {
+      "ES02_09": {
+        "status": "report_supported",
+        "answer": "Absent",
+        "evidence": [
+          {
+            "answer": "Absent",
+            "source": "explicit_report",
+            "text": "Perineural invasion: Not identified",
+            "start": 430,
+            "end": 465
+          }
+        ]
+      },
+      "ES02_11": {
+        "status": "report_supported",
+        "answer": "Poorly differentiated",
+        "evidence": [
+          {
+            "answer": "Poorly differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: G3 poorly differentiated",
+            "start": 257,
+            "end": 299
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "TCGA-VR-AA4G-01Z-00-DX1.B12AF4D6-E63D-464A-A101-D3B43A84B2EB",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "val",
+    "diagnosis_routing": {
+      "route_id": "ES_unresolved",
+      "status": "unresolved_diagnosis",
+      "evidence": []
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-V5-AASX-01Z-00-DX1.DBE6A995-4C81-47F6-89E9-FCFFE92190F3",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "val",
+    "diagnosis_routing": {
+      "route_id": "ES_adeno",
+      "status": "report_candidate",
+      "source": "diagnosis_section",
+      "candidates": [
+        "ES_adeno"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_adeno",
+          "evidence": {
+            "text": "ADENOCARCINOMA",
+            "start": 433,
+            "end": 447
+          }
+        }
+      ]
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-VR-AA4D-01Z-00-DX1.1267B1EC-1EBB-46AE-9AA3-9162F5559862",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "val",
+    "diagnosis_routing": {
+      "route_id": "ES_unresolved",
+      "status": "unresolved_diagnosis",
+      "evidence": []
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-L5-A43J-01Z-00-DX1.9416C31D-C72C-4665-9345-7AE1395F4B86",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "val",
+    "diagnosis_routing": {
+      "route_id": "ES_unresolved",
+      "status": "unresolved_diagnosis",
+      "evidence": []
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-JY-A6FB-01Z-00-DX1.8BCAB739-0AEE-41C1-B45B-07C615677DBB",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "val",
+    "diagnosis_routing": {
+      "route_id": "ES_unresolved",
+      "status": "unresolved_diagnosis",
+      "evidence": []
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-VR-A8EQ-01Z-00-DX1.95A03B88-63AB-4432-8D4A-B4B73D8ACEDD",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "val",
+    "diagnosis_routing": {
+      "route_id": "ES_unresolved",
+      "status": "unresolved_diagnosis",
+      "evidence": []
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-KH-A6WC-01Z-00-DX1.3F29FCD8-7176-41F0-93D2-66A1628389AA",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "val",
+    "diagnosis_routing": {
+      "route_id": "ES_squamous",
+      "status": "report_candidate",
+      "source": "diagnosis_section",
+      "candidates": [
+        "ES_squamous"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_squamous",
+          "evidence": {
+            "text": "squamous cell carcinoma",
+            "start": 216,
+            "end": 239
+          }
+        }
+      ]
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-VR-A8EP-01Z-00-DX1.90476E9D-D574-4559-A07E-B360360902C6",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "test",
+    "diagnosis_routing": {
+      "route_id": "ES_squamous",
+      "status": "report_candidate",
+      "source": "histology_field",
+      "candidates": [
+        "ES_squamous"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_squamous",
+          "evidence": {
+            "text": "Squamous cell carcinoma",
+            "start": 277,
+            "end": 300
+          }
+        }
+      ]
+    },
+    "attributes": {
+      "ES02_09": {
+        "status": "report_supported",
+        "answer": "Present",
+        "evidence": [
+          {
+            "answer": "Present",
+            "source": "explicit_report",
+            "text": "Perineural invasion: Present",
+            "start": 495,
+            "end": 523
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "TCGA-IG-A4QS-01Z-00-DX1.4B51BDD5-31F8-48E4-BF1D-A2C66A1B11C3",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "test",
+    "diagnosis_routing": {
+      "route_id": "ES_adeno",
+      "status": "report_candidate",
+      "source": "histology_field",
+      "candidates": [
+        "ES_adeno"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_adeno",
+          "evidence": {
+            "text": "Adenocarcinoma",
+            "start": 1000,
+            "end": 1014
+          }
+        }
+      ]
+    },
+    "attributes": {
+      "ES01_10": {
+        "status": "report_supported",
+        "answer": "Poorly differentiated",
+        "evidence": [
+          {
+            "answer": "Poorly differentiated",
+            "source": "explicit_report",
+            "text": "Histologic grade: Poorly differentiated",
+            "start": 1015,
+            "end": 1054
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "TCGA-2H-A9GR-01Z-00-DX1.612AB333-7732-4761-B6D0-25E52AFF94E7",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "test",
+    "diagnosis_routing": {
+      "route_id": "ES_adeno",
+      "status": "report_candidate",
+      "source": "histology_field",
+      "candidates": [
+        "ES_adeno"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_adeno",
+          "evidence": {
+            "text": "adenocarcinoma",
+            "start": 65,
+            "end": 79
+          }
+        }
+      ]
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-2H-A9GJ-01Z-00-DX1.F6CC7FC9-85DB-4791-B367-312F1AA3CDA2",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "test",
+    "diagnosis_routing": {
+      "route_id": "ES_adeno",
+      "status": "report_candidate",
+      "source": "histology_field",
+      "candidates": [
+        "ES_adeno"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_adeno",
+          "evidence": {
+            "text": "adenocarcinoma",
+            "start": 74,
+            "end": 88
+          }
+        }
+      ]
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-ZR-A9CJ-01Z-00-DX1.4A1AE826-FB78-4DD3-8814-570CE0E186AE",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "test",
+    "diagnosis_routing": {
+      "route_id": "ES_unresolved",
+      "status": "unresolved_diagnosis",
+      "evidence": []
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-R6-A8W8-01Z-00-DX1.8DFF22E6-F331-4B20-80C0-4EAF12884DBB",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "test",
+    "diagnosis_routing": {
+      "route_id": "ES_adeno",
+      "status": "report_candidate",
+      "source": "diagnosis_section",
+      "candidates": [
+        "ES_adeno"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_adeno",
+          "evidence": {
+            "text": "adenocarcinoma",
+            "start": 84,
+            "end": 98
+          }
+        }
+      ]
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-R6-A6Y0-01Z-00-DX1.E5DC2FD6-F518-4AEB-BF97-BF018F0F6B28",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "test",
+    "diagnosis_routing": {
+      "route_id": "ES_adeno",
+      "status": "report_candidate",
+      "source": "diagnosis_section",
+      "candidates": [
+        "ES_adeno"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_adeno",
+          "evidence": {
+            "text": "ADENOCARCINOMA",
+            "start": 333,
+            "end": 347
+          }
+        }
+      ]
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-XP-A8T7-01Z-00-DX1.D9AF7974-B595-46C7-8143-D6709F2651BE",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "test",
+    "diagnosis_routing": {
+      "route_id": "ES_unresolved",
+      "status": "unresolved_diagnosis",
+      "evidence": []
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-2H-A9GQ-01Z-00-DX1.97451E5E-1020-4B75-BF2A-7CDF83CD4734",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "test",
+    "diagnosis_routing": {
+      "route_id": "ES_adeno",
+      "status": "report_candidate",
+      "source": "histology_field",
+      "candidates": [
+        "ES_adeno"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_adeno",
+          "evidence": {
+            "text": "adenocarcinoma",
+            "start": 71,
+            "end": 85
+          }
+        }
+      ]
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-L7-A56G-01Z-00-DX1.D41A6C7A-9D2F-4E4B-984B-26C21066998D",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "test",
+    "diagnosis_routing": {
+      "route_id": "ES_squamous",
+      "status": "report_candidate",
+      "source": "diagnosis_section",
+      "candidates": [
+        "ES_squamous"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_squamous",
+          "evidence": {
+            "text": "squamous cell carcinoma",
+            "start": 152,
+            "end": 175
+          }
+        }
+      ]
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-R6-A6XG-01Z-00-DX1.88BC85D3-7EF7-4D0A-88DC-1A837084D715",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "test",
+    "diagnosis_routing": {
+      "route_id": "ES_adeno",
+      "status": "report_candidate",
+      "source": "diagnosis_section",
+      "candidates": [
+        "ES_adeno"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_adeno",
+          "evidence": {
+            "text": "adenocarcinoma",
+            "start": 299,
+            "end": 313
+          }
+        }
+      ]
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-L5-A4OQ-01Z-00-DX1.644B5159-E8B8-4BC4-94FB-20F449FBBB01",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "test",
+    "diagnosis_routing": {
+      "route_id": "ES_unresolved",
+      "status": "unresolved_diagnosis",
+      "evidence": []
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-L5-A4OW-01Z-00-DX1.BA40D477-007A-40BE-B37B-5228C65EED42",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "test",
+    "diagnosis_routing": {
+      "route_id": "ES_unresolved",
+      "status": "unresolved_diagnosis",
+      "evidence": []
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-X8-AAAR-01Z-00-DX1.1D57D401-00BB-430D-9CC0-C2BF8BE23B7D",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "test",
+    "diagnosis_routing": {
+      "route_id": "ES_unresolved",
+      "status": "unresolved_diagnosis",
+      "evidence": []
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-L5-A4OP-01Z-00-DX1.D56B7379-2BC1-459A-90A7-EF0502CD29CD",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "test",
+    "diagnosis_routing": {
+      "route_id": "ES_unresolved",
+      "status": "unresolved_diagnosis",
+      "evidence": []
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-M9-A5M8-01Z-00-DX1.022A7D17-2C98-41D3-9DC9-59BDF661CB35",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "test",
+    "diagnosis_routing": {
+      "route_id": "ES_adeno",
+      "status": "report_candidate",
+      "source": "diagnosis_section",
+      "candidates": [
+        "ES_adeno"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_adeno",
+          "evidence": {
+            "text": "Adenocarcinoma",
+            "start": 31,
+            "end": 45
+          }
+        },
+        {
+          "route_id": "ES_adeno",
+          "evidence": {
+            "text": "Adenocarcinoma",
+            "start": 268,
+            "end": 282
+          }
+        }
+      ]
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-R6-A6L6-01Z-00-DX1.8B0A74E3-35C0-49AE-B130-D956AB6AFC83",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "test",
+    "diagnosis_routing": {
+      "route_id": "ES_adeno",
+      "status": "report_candidate",
+      "source": "diagnosis_section",
+      "candidates": [
+        "ES_adeno"
+      ],
+      "evidence": [
+        {
+          "route_id": "ES_adeno",
+          "evidence": {
+            "text": "adenocarcinoma",
+            "start": 83,
+            "end": 97
+          }
+        },
+        {
+          "route_id": "ES_adeno",
+          "evidence": {
+            "text": "adenocarcinoma",
+            "start": 293,
+            "end": 307
+          }
+        }
+      ]
+    },
+    "attributes": {}
+  },
+  {
+    "id": "TCGA-L5-A43H-01Z-00-DX1.05652837-4FDF-4A30-80FF-C942FB9C62D9",
+    "organ": "Esophagus",
+    "project": "ESCA",
+    "split": "test",
+    "diagnosis_routing": {
+      "route_id": "ES_unresolved",
+      "status": "unresolved_diagnosis",
+      "evidence": []
+    },
+    "attributes": {}
+  }
+]

@@ -1,285 +1,310 @@
 [
   {
-    "nodes": [
-      "B00",
-      "B11",
-      "B15",
-      "B12",
-      "B13",
-      "B14",
-      "B80",
-      "B81",
-      "B99"
+    "route_id": "BR_nst",
+    "label": "Invasive breast carcinoma NST / ductal",
+    "steps": [
+      {
+        "node_id": "BR01_01",
+        "attribute": "tumor_architecture"
+      },
+      {
+        "node_id": "BR01_02",
+        "attribute": "stromal_invasion"
+      },
+      {
+        "node_id": "BR01_03",
+        "attribute": "invasive_pattern"
+      },
+      {
+        "node_id": "BR01_04",
+        "attribute": "tubule_score"
+      },
+      {
+        "node_id": "BR01_05",
+        "attribute": "nuclear_score"
+      },
+      {
+        "node_id": "BR01_06",
+        "attribute": "mitotic_score"
+      },
+      {
+        "node_id": "BR01_07",
+        "attribute": "dcis"
+      },
+      {
+        "node_id": "BR01_08",
+        "attribute": "dcis_necrosis",
+        "when": {
+          "node_id": "BR01_07",
+          "answer": "Present"
+        }
+      },
+      {
+        "node_id": "BR01_09",
+        "attribute": "lymphovascular_invasion"
+      }
     ],
-    "terminal": "morphological_diagnosis"
+    "case_count": 513
   },
   {
-    "nodes": [
-      "B00",
-      "B11",
-      "B15",
-      "B12",
-      "B13",
-      "B14",
-      "B80",
-      "B82",
-      "B81",
-      "B99"
+    "route_id": "BR_lobular",
+    "label": "Invasive lobular carcinoma",
+    "steps": [
+      {
+        "node_id": "BR02_01",
+        "attribute": "tumor_architecture"
+      },
+      {
+        "node_id": "BR02_02",
+        "attribute": "single_file_growth"
+      },
+      {
+        "node_id": "BR02_03",
+        "attribute": "stromal_invasion"
+      },
+      {
+        "node_id": "BR02_04",
+        "attribute": "nuclear_atypia"
+      },
+      {
+        "node_id": "BR02_05",
+        "attribute": "dcis"
+      },
+      {
+        "node_id": "BR02_06",
+        "attribute": "dcis_necrosis",
+        "when": {
+          "node_id": "BR02_05",
+          "answer": "Present"
+        }
+      },
+      {
+        "node_id": "BR02_07",
+        "attribute": "lymphovascular_invasion"
+      }
     ],
-    "terminal": "morphological_diagnosis"
+    "case_count": 123
   },
   {
-    "nodes": [
-      "B00",
-      "B11",
-      "B80",
-      "B81",
-      "B99"
+    "route_id": "BR_dcis",
+    "label": "Ductal carcinoma in situ",
+    "steps": [
+      {
+        "node_id": "BR03_01",
+        "attribute": "tumor_architecture"
+      },
+      {
+        "node_id": "BR03_02",
+        "attribute": "dcis_architecture"
+      },
+      {
+        "node_id": "BR03_03",
+        "attribute": "stromal_invasion"
+      },
+      {
+        "node_id": "BR03_04",
+        "attribute": "dcis_necrosis"
+      },
+      {
+        "node_id": "BR03_05",
+        "attribute": "nuclear_atypia"
+      }
     ],
-    "terminal": "morphological_diagnosis"
+    "case_count": 39
   },
   {
-    "nodes": [
-      "B00",
-      "B11",
-      "B80",
-      "B82",
-      "B81",
-      "B99"
+    "route_id": "BR_mucinous",
+    "label": "Mucinous carcinoma",
+    "steps": [
+      {
+        "node_id": "BR04_01",
+        "attribute": "tumor_architecture"
+      },
+      {
+        "node_id": "BR04_02",
+        "attribute": "mucinous_growth"
+      },
+      {
+        "node_id": "BR04_03",
+        "attribute": "stromal_invasion"
+      },
+      {
+        "node_id": "BR04_04",
+        "attribute": "nuclear_atypia"
+      },
+      {
+        "node_id": "BR04_05",
+        "attribute": "dcis"
+      },
+      {
+        "node_id": "BR04_06",
+        "attribute": "dcis_necrosis",
+        "when": {
+          "node_id": "BR04_05",
+          "answer": "Present"
+        }
+      },
+      {
+        "node_id": "BR04_07",
+        "attribute": "lymphovascular_invasion"
+      }
     ],
-    "terminal": "morphological_diagnosis"
+    "case_count": 8
   },
   {
-    "nodes": [
-      "B00",
-      "B11",
-      "B98"
+    "route_id": "BR_metaplastic",
+    "label": "Metaplastic carcinoma",
+    "steps": [
+      {
+        "node_id": "BR05_01",
+        "attribute": "tumor_architecture"
+      },
+      {
+        "node_id": "BR05_02",
+        "attribute": "metaplastic_morphology"
+      },
+      {
+        "node_id": "BR05_03",
+        "attribute": "stromal_invasion"
+      },
+      {
+        "node_id": "BR05_04",
+        "attribute": "nuclear_atypia"
+      },
+      {
+        "node_id": "BR05_05",
+        "attribute": "dcis"
+      },
+      {
+        "node_id": "BR05_06",
+        "attribute": "dcis_necrosis",
+        "when": {
+          "node_id": "BR05_05",
+          "answer": "Present"
+        }
+      },
+      {
+        "node_id": "BR05_07",
+        "attribute": "lymphovascular_invasion"
+      }
     ],
-    "terminal": "diagnostic_sufficiency"
+    "case_count": 6
   },
   {
-    "nodes": [
-      "B00",
-      "B21",
-      "B22",
-      "B80",
-      "B81",
-      "B99"
+    "route_id": "BR_medullary",
+    "label": "Carcinoma with medullary pattern",
+    "steps": [
+      {
+        "node_id": "BR06_01",
+        "attribute": "tumor_architecture"
+      },
+      {
+        "node_id": "BR06_02",
+        "attribute": "lymphoid_background"
+      },
+      {
+        "node_id": "BR06_03",
+        "attribute": "nuclear_atypia"
+      },
+      {
+        "node_id": "BR06_04",
+        "attribute": "stromal_invasion"
+      },
+      {
+        "node_id": "BR06_05",
+        "attribute": "dcis"
+      },
+      {
+        "node_id": "BR06_06",
+        "attribute": "dcis_necrosis",
+        "when": {
+          "node_id": "BR06_05",
+          "answer": "Present"
+        }
+      },
+      {
+        "node_id": "BR06_07",
+        "attribute": "lymphovascular_invasion"
+      }
     ],
-    "terminal": "morphological_diagnosis"
+    "case_count": 4
   },
   {
-    "nodes": [
-      "B00",
-      "B21",
-      "B22",
-      "B80",
-      "B82",
-      "B81",
-      "B99"
+    "route_id": "BR_mixed",
+    "label": "Mixed ductal and lobular carcinoma",
+    "steps": [
+      {
+        "node_id": "BR07_01",
+        "attribute": "tumor_architecture"
+      },
+      {
+        "node_id": "BR07_02",
+        "attribute": "invasive_pattern"
+      },
+      {
+        "node_id": "BR07_03",
+        "attribute": "single_file_growth"
+      },
+      {
+        "node_id": "BR07_04",
+        "attribute": "stromal_invasion"
+      },
+      {
+        "node_id": "BR07_05",
+        "attribute": "nuclear_atypia"
+      },
+      {
+        "node_id": "BR07_06",
+        "attribute": "dcis"
+      },
+      {
+        "node_id": "BR07_07",
+        "attribute": "dcis_necrosis",
+        "when": {
+          "node_id": "BR07_06",
+          "answer": "Present"
+        }
+      },
+      {
+        "node_id": "BR07_08",
+        "attribute": "lymphovascular_invasion"
+      }
     ],
-    "terminal": "morphological_diagnosis"
+    "case_count": 12
   },
   {
-    "nodes": [
-      "B00",
-      "B21",
-      "B22",
-      "B98"
+    "route_id": "BR_unresolved",
+    "label": "Unresolved / other breast diagnosis",
+    "steps": [
+      {
+        "node_id": "BR08_01",
+        "attribute": "tumor_architecture"
+      },
+      {
+        "node_id": "BR08_02",
+        "attribute": "stromal_invasion"
+      },
+      {
+        "node_id": "BR08_03",
+        "attribute": "nuclear_atypia"
+      },
+      {
+        "node_id": "BR08_04",
+        "attribute": "dcis"
+      },
+      {
+        "node_id": "BR08_05",
+        "attribute": "dcis_necrosis",
+        "when": {
+          "node_id": "BR08_04",
+          "answer": "Present"
+        }
+      },
+      {
+        "node_id": "BR08_06",
+        "attribute": "lymphovascular_invasion"
+      }
     ],
-    "terminal": "diagnostic_sufficiency"
-  },
-  {
-    "nodes": [
-      "B00",
-      "B21",
-      "B98"
-    ],
-    "terminal": "diagnostic_sufficiency"
-  },
-  {
-    "nodes": [
-      "B00",
-      "B31",
-      "B32",
-      "B80",
-      "B81",
-      "B99"
-    ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "B00",
-      "B31",
-      "B32",
-      "B80",
-      "B82",
-      "B81",
-      "B99"
-    ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "B00",
-      "B31",
-      "B32",
-      "B98"
-    ],
-    "terminal": "diagnostic_sufficiency"
-  },
-  {
-    "nodes": [
-      "B00",
-      "B31",
-      "B98"
-    ],
-    "terminal": "diagnostic_sufficiency"
-  },
-  {
-    "nodes": [
-      "B00",
-      "B41",
-      "B42",
-      "B80",
-      "B81",
-      "B99"
-    ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "B00",
-      "B41",
-      "B42",
-      "B80",
-      "B82",
-      "B81",
-      "B99"
-    ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "B00",
-      "B41",
-      "B42",
-      "B98"
-    ],
-    "terminal": "diagnostic_sufficiency"
-  },
-  {
-    "nodes": [
-      "B00",
-      "B41",
-      "B98"
-    ],
-    "terminal": "diagnostic_sufficiency"
-  },
-  {
-    "nodes": [
-      "B00",
-      "B51",
-      "B80",
-      "B81",
-      "B99"
-    ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "B00",
-      "B51",
-      "B80",
-      "B82",
-      "B81",
-      "B99"
-    ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "B00",
-      "B51",
-      "B98"
-    ],
-    "terminal": "diagnostic_sufficiency"
-  },
-  {
-    "nodes": [
-      "B00",
-      "B61",
-      "B62",
-      "B80",
-      "B81",
-      "B99"
-    ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "B00",
-      "B61",
-      "B62",
-      "B80",
-      "B82",
-      "B81",
-      "B99"
-    ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "B00",
-      "B61",
-      "B62",
-      "B98"
-    ],
-    "terminal": "diagnostic_sufficiency"
-  },
-  {
-    "nodes": [
-      "B00",
-      "B61",
-      "B98"
-    ],
-    "terminal": "diagnostic_sufficiency"
-  },
-  {
-    "nodes": [
-      "B00",
-      "B71",
-      "B80",
-      "B81",
-      "B99"
-    ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "B00",
-      "B71",
-      "B80",
-      "B82",
-      "B81",
-      "B99"
-    ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "B00",
-      "B71",
-      "B98"
-    ],
-    "terminal": "diagnostic_sufficiency"
-  },
-  {
-    "nodes": [
-      "B00",
-      "B98"
-    ],
-    "terminal": "diagnostic_sufficiency"
+    "case_count": 150
   }
 ]

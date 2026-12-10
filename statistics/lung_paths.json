@@ -1,318 +1,253 @@
 [
   {
-    "nodes": [
-      "L00",
-      "L11",
-      "L12",
-      "L80",
-      "L81",
-      "L82",
-      "L83",
-      "L84",
-      "L99"
+    "route_id": "LU_adeno",
+    "label": "Adenocarcinoma",
+    "steps": [
+      {
+        "node_id": "LU01_01",
+        "attribute": "tumor_architecture"
+      },
+      {
+        "node_id": "LU01_02",
+        "attribute": "growth_pattern"
+      },
+      {
+        "node_id": "LU01_03",
+        "attribute": "glandular_formation"
+      },
+      {
+        "node_id": "LU01_04",
+        "attribute": "growth_pattern"
+      },
+      {
+        "node_id": "LU01_05",
+        "attribute": "invasive_growth"
+      },
+      {
+        "node_id": "LU01_06",
+        "attribute": "necrosis"
+      },
+      {
+        "node_id": "LU01_07",
+        "attribute": "necrosis_pattern",
+        "when": {
+          "node_id": "LU01_06",
+          "answer": "Present"
+        }
+      },
+      {
+        "node_id": "LU01_08",
+        "attribute": "mitotic_activity"
+      },
+      {
+        "node_id": "LU01_09",
+        "attribute": "pleural_invasion"
+      },
+      {
+        "node_id": "LU01_10",
+        "attribute": "vascular_invasion"
+      },
+      {
+        "node_id": "LU01_11",
+        "attribute": "differentiation"
+      }
     ],
-    "terminal": "morphological_diagnosis"
+    "case_count": 335
   },
   {
-    "nodes": [
-      "L00",
-      "L11",
-      "L12",
-      "L80",
-      "L85",
-      "L81",
-      "L82",
-      "L83",
-      "L84",
-      "L99"
+    "route_id": "LU_squamous",
+    "label": "Squamous cell carcinoma",
+    "steps": [
+      {
+        "node_id": "LU02_01",
+        "attribute": "tumor_architecture"
+      },
+      {
+        "node_id": "LU02_02",
+        "attribute": "keratinization"
+      },
+      {
+        "node_id": "LU02_03",
+        "attribute": "keratin_pattern",
+        "when": {
+          "node_id": "LU02_02",
+          "answer": "Present"
+        }
+      },
+      {
+        "node_id": "LU02_04",
+        "attribute": "intercellular_bridges"
+      },
+      {
+        "node_id": "LU02_05",
+        "attribute": "nuclear_atypia"
+      },
+      {
+        "node_id": "LU02_06",
+        "attribute": "necrosis"
+      },
+      {
+        "node_id": "LU02_07",
+        "attribute": "necrosis_pattern",
+        "when": {
+          "node_id": "LU02_06",
+          "answer": "Present"
+        }
+      },
+      {
+        "node_id": "LU02_08",
+        "attribute": "mitotic_activity"
+      },
+      {
+        "node_id": "LU02_09",
+        "attribute": "pleural_invasion"
+      },
+      {
+        "node_id": "LU02_10",
+        "attribute": "vascular_invasion"
+      },
+      {
+        "node_id": "LU02_11",
+        "attribute": "differentiation"
+      }
     ],
-    "terminal": "morphological_diagnosis"
+    "case_count": 287
   },
   {
-    "nodes": [
-      "L00",
-      "L11",
-      "L12",
-      "L98"
+    "route_id": "LU_mixed",
+    "label": "Adenosquamous carcinoma",
+    "steps": [
+      {
+        "node_id": "LU03_01",
+        "attribute": "tumor_architecture"
+      },
+      {
+        "node_id": "LU03_02",
+        "attribute": "glandular_formation"
+      },
+      {
+        "node_id": "LU03_03",
+        "attribute": "keratinization"
+      },
+      {
+        "node_id": "LU03_04",
+        "attribute": "intercellular_bridges"
+      },
+      {
+        "node_id": "LU03_05",
+        "attribute": "nuclear_atypia"
+      },
+      {
+        "node_id": "LU03_06",
+        "attribute": "necrosis"
+      },
+      {
+        "node_id": "LU03_07",
+        "attribute": "mitotic_activity"
+      },
+      {
+        "node_id": "LU03_08",
+        "attribute": "pleural_invasion"
+      },
+      {
+        "node_id": "LU03_09",
+        "attribute": "vascular_invasion"
+      },
+      {
+        "node_id": "LU03_10",
+        "attribute": "differentiation"
+      }
     ],
-    "terminal": "diagnostic_sufficiency"
+    "case_count": 0
   },
   {
-    "nodes": [
-      "L00",
-      "L11",
-      "L98"
+    "route_id": "LU_nsclc",
+    "label": "Non-small-cell carcinoma, lineage unresolved",
+    "steps": [
+      {
+        "node_id": "LU04_01",
+        "attribute": "tumor_architecture"
+      },
+      {
+        "node_id": "LU04_02",
+        "attribute": "glandular_formation"
+      },
+      {
+        "node_id": "LU04_03",
+        "attribute": "keratinization"
+      },
+      {
+        "node_id": "LU04_04",
+        "attribute": "intercellular_bridges"
+      },
+      {
+        "node_id": "LU04_05",
+        "attribute": "nuclear_atypia"
+      },
+      {
+        "node_id": "LU04_06",
+        "attribute": "necrosis"
+      },
+      {
+        "node_id": "LU04_07",
+        "attribute": "mitotic_activity"
+      },
+      {
+        "node_id": "LU04_08",
+        "attribute": "pleural_invasion"
+      },
+      {
+        "node_id": "LU04_09",
+        "attribute": "vascular_invasion"
+      },
+      {
+        "node_id": "LU04_10",
+        "attribute": "differentiation"
+      }
     ],
-    "terminal": "diagnostic_sufficiency"
+    "case_count": 2
   },
   {
-    "nodes": [
-      "L00",
-      "L21",
-      "L22",
-      "L80",
-      "L81",
-      "L82",
-      "L83",
-      "L84",
-      "L99"
+    "route_id": "LU_unresolved",
+    "label": "Unresolved / other lung diagnosis",
+    "steps": [
+      {
+        "node_id": "LU05_01",
+        "attribute": "tumor_architecture"
+      },
+      {
+        "node_id": "LU05_02",
+        "attribute": "glandular_formation"
+      },
+      {
+        "node_id": "LU05_03",
+        "attribute": "keratinization"
+      },
+      {
+        "node_id": "LU05_04",
+        "attribute": "nuclear_atypia"
+      },
+      {
+        "node_id": "LU05_05",
+        "attribute": "necrosis"
+      },
+      {
+        "node_id": "LU05_06",
+        "attribute": "mitotic_activity"
+      },
+      {
+        "node_id": "LU05_07",
+        "attribute": "pleural_invasion"
+      },
+      {
+        "node_id": "LU05_08",
+        "attribute": "vascular_invasion"
+      },
+      {
+        "node_id": "LU05_09",
+        "attribute": "differentiation"
+      }
     ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "L00",
-      "L21",
-      "L22",
-      "L80",
-      "L85",
-      "L81",
-      "L82",
-      "L83",
-      "L84",
-      "L99"
-    ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "L00",
-      "L21",
-      "L98"
-    ],
-    "terminal": "diagnostic_sufficiency"
-  },
-  {
-    "nodes": [
-      "L00",
-      "L31",
-      "L32",
-      "L80",
-      "L81",
-      "L82",
-      "L83",
-      "L84",
-      "L99"
-    ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "L00",
-      "L31",
-      "L32",
-      "L80",
-      "L85",
-      "L81",
-      "L82",
-      "L83",
-      "L84",
-      "L99"
-    ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "L00",
-      "L31",
-      "L32",
-      "L98"
-    ],
-    "terminal": "diagnostic_sufficiency"
-  },
-  {
-    "nodes": [
-      "L00",
-      "L31",
-      "L33",
-      "L32",
-      "L80",
-      "L81",
-      "L82",
-      "L83",
-      "L84",
-      "L99"
-    ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "L00",
-      "L31",
-      "L33",
-      "L32",
-      "L80",
-      "L85",
-      "L81",
-      "L82",
-      "L83",
-      "L84",
-      "L99"
-    ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "L00",
-      "L31",
-      "L33",
-      "L32",
-      "L98"
-    ],
-    "terminal": "diagnostic_sufficiency"
-  },
-  {
-    "nodes": [
-      "L00",
-      "L31",
-      "L98"
-    ],
-    "terminal": "diagnostic_sufficiency"
-  },
-  {
-    "nodes": [
-      "L00",
-      "L41",
-      "L42",
-      "L43",
-      "L80",
-      "L81",
-      "L82",
-      "L83",
-      "L84",
-      "L99"
-    ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "L00",
-      "L41",
-      "L42",
-      "L43",
-      "L80",
-      "L85",
-      "L81",
-      "L82",
-      "L83",
-      "L84",
-      "L99"
-    ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "L00",
-      "L41",
-      "L42",
-      "L43",
-      "L98"
-    ],
-    "terminal": "diagnostic_sufficiency"
-  },
-  {
-    "nodes": [
-      "L00",
-      "L41",
-      "L42",
-      "L98"
-    ],
-    "terminal": "diagnostic_sufficiency"
-  },
-  {
-    "nodes": [
-      "L00",
-      "L41",
-      "L98"
-    ],
-    "terminal": "diagnostic_sufficiency"
-  },
-  {
-    "nodes": [
-      "L00",
-      "L51",
-      "L52",
-      "L80",
-      "L81",
-      "L82",
-      "L83",
-      "L84",
-      "L99"
-    ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "L00",
-      "L51",
-      "L52",
-      "L80",
-      "L85",
-      "L81",
-      "L82",
-      "L83",
-      "L84",
-      "L99"
-    ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "L00",
-      "L51",
-      "L52",
-      "L98"
-    ],
-    "terminal": "diagnostic_sufficiency"
-  },
-  {
-    "nodes": [
-      "L00",
-      "L51",
-      "L98"
-    ],
-    "terminal": "diagnostic_sufficiency"
-  },
-  {
-    "nodes": [
-      "L00",
-      "L61",
-      "L80",
-      "L81",
-      "L82",
-      "L83",
-      "L84",
-      "L99"
-    ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "L00",
-      "L61",
-      "L80",
-      "L85",
-      "L81",
-      "L82",
-      "L83",
-      "L84",
-      "L99"
-    ],
-    "terminal": "morphological_diagnosis"
-  },
-  {
-    "nodes": [
-      "L00",
-      "L61",
-      "L98"
-    ],
-    "terminal": "diagnostic_sufficiency"
-  },
-  {
-    "nodes": [
-      "L00",
-      "L98"
-    ],
-    "terminal": "diagnostic_sufficiency"
+    "case_count": 183
   }
 ]

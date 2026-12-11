@@ -1,10 +1,26 @@
 # HistoTrace
 
-**Image-first, answer-labelled diagnostic reasoning for H&E whole-slide images**
+**Multi-scale, answer-conditioned reasoning for H&E whole-slide images**
 
-HistoTrace is a research dataset and construction framework for multi-scale morphological reasoning. Version 5.0 unifies diagnosis-specific observation templates into one directed acyclic decision graph (DAG) per organ. A known organ and image observations are sufficient to navigate the graph: a report diagnosis is never needed to choose a next question.
+HistoTrace is a research dataset and construction framework for multi-scale morphological reasoning.
 
-[Interactive Explorer](https://zhangye-zoe.com/HistoTrace/explorer/) · [Dataset guide](data/README.md) · [Canonical templates](templates/) · [Statistics](statistics/graph_summary.json) · [SVG graphs](diagrams/)
+## Current PathSCAN configuration: Conditional Graph 1.0
+
+[Conditional Explorer](https://zhangye-zoe.com/HistoTrace/explorer/conditional/) · [Original / REG² / v5 / v6 comparison](https://zhangye-zoe.com/HistoTrace/explorer/comparison/) · [Graph templates](templates/conditional/) · [Validation](statistics/conditional_validation.json)
+
+The current PathSCAN configuration minimally reorganizes the original 2,671 report-derived CoTs into 18 answer-conditioned task sequences: Breast 3, Lung 3, Brain 3, Uterus 4 and Esophagus 5. It retains original task IDs, magnifications and source answers; equivalent question variants share a canonical source wording. Routing uses predicted answers at inference, not ground-truth histology, project or route labels. NaN is missing supervision. The graph is a research proposal, not a clinically validated algorithm.
+
+```bash
+node build_conditional.mjs /path/to/spdr_2671_cot_qa_chain_v3.json data/conditional/generated
+```
+
+This creates new CoT JSON and split files. The exact migrated dataset is delivered separately to the project owner; no source or historical files are overwritten. See [conditional data notes](data/conditional/README.md).
+
+## Historical image-first proposal (v5)
+
+Version 5.0 unifies diagnosis-specific observation templates into one directed acyclic decision graph (DAG) per organ. A known organ and image observations are sufficient to navigate the graph: a report diagnosis is never needed to choose a next question.
+
+[v5 Explorer](https://zhangye-zoe.com/HistoTrace/explorer/) · [Dataset guide](data/README.md) · [Canonical templates](templates/) · [Statistics](statistics/graph_summary.json) · [SVG graphs](diagrams/)
 
 ## Graph structure and cohort
 

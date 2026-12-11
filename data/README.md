@@ -1,4 +1,10 @@
-# HistoTrace · Dataset construction (v5.0)
+# HistoTrace · Dataset construction
+
+## Current PathSCAN configuration
+
+See [Conditional Graph 1.0](conditional/README.md) and [graph templates](../templates/conditional/). The new builder reorganizes the original CoT JSON, not the raw WSI–report dataset. Existing v5 files below remain unchanged and are not the current PathSCAN training data.
+
+## Historical v5.0 configuration
 
 [Project overview](../README.md) · [Canonical templates](../templates/) · [Graph validation](../statistics/validation.md)
 

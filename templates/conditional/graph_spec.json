@@ -1,0 +1,1118 @@
+{
+  "Breast": {
+    "tasks": {
+      "organ_context": {
+        "scale": "5x",
+        "questions": [
+          "What organ and tissue compartment should be inspected?"
+        ],
+        "answers": [
+          "Breast",
+          "NaN"
+        ],
+        "question": "What organ and tissue compartment should be inspected?"
+      },
+      "tumor_architecture": {
+        "scale": "5x",
+        "questions": [
+          "What is the overall tumor architecture?"
+        ],
+        "answers": [
+          "Described",
+          "NaN"
+        ],
+        "question": "What is the overall tumor architecture?"
+      },
+      "stromal_invasion": {
+        "scale": "10x",
+        "questions": [
+          "Does the report describe invasive carcinoma or stromal infiltration?"
+        ],
+        "answers": [
+          "Absent",
+          "NaN",
+          "Present"
+        ],
+        "question": "Does the report describe invasive carcinoma or stromal infiltration?"
+      },
+      "histological_type": {
+        "scale": "10x",
+        "questions": [
+          "What breast carcinoma histology is reported?"
+        ],
+        "answers": [
+          "Ductal carcinoma in situ",
+          "Invasive ductal carcinoma",
+          "Invasive lobular carcinoma",
+          "Medullary carcinoma",
+          "Metaplastic carcinoma",
+          "Mucinous carcinoma",
+          "NaN"
+        ],
+        "question": "What breast carcinoma histology is reported?"
+      },
+      "dcis": {
+        "scale": "10x",
+        "questions": [
+          "Is ductal carcinoma in situ reported?"
+        ],
+        "answers": [
+          "Absent",
+          "NaN",
+          "Present"
+        ],
+        "question": "Is ductal carcinoma in situ reported?"
+      },
+      "tubule_score": {
+        "scale": "10x",
+        "questions": [
+          "What tubule formation score is reported?"
+        ],
+        "answers": [
+          "1",
+          "2",
+          "3",
+          "NaN"
+        ],
+        "question": "What tubule formation score is reported?"
+      },
+      "nuclear_score": {
+        "scale": "20x",
+        "questions": [
+          "What nuclear pleomorphism score is reported?"
+        ],
+        "answers": [
+          "1",
+          "2",
+          "3",
+          "NaN"
+        ],
+        "question": "What nuclear pleomorphism score is reported?"
+      },
+      "lymphovascular_invasion": {
+        "scale": "20x",
+        "questions": [
+          "Is lymphovascular invasion reported?"
+        ],
+        "answers": [
+          "Absent",
+          "NaN",
+          "Present"
+        ],
+        "question": "Is lymphovascular invasion reported?"
+      },
+      "mitotic_score": {
+        "scale": "40x",
+        "questions": [
+          "What mitotic score is reported?"
+        ],
+        "answers": [
+          "1",
+          "2",
+          "3",
+          "NaN"
+        ],
+        "question": "What mitotic score is reported?"
+      },
+      "histological_grade": {
+        "scale": "40x",
+        "questions": [
+          "What is the documented histological grade?"
+        ],
+        "answers": [
+          "1",
+          "2",
+          "3",
+          "NaN"
+        ],
+        "question": "What is the documented histological grade?"
+      },
+      "diagnosis_synthesis": {
+        "scale": "multi-scale",
+        "questions": [
+          "What structured diagnosis is supported by the documented observations?"
+        ],
+        "answers": [],
+        "question": "What structured diagnosis is supported by the documented observations?"
+      }
+    },
+    "routes": [
+      {
+        "id": "A",
+        "conditions": {
+          "stromal_invasion": [
+            "Present"
+          ],
+          "histological_type": [
+            "Invasive ductal carcinoma",
+            "Invasive lobular carcinoma"
+          ]
+        },
+        "tasks": [
+          "organ_context",
+          "tumor_architecture",
+          "stromal_invasion",
+          "histological_type",
+          "tubule_score",
+          "dcis",
+          "nuclear_score",
+          "lymphovascular_invasion",
+          "mitotic_score",
+          "histological_grade",
+          "diagnosis_synthesis"
+        ]
+      },
+      {
+        "id": "B",
+        "conditions": {
+          "stromal_invasion": [
+            "Present"
+          ],
+          "histological_type": {
+            "not": [
+              "Invasive ductal carcinoma",
+              "Invasive lobular carcinoma"
+            ]
+          }
+        },
+        "tasks": [
+          "organ_context",
+          "tumor_architecture",
+          "stromal_invasion",
+          "histological_type",
+          "dcis",
+          "tubule_score",
+          "nuclear_score",
+          "lymphovascular_invasion",
+          "mitotic_score",
+          "histological_grade",
+          "diagnosis_synthesis"
+        ]
+      },
+      {
+        "id": "C",
+        "conditions": {
+          "stromal_invasion": {
+            "not": [
+              "Present"
+            ]
+          }
+        },
+        "tasks": [
+          "organ_context",
+          "tumor_architecture",
+          "stromal_invasion",
+          "dcis",
+          "histological_type",
+          "tubule_score",
+          "nuclear_score",
+          "lymphovascular_invasion",
+          "mitotic_score",
+          "histological_grade",
+          "diagnosis_synthesis"
+        ]
+      }
+    ]
+  },
+  "Lung": {
+    "tasks": {
+      "organ_context": {
+        "scale": "5x",
+        "questions": [
+          "What organ and tissue compartment should be inspected?"
+        ],
+        "answers": [
+          "Lung",
+          "NaN"
+        ],
+        "question": "What organ and tissue compartment should be inspected?"
+      },
+      "tumor_architecture": {
+        "scale": "5x",
+        "questions": [
+          "How is the lung tumor organized within the parenchyma?",
+          "How is the tumor distributed in the lung tissue?"
+        ],
+        "answers": [
+          "Described",
+          "NaN"
+        ],
+        "question": "How is the lung tumor organized within the parenchyma?"
+      },
+      "pleural_invasion": {
+        "scale": "5x",
+        "questions": [
+          "Is pleural invasion documented?"
+        ],
+        "answers": [
+          "Absent",
+          "NaN",
+          "Present"
+        ],
+        "question": "Is pleural invasion documented?"
+      },
+      "histological_type": {
+        "scale": "10x",
+        "questions": [
+          "What lung histological type is documented?"
+        ],
+        "answers": [
+          "Adenocarcinoma",
+          "NaN",
+          "Non-small cell carcinoma",
+          "Squamous cell carcinoma"
+        ],
+        "question": "What lung histological type is documented?"
+      },
+      "growth_pattern": {
+        "scale": "10x",
+        "questions": [
+          "What predominant or named growth pattern is documented?"
+        ],
+        "answers": [
+          "Described",
+          "NaN"
+        ],
+        "question": "What predominant or named growth pattern is documented?"
+      },
+      "vascular_invasion": {
+        "scale": "20x",
+        "questions": [
+          "Is vascular invasion documented?"
+        ],
+        "answers": [
+          "Absent",
+          "NaN",
+          "Present"
+        ],
+        "question": "Is vascular invasion documented?"
+      },
+      "nuclear_atypia": {
+        "scale": "20x",
+        "questions": [
+          "Is tumor nuclear atypia described?"
+        ],
+        "answers": [
+          "Absent",
+          "NaN",
+          "Present"
+        ],
+        "question": "Is tumor nuclear atypia described?"
+      },
+      "necrosis": {
+        "scale": "20x",
+        "questions": [
+          "Is necrosis documented?",
+          "Is tumor necrosis documented?"
+        ],
+        "answers": [
+          "Absent",
+          "NaN",
+          "Present"
+        ],
+        "question": "Is necrosis documented?"
+      },
+      "differentiation": {
+        "scale": "40x",
+        "questions": [
+          "What level of differentiation is reported?"
+        ],
+        "answers": [
+          "Moderately differentiated",
+          "Moderately to poorly differentiated",
+          "Moderately to poorly-differentiated",
+          "Moderately-differentiated",
+          "NaN",
+          "Poorly differentiated",
+          "Poorly-differentiated",
+          "Well differentiated",
+          "Well to moderately differentiated",
+          "Well-differentiated"
+        ],
+        "question": "What level of differentiation is reported?"
+      },
+      "diagnosis_synthesis": {
+        "scale": "multi-scale",
+        "questions": [
+          "What structured diagnosis is supported by the documented observations?"
+        ],
+        "answers": [],
+        "question": "What structured diagnosis is supported by the documented observations?"
+      },
+      "keratinization": {
+        "scale": "20x",
+        "questions": [
+          "Is keratinization described?"
+        ],
+        "answers": [
+          "Absent",
+          "NaN",
+          "Present"
+        ],
+        "question": "Is keratinization described?"
+      },
+      "mitotic_activity": {
+        "scale": "40x",
+        "questions": [
+          "Is mitotic activity described?"
+        ],
+        "answers": [
+          "NaN",
+          "Present"
+        ],
+        "question": "Is mitotic activity described?"
+      }
+    },
+    "routes": [
+      {
+        "id": "A",
+        "conditions": {
+          "histological_type": [
+            "Adenocarcinoma"
+          ]
+        },
+        "tasks": [
+          "organ_context",
+          "tumor_architecture",
+          "pleural_invasion",
+          "histological_type",
+          "growth_pattern",
+          "vascular_invasion",
+          "necrosis",
+          "nuclear_atypia",
+          "differentiation",
+          "diagnosis_synthesis"
+        ]
+      },
+      {
+        "id": "B",
+        "conditions": {
+          "histological_type": [
+            "Squamous cell carcinoma"
+          ]
+        },
+        "tasks": [
+          "organ_context",
+          "tumor_architecture",
+          "pleural_invasion",
+          "histological_type",
+          "keratinization",
+          "vascular_invasion",
+          "necrosis",
+          "mitotic_activity",
+          "differentiation",
+          "diagnosis_synthesis"
+        ]
+      },
+      {
+        "id": "C",
+        "conditions": {
+          "histological_type": {
+            "not": [
+              "Adenocarcinoma",
+              "Squamous cell carcinoma"
+            ]
+          }
+        },
+        "tasks": [
+          "organ_context",
+          "tumor_architecture",
+          "pleural_invasion",
+          "histological_type",
+          "vascular_invasion",
+          "necrosis",
+          "nuclear_atypia",
+          "mitotic_activity",
+          "differentiation",
+          "diagnosis_synthesis"
+        ]
+      }
+    ]
+  },
+  "Brain": {
+    "tasks": {
+      "organ_context": {
+        "scale": "5x",
+        "questions": [
+          "What organ and tissue compartment should be inspected?"
+        ],
+        "answers": [
+          "Brain",
+          "NaN"
+        ],
+        "question": "What organ and tissue compartment should be inspected?"
+      },
+      "tumor_architecture": {
+        "scale": "5x",
+        "questions": [
+          "What is the large-scale architecture of the brain tumor?",
+          "What is the tissue-level architecture of the brain lesion?"
+        ],
+        "answers": [
+          "Described",
+          "NaN"
+        ],
+        "question": "What is the large-scale architecture of the brain tumor?"
+      },
+      "histological_type": {
+        "scale": "10x",
+        "questions": [
+          "What brain tumor histology is documented?",
+          "What histological type of glioma is documented?"
+        ],
+        "answers": [
+          "Anaplastic astrocytoma",
+          "Astrocytoma",
+          "Glioblastoma",
+          "Glioma",
+          "NaN",
+          "Oligoastrocytoma",
+          "Oligodendroglioma"
+        ],
+        "question": "What brain tumor histology is documented?"
+      },
+      "necrosis": {
+        "scale": "10x",
+        "questions": [
+          "Is necrosis documented?",
+          "Is tumor necrosis documented?"
+        ],
+        "answers": [
+          "Absent",
+          "NaN",
+          "Present"
+        ],
+        "question": "Is necrosis documented?"
+      },
+      "microvascular_proliferation": {
+        "scale": "20x",
+        "questions": [
+          "Is microvascular proliferation documented?"
+        ],
+        "answers": [
+          "Absent",
+          "NaN",
+          "Present"
+        ],
+        "question": "Is microvascular proliferation documented?"
+      },
+      "hypercellularity": {
+        "scale": "20x",
+        "questions": [
+          "Is hypercellularity documented?"
+        ],
+        "answers": [
+          "NaN",
+          "Present"
+        ],
+        "question": "Is hypercellularity documented?"
+      },
+      "nuclear_atypia": {
+        "scale": "40x",
+        "questions": [
+          "Is nuclear atypia documented?"
+        ],
+        "answers": [
+          "NaN",
+          "Present"
+        ],
+        "question": "Is nuclear atypia documented?"
+      },
+      "mitotic_activity": {
+        "scale": "40x",
+        "questions": [
+          "Is mitotic activity documented?"
+        ],
+        "answers": [
+          "Absent",
+          "NaN",
+          "Present"
+        ],
+        "question": "Is mitotic activity documented?"
+      },
+      "who_grade": {
+        "scale": "40x",
+        "questions": [
+          "What historical WHO histological grade is recorded?"
+        ],
+        "answers": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "NaN"
+        ],
+        "question": "What historical WHO histological grade is recorded?"
+      },
+      "diagnosis_synthesis": {
+        "scale": "multi-scale",
+        "questions": [
+          "What structured diagnosis is supported by the documented observations?"
+        ],
+        "answers": [],
+        "question": "What structured diagnosis is supported by the documented observations?"
+      }
+    },
+    "routes": [
+      {
+        "id": "A",
+        "conditions": {
+          "necrosis": [
+            "Present"
+          ]
+        },
+        "tasks": [
+          "organ_context",
+          "tumor_architecture",
+          "histological_type",
+          "necrosis",
+          "microvascular_proliferation",
+          "hypercellularity",
+          "nuclear_atypia",
+          "mitotic_activity",
+          "who_grade",
+          "diagnosis_synthesis"
+        ]
+      },
+      {
+        "id": "B",
+        "conditions": {
+          "necrosis": {
+            "not": [
+              "Present"
+            ]
+          },
+          "microvascular_proliferation": [
+            "Present"
+          ]
+        },
+        "tasks": [
+          "organ_context",
+          "tumor_architecture",
+          "histological_type",
+          "necrosis",
+          "hypercellularity",
+          "microvascular_proliferation",
+          "nuclear_atypia",
+          "mitotic_activity",
+          "who_grade",
+          "diagnosis_synthesis"
+        ]
+      },
+      {
+        "id": "C",
+        "conditions": {
+          "necrosis": {
+            "not": [
+              "Present"
+            ]
+          },
+          "microvascular_proliferation": {
+            "not": [
+              "Present"
+            ]
+          }
+        },
+        "tasks": [
+          "organ_context",
+          "tumor_architecture",
+          "histological_type",
+          "necrosis",
+          "hypercellularity",
+          "microvascular_proliferation",
+          "mitotic_activity",
+          "nuclear_atypia",
+          "who_grade",
+          "diagnosis_synthesis"
+        ]
+      }
+    ]
+  },
+  "Uterus": {
+    "tasks": {
+      "organ_context": {
+        "scale": "5x",
+        "questions": [
+          "What organ and tissue compartment should be inspected?"
+        ],
+        "answers": [
+          "NaN",
+          "Uterus"
+        ],
+        "question": "What organ and tissue compartment should be inspected?"
+      },
+      "tumor_architecture": {
+        "scale": "5x",
+        "questions": [
+          "How is the endometrial lesion organized?",
+          "What is the broad architecture of the uterine tumor?"
+        ],
+        "answers": [
+          "Described",
+          "NaN"
+        ],
+        "question": "What is the broad architecture of the uterine tumor?"
+      },
+      "myometrial_invasion": {
+        "scale": "5x",
+        "questions": [
+          "Is myometrial invasion documented?"
+        ],
+        "answers": [
+          "Absent",
+          "NaN",
+          "Present"
+        ],
+        "question": "Is myometrial invasion documented?"
+      },
+      "histological_type": {
+        "scale": "10x",
+        "questions": [
+          "What endometrial carcinoma histology is documented?",
+          "What uterine tumor histology is documented?"
+        ],
+        "answers": [
+          "Carcinosarcoma",
+          "Clear cell carcinoma",
+          "Endometrial adenocarcinoma",
+          "Endometrioid carcinoma",
+          "NaN",
+          "Serous carcinoma"
+        ],
+        "question": "What uterine tumor histology is documented?"
+      },
+      "glandular_growth": {
+        "scale": "10x",
+        "questions": [
+          "Is gland formation or a solid growth pattern documented?"
+        ],
+        "answers": [
+          "Described",
+          "NaN"
+        ],
+        "question": "Is gland formation or a solid growth pattern documented?"
+      },
+      "lymphovascular_invasion": {
+        "scale": "20x",
+        "questions": [
+          "Is lymphovascular invasion documented?"
+        ],
+        "answers": [
+          "Absent",
+          "NaN",
+          "Present"
+        ],
+        "question": "Is lymphovascular invasion documented?"
+      },
+      "nuclear_atypia": {
+        "scale": "40x",
+        "questions": [
+          "Is nuclear atypia described?",
+          "Is nuclear atypia documented?"
+        ],
+        "answers": [
+          "NaN",
+          "Present"
+        ],
+        "question": "Is nuclear atypia described?"
+      },
+      "mitotic_activity": {
+        "scale": "40x",
+        "questions": [
+          "Is mitotic activity described?",
+          "Is mitotic activity documented?"
+        ],
+        "answers": [
+          "NaN",
+          "Present"
+        ],
+        "question": "Is mitotic activity described?"
+      },
+      "figo_grade": {
+        "scale": "40x",
+        "questions": [
+          "What FIGO histological grade is documented?"
+        ],
+        "answers": [
+          "1",
+          "2",
+          "3",
+          "NaN"
+        ],
+        "question": "What FIGO histological grade is documented?"
+      },
+      "diagnosis_synthesis": {
+        "scale": "multi-scale",
+        "questions": [
+          "What structured diagnosis is supported by the documented observations?"
+        ],
+        "answers": [],
+        "question": "What structured diagnosis is supported by the documented observations?"
+      },
+      "sarcomatous_component": {
+        "scale": "10x",
+        "questions": [
+          "Is a sarcomatous component documented?"
+        ],
+        "answers": [
+          "NaN",
+          "Present"
+        ],
+        "question": "Is a sarcomatous component documented?"
+      },
+      "heterologous_elements": {
+        "scale": "20x",
+        "questions": [
+          "Are heterologous elements documented?"
+        ],
+        "answers": [
+          "Absent",
+          "NaN",
+          "Present"
+        ],
+        "question": "Are heterologous elements documented?"
+      }
+    },
+    "routes": [
+      {
+        "id": "A",
+        "conditions": {
+          "histological_type": [
+            "Endometrioid carcinoma",
+            "Endometrial adenocarcinoma",
+            "Serous carcinoma",
+            "Clear cell carcinoma"
+          ]
+        },
+        "tasks": [
+          "organ_context",
+          "tumor_architecture",
+          "myometrial_invasion",
+          "histological_type",
+          "glandular_growth",
+          "lymphovascular_invasion",
+          "nuclear_atypia",
+          "mitotic_activity",
+          "figo_grade",
+          "diagnosis_synthesis"
+        ]
+      },
+      {
+        "id": "B",
+        "conditions": {
+          "histological_type": [
+            "Carcinosarcoma"
+          ],
+          "sarcomatous_component": [
+            "Present"
+          ]
+        },
+        "tasks": [
+          "organ_context",
+          "tumor_architecture",
+          "myometrial_invasion",
+          "histological_type",
+          "sarcomatous_component",
+          "heterologous_elements",
+          "lymphovascular_invasion",
+          "nuclear_atypia",
+          "mitotic_activity",
+          "diagnosis_synthesis"
+        ]
+      },
+      {
+        "id": "C",
+        "conditions": {
+          "histological_type": [
+            "Carcinosarcoma"
+          ],
+          "sarcomatous_component": {
+            "not": [
+              "Present"
+            ]
+          }
+        },
+        "tasks": [
+          "organ_context",
+          "tumor_architecture",
+          "myometrial_invasion",
+          "histological_type",
+          "sarcomatous_component",
+          "lymphovascular_invasion",
+          "nuclear_atypia",
+          "mitotic_activity",
+          "diagnosis_synthesis"
+        ]
+      },
+      {
+        "id": "D",
+        "conditions": {
+          "histological_type": {
+            "not": [
+              "Endometrioid carcinoma",
+              "Endometrial adenocarcinoma",
+              "Serous carcinoma",
+              "Clear cell carcinoma",
+              "Carcinosarcoma"
+            ]
+          }
+        },
+        "tasks": [
+          "organ_context",
+          "tumor_architecture",
+          "myometrial_invasion",
+          "histological_type",
+          "glandular_growth",
+          "sarcomatous_component",
+          "lymphovascular_invasion",
+          "nuclear_atypia",
+          "mitotic_activity",
+          "figo_grade",
+          "diagnosis_synthesis"
+        ]
+      }
+    ]
+  },
+  "Esophagus": {
+    "tasks": {
+      "organ_context": {
+        "scale": "5x",
+        "questions": [
+          "What organ and tissue compartment should be inspected?"
+        ],
+        "answers": [
+          "Esophagus",
+          "NaN"
+        ],
+        "question": "What organ and tissue compartment should be inspected?"
+      },
+      "tumor_architecture": {
+        "scale": "5x",
+        "questions": [
+          "What esophageal wall architecture is represented?"
+        ],
+        "answers": [
+          "Described",
+          "NaN"
+        ],
+        "question": "What esophageal wall architecture is represented?"
+      },
+      "invasion_layer": {
+        "scale": "5x",
+        "questions": [
+          "What deepest invasion layer is documented?"
+        ],
+        "answers": [
+          "Adventitia",
+          "Mucosa",
+          "Muscularis propria",
+          "NaN",
+          "Submucosa"
+        ],
+        "question": "What deepest invasion layer is documented?"
+      },
+      "barrett_mucosa": {
+        "scale": "10x",
+        "questions": [
+          "Is Barrett-associated mucosa or intestinal metaplasia documented?"
+        ],
+        "answers": [
+          "Absent",
+          "NaN",
+          "Present"
+        ],
+        "question": "Is Barrett-associated mucosa or intestinal metaplasia documented?"
+      },
+      "histological_type": {
+        "scale": "10x",
+        "questions": [
+          "What esophageal carcinoma histology is documented?"
+        ],
+        "answers": [
+          "Adenocarcinoma",
+          "NaN",
+          "Squamous cell carcinoma"
+        ],
+        "question": "What esophageal carcinoma histology is documented?"
+      },
+      "keratinization": {
+        "scale": "20x",
+        "questions": [
+          "Is keratinization documented?"
+        ],
+        "answers": [
+          "NaN"
+        ],
+        "question": "Is keratinization documented?"
+      },
+      "perineural_invasion": {
+        "scale": "20x",
+        "questions": [
+          "Is perineural invasion documented?"
+        ],
+        "answers": [
+          "Absent",
+          "NaN",
+          "Present"
+        ],
+        "question": "Is perineural invasion documented?"
+      },
+      "lymphovascular_invasion": {
+        "scale": "20x",
+        "questions": [
+          "Is lymphovascular invasion documented?"
+        ],
+        "answers": [
+          "Absent",
+          "NaN",
+          "Present"
+        ],
+        "question": "Is lymphovascular invasion documented?"
+      },
+      "differentiation": {
+        "scale": "40x",
+        "questions": [
+          "What tumor differentiation level is documented?"
+        ],
+        "answers": [
+          "Moderately differentiated",
+          "Moderately to poorly differentiated",
+          "Moderately-differentiated",
+          "NaN",
+          "Poorly differentiated",
+          "Poorly-differentiated",
+          "Well differentiated",
+          "Well-differentiated"
+        ],
+        "question": "What tumor differentiation level is documented?"
+      },
+      "diagnosis_synthesis": {
+        "scale": "multi-scale",
+        "questions": [
+          "What structured diagnosis is supported by the documented observations?"
+        ],
+        "answers": [],
+        "question": "What structured diagnosis is supported by the documented observations?"
+      }
+    },
+    "routes": [
+      {
+        "id": "A",
+        "conditions": {
+          "histological_type": [
+            "Adenocarcinoma"
+          ],
+          "invasion_layer": [
+            "Muscularis propria",
+            "Adventitia"
+          ]
+        },
+        "tasks": [
+          "organ_context",
+          "tumor_architecture",
+          "invasion_layer",
+          "histological_type",
+          "barrett_mucosa",
+          "perineural_invasion",
+          "lymphovascular_invasion",
+          "differentiation",
+          "diagnosis_synthesis"
+        ]
+      },
+      {
+        "id": "B",
+        "conditions": {
+          "histological_type": [
+            "Adenocarcinoma"
+          ],
+          "invasion_layer": {
+            "not": [
+              "Muscularis propria",
+              "Adventitia"
+            ]
+          }
+        },
+        "tasks": [
+          "organ_context",
+          "tumor_architecture",
+          "invasion_layer",
+          "histological_type",
+          "barrett_mucosa",
+          "lymphovascular_invasion",
+          "perineural_invasion",
+          "differentiation",
+          "diagnosis_synthesis"
+        ]
+      },
+      {
+        "id": "C",
+        "conditions": {
+          "histological_type": [
+            "Squamous cell carcinoma"
+          ],
+          "invasion_layer": [
+            "Muscularis propria",
+            "Adventitia"
+          ]
+        },
+        "tasks": [
+          "organ_context",
+          "tumor_architecture",
+          "invasion_layer",
+          "histological_type",
+          "keratinization",
+          "perineural_invasion",
+          "lymphovascular_invasion",
+          "differentiation",
+          "diagnosis_synthesis"
+        ]
+      },
+      {
+        "id": "D",
+        "conditions": {
+          "histological_type": [
+            "Squamous cell carcinoma"
+          ],
+          "invasion_layer": {
+            "not": [
+              "Muscularis propria",
+              "Adventitia"
+            ]
+          }
+        },
+        "tasks": [
+          "organ_context",
+          "tumor_architecture",
+          "invasion_layer",
+          "histological_type",
+          "keratinization",
+          "lymphovascular_invasion",
+          "perineural_invasion",
+          "differentiation",
+          "diagnosis_synthesis"
+        ]
+      },
+      {
+        "id": "E",
+        "conditions": {
+          "histological_type": {
+            "not": [
+              "Adenocarcinoma",
+              "Squamous cell carcinoma"
+            ]
+          }
+        },
+        "tasks": [
+          "organ_context",
+          "tumor_architecture",
+          "invasion_layer",
+          "histological_type",
+          "lymphovascular_invasion",
+          "perineural_invasion",
+          "differentiation",
+          "diagnosis_synthesis"
+        ]
+      }
+    ]
+  }
+}

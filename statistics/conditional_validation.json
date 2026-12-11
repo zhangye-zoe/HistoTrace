@@ -1,0 +1,262 @@
+{
+  "version": "pathscan-conditional-1.0",
+  "source_sha256": "481c688961720ae8ac40ae491d854659b45c9628b712b320a1e763081b858166",
+  "cases": 2671,
+  "source_steps": 27565,
+  "output_steps": 27486,
+  "source_valid_answers": 13702,
+  "on_path_valid_answers": 13699,
+  "off_path_valid_answers": 3,
+  "added_missing_steps": 93,
+  "skipped_missing_steps": 169,
+  "normalized_question_steps": 2666,
+  "masked_next_steps": 4067,
+  "split_counts": {
+    "train": 1877,
+    "val": 271,
+    "test": 523
+  },
+  "scope": "Report-derived annotation migration; independent case-by-case identity, scale, answer and edge checks passed in local execution. No slide/ROI validation. Case identifiers excluded from this public aggregate.",
+  "organs": {
+    "Breast": {
+      "cases": 855,
+      "routes": {
+        "A": {
+          "cases": 682,
+          "splits": {
+            "train": 492,
+            "val": 70,
+            "test": 120
+          },
+          "known_gate_cases": 682,
+          "steps": 11
+        },
+        "B": {
+          "cases": 22,
+          "splits": {
+            "train": 12,
+            "val": 1,
+            "test": 9
+          },
+          "known_gate_cases": 12,
+          "steps": 11
+        },
+        "C": {
+          "cases": 151,
+          "splits": {
+            "train": 93,
+            "val": 19,
+            "test": 39
+          },
+          "known_gate_cases": 2,
+          "steps": 11
+        }
+      },
+      "graph_nodes": 15,
+      "unique_tasks": 11,
+      "source_valid_answers": 5094,
+      "on_path_valid_answers": 5094,
+      "off_path_valid_answers": 0,
+      "added_missing_steps": 0,
+      "skipped_missing_steps": 0
+    },
+    "Lung": {
+      "cases": 807,
+      "routes": {
+        "A": {
+          "cases": 398,
+          "splits": {
+            "train": 277,
+            "val": 45,
+            "test": 76
+          },
+          "known_gate_cases": 398,
+          "steps": 10
+        },
+        "B": {
+          "cases": 372,
+          "splits": {
+            "train": 262,
+            "val": 37,
+            "test": 73
+          },
+          "known_gate_cases": 372,
+          "steps": 10
+        },
+        "C": {
+          "cases": 37,
+          "splits": {
+            "train": 31,
+            "val": 3,
+            "test": 3
+          },
+          "known_gate_cases": 9,
+          "steps": 10
+        }
+      },
+      "graph_nodes": 17,
+      "unique_tasks": 12,
+      "source_valid_answers": 3799,
+      "on_path_valid_answers": 3799,
+      "off_path_valid_answers": 0,
+      "added_missing_steps": 43,
+      "skipped_missing_steps": 43
+    },
+    "Brain": {
+      "cases": 460,
+      "routes": {
+        "A": {
+          "cases": 125,
+          "splits": {
+            "train": 92,
+            "val": 9,
+            "test": 24
+          },
+          "known_gate_cases": 125,
+          "steps": 10
+        },
+        "B": {
+          "cases": 33,
+          "splits": {
+            "train": 22,
+            "val": 1,
+            "test": 10
+          },
+          "known_gate_cases": 5,
+          "steps": 10
+        },
+        "C": {
+          "cases": 302,
+          "splits": {
+            "train": 221,
+            "val": 32,
+            "test": 49
+          },
+          "known_gate_cases": 6,
+          "steps": 10
+        }
+      },
+      "graph_nodes": 14,
+      "unique_tasks": 10,
+      "source_valid_answers": 2198,
+      "on_path_valid_answers": 2198,
+      "off_path_valid_answers": 0,
+      "added_missing_steps": 0,
+      "skipped_missing_steps": 0
+    },
+    "Uterus": {
+      "cases": 437,
+      "routes": {
+        "A": {
+          "cases": 355,
+          "splits": {
+            "train": 231,
+            "val": 36,
+            "test": 88
+          },
+          "known_gate_cases": 355,
+          "steps": 10
+        },
+        "B": {
+          "cases": 35,
+          "splits": {
+            "train": 27,
+            "val": 3,
+            "test": 5
+          },
+          "known_gate_cases": 35,
+          "steps": 10
+        },
+        "C": {
+          "cases": 6,
+          "splits": {
+            "train": 3,
+            "val": 0,
+            "test": 3
+          },
+          "known_gate_cases": 0,
+          "steps": 9
+        },
+        "D": {
+          "cases": 41,
+          "splits": {
+            "train": 29,
+            "val": 6,
+            "test": 6
+          },
+          "known_gate_cases": 0,
+          "steps": 11
+        }
+      },
+      "graph_nodes": 17,
+      "unique_tasks": 12,
+      "source_valid_answers": 2098,
+      "on_path_valid_answers": 2095,
+      "off_path_valid_answers": 3,
+      "added_missing_steps": 50,
+      "skipped_missing_steps": 12
+    },
+    "Esophagus": {
+      "cases": 112,
+      "routes": {
+        "A": {
+          "cases": 11,
+          "splits": {
+            "train": 10,
+            "val": 1,
+            "test": 0
+          },
+          "known_gate_cases": 11,
+          "steps": 9
+        },
+        "B": {
+          "cases": 52,
+          "splits": {
+            "train": 35,
+            "val": 3,
+            "test": 14
+          },
+          "known_gate_cases": 7,
+          "steps": 9
+        },
+        "C": {
+          "cases": 19,
+          "splits": {
+            "train": 14,
+            "val": 3,
+            "test": 2
+          },
+          "known_gate_cases": 19,
+          "steps": 9
+        },
+        "D": {
+          "cases": 28,
+          "splits": {
+            "train": 25,
+            "val": 1,
+            "test": 2
+          },
+          "known_gate_cases": 4,
+          "steps": 9
+        },
+        "E": {
+          "cases": 2,
+          "splits": {
+            "train": 1,
+            "val": 1,
+            "test": 0
+          },
+          "known_gate_cases": 0,
+          "steps": 8
+        }
+      },
+      "graph_nodes": 15,
+      "unique_tasks": 10,
+      "source_valid_answers": 513,
+      "on_path_valid_answers": 513,
+      "off_path_valid_answers": 0,
+      "added_missing_steps": 0,
+      "skipped_missing_steps": 114
+    }
+  }
+}
